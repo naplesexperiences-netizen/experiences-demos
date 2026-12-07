@@ -633,7 +633,7 @@ function renderHero(){
         <span class="eyebrow">★ ${t("monthly")}</span>
         <h1>${esc(pname(f)).replace(":", "<em>:</em>")}</h1>
         <p>${esc(f.desc)}</p>
-        <div class="cta"><button class="btn btn-coral" data-open="${f.id}">${IC.plus} ${t("order")}</button><a class="btn btn-ghost" href="#${slug(M.categories[0] || "")}">${t("all")}</a></div>
+        <div class="cta"><button class="btn btn-coral" data-open="${f.id}">${IC.plus} ${t("order")}</button><button class="btn btn-ghost" data-go="${slug(M.categories[0] || "")}">${t("all")}</button></div>
       </div>
       <div class="hero-img"><img src="${esc(f.img || f.thumb)}" alt="${esc(f.name)}" fetchpriority="high">
         <div class="sticker"><div><span>${eur(f.price).replace(",00","")}</span>${t("onlyMonth")}</div></div></div>
@@ -689,15 +689,34 @@ function renderBadges(){
 function renderChips(){
   $("#chips").innerHTML = M.categories.map(c => `<button class="chip" data-go="${slug(c)}">${IC[c] || ""}<span>${esc(t("cats")[c] || c)}</span></button>`).join("");
 }
-let spyObs = null;
+/* categoria attiva: scorre solo la barra delle categorie, mai la pagina
+   (scrollIntoView sul chip interrompeva lo scorrimento della pagina verso la sezione) */
+function setActive(id){
+  const bar = $("#chips");
+  for (const ch of $$(".chip", bar)){
+    const on = ch.dataset.go === id; ch.classList.toggle("on", on);
+    if (!on) continue;
+    const a = ch.getBoundingClientRect(), b = bar.getBoundingClientRect();
+    if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({left: bar.scrollLeft + a.left - b.left - (b.width - a.width) / 2, behavior:"smooth"});
+    else if (bar.scrollHeight > bar.clientHeight) bar.scrollTo({top: bar.scrollTop + a.top - b.top - (b.height - a.height) / 2, behavior:"smooth"});
+  }
+}
+let spyObs = null, spyLock = 0;
 function spy(){
   if (spyObs) spyObs.disconnect();
   spyObs = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    for (const ch of $$(".chip")){ const on = ch.dataset.go === e.target.id; ch.classList.toggle("on", on); if (on) ch.scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"}); }
+    if (e.isIntersecting && Date.now() > spyLock) setActive(e.target.id);
   }), {rootMargin:"-120px 0px -60% 0px"});
   $$(".sec").forEach(s => spyObs.observe(s));
 }
+function goTo(id){
+  const s = document.getElementById(id); if (!s) return;
+  const bar = $("#catbar"), side = bar.offsetHeight > innerHeight * .8;
+  const off = side ? 8 : bar.offsetHeight + 4;
+  spyLock = Date.now() + 1200; setActive(id);
+  window.scrollTo({top: Math.max(0, s.getBoundingClientRect().top + scrollY - off), behavior:"smooth"});
+}
+addEventListener("scrollend", () => { spyLock = 0; });
 const heroObs = new IntersectionObserver(([e]) => $("#catbar").classList.toggle("stuck", !e.isIntersecting));
 heroObs.observe($("#hero"));
 
@@ -1066,7 +1085,7 @@ document.addEventListener("click", e => {
   const dec = e.target.closest("[data-dec]");
   if (dec){ const id = +dec.dataset.dec, ln = [...cart].reverse().find(x => x.id === id); if (!ln) return; buzz(8); if (ln.qty === 1) removeWithUndo(ln); else { ln.qty--; changed(); } return; }
   const o = e.target.closest("[data-open]"); if (o) return openProduct(o.dataset.open);
-  const g = e.target.closest("[data-go]"); if (g){ buzz(5); const s = document.getElementById(g.dataset.go); if (s) s.scrollIntoView({behavior:"smooth"}); }
+  const g = e.target.closest("[data-go]"); if (g){ e.preventDefault(); buzz(5); goTo(g.dataset.go); }
 });
 const sb = $("#search"), qi = $("#q");
 sb.addEventListener("click", () => { sb.classList.add("open"); qi.focus(); });
