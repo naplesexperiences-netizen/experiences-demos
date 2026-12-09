@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Il 2026 in breve</title>
-<meta name="claude:search" content="Sito di riepilogo delle notizie più rilevanti del 2026, impaginato come la prima pagina di un quotidiano di fine anno. Un calendario a dodici colonne mostra i fatti mese per mese; sotto, articoli brevi filtrabili per categoria (esteri, Stati Uniti, Italia, economia, scienza, sport, cultura), i numeri dell'anno, i personaggi scomparsi e le fonti. Detto anche almanacco, rassegna stampa annuale o year in review.">
+<meta name="claude:search" content="Sito di riepilogo delle notizie più rilevanti del 2026, impaginato come la prima pagina di un quotidiano di fine anno. Un calendario a dodici colonne mostra i fatti mese per mese; sotto, articoli brevi illustrati e filtrabili per categoria (esteri, Stati Uniti, Italia, economia, scienza, sport, cultura), i numeri dell'anno, i personaggi scomparsi e le fonti. Detto anche almanacco, rassegna stampa annuale o year in review.">
 <meta name="description" content="Le notizie più rilevanti del 2026 in un'edizione speciale di fine anno: calendario mese per mese, articoli brevi per sezione, numeri dell'anno e fonti.">
 <meta name="demo:tags" content="notizie,2026,rassegna,editoriale">
 <meta name="demo:category" content="editoriale">
@@ -61,6 +61,26 @@ h1,h2,h3,.hd{font-family:Archivo,"Arial Narrow",Arial,sans-serif;font-stretch:72
 .f:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .stories{columns:3 300px;column-gap:32px;column-rule:1px solid var(--soft)}
 .st{break-inside:avoid;padding:4px 0 18px;margin-bottom:14px;border-bottom:1px solid var(--soft);scroll-margin-top:20px}
+.ill{margin:0 0 12px;aspect-ratio:16/9;overflow:hidden;background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.ill svg{display:block;width:100%;height:100%}
+.ill .bg{fill:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.ill .s{fill:color-mix(in srgb,var(--c) 32%,var(--bg))}
+.ill .d{fill:color-mix(in srgb,var(--c) 55%,var(--bg))}
+.ill .c{fill:var(--c)}
+.ill .k{fill:var(--ink)}
+.ill .w{fill:var(--bg)}
+.ill .p{fill:light-dark(#ffffff,#f4f2ee)}
+.ill .pk{fill:#111111}
+.ill .o{stroke:var(--ink);stroke-width:3}
+.ill .ln,.ill .lk{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.ill .lk{stroke-width:6}
+.ill .lt{fill:none;stroke:var(--ink);stroke-width:1.2;opacity:.45}
+.ill .lw{fill:none;stroke:var(--bg);stroke-width:2.5;stroke-linecap:round}
+.ill .lg{fill:none;stroke:var(--ink);stroke-width:2;opacity:.6}
+.ill .lc,.ill .lx{fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.ill .lx{stroke-width:10}
+.ill .dash{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 6}
+.ill text{font-family:Archivo,Arial,sans-serif;font-weight:800;font-stretch:75%}
 .st .tg{font:700 13px/1 Archivo,Arial,sans-serif;color:var(--c);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .st .tg time{color:var(--mute);font-weight:500}
 .st h3{font-size:25px;font-weight:800;margin-bottom:6px}
@@ -90,7 +110,7 @@ footer{border-top:4px double var(--rule);margin-top:40px;padding:18px 0 40px;fon
 <header class="wrap mast">
   <div class="top"><span>Edizione speciale di fine anno</span><span>Aggiornato a mercoledì 9 dicembre 2026</span></div>
   <h1>Il <b>2026</b> in breve</h1>
-  <p class="sub">I fatti che hanno segnato l'anno, mese per mese</p>
+  <p class="sub">I fatti che hanno segnato l'anno, mese per mese. Illustrazioni originali, non fotografie</p>
 </header>
 
 <main class="wrap">
@@ -159,6 +179,38 @@ const NUMS=[["30","medaglie dell'Italia a Milano Cortina, record storico (10 ori
 const OBIT=[["13 gen","Scott Adams","fumettista, creatore di Dilbert"],["19 gen","Valentino Garavani","stilista, 93 anni"],["30 gen","Catherine O'Hara","attrice, \"Mamma ho perso l'aereo\""],["15 feb","Robert Duvall","attore, 95 anni"],["17 feb","Jesse Jackson","leader dei diritti civili"],["19 feb","Eric Dane","attore, \"Grey's Anatomy\""],["27 feb","Neil Sedaka","cantautore, 86 anni"],["28 feb","Ali Khamenei","Guida suprema dell'Iran"],["19 mar","Chuck Norris","attore e campione di arti marziali"],["20 mar","Robert Mueller","ex direttore dell'FBI"]];
 const SRC=[["CNN, 2026 In Review Fast Facts","https://www.cnn.com/us/2026-in-review"],["Onclusive, Top news stories 2026","https://onclusive.com/resources/blog/top-news-stories-2026"],["PBS, la cattura di Maduro","https://www.pbs.org/newshour/world/what-we-know-about-a-u-s-strike-that-captured-venezuelas-maduro"],["Al Jazeera, come si è svolto l'attacco al Venezuela","https://www.aljazeera.com/news/2026/1/4/how-the-us-attack-on-venezuela-abduction-of-maduro-unfolded"],["TIME, cronologia della guerra USA-Iran","https://time.com/article/2026/06/22/how-did-we-get-here-a-timeline-of-the-u-s--iran-war/"],["Wikipedia, 2026 Iran war ceasefire","https://en.wikipedia.org/wiki/2026_Iran_war_ceasefire"],["Axios, petrolio e Hormuz","https://www.axios.com/2026/03/12/oil-prices-iran-strait-of-hormuz"],["NPR, l'economia dopo la fine della tregua","https://www.michiganpublic.org/2026-07-08/tensions-with-iran-add-fresh-uncertainty-to-an-already-shaky-global-economy"],["NBC, i momenti di Milano Cortina 2026","https://www.nbcnewyork.com/olympics/2026-milan-cortina/moments-that-defined-the-milan-cortina-winter-olympics/6467604/"],["Euronews, Sal Da Vinci vince Sanremo","https://it.euronews.com/2026/03/01/sal-da-vinci-ha-vinto-la-76esima-edizione-del-festival-di-sanremo"],["Open, risultati del referendum sulla giustizia","https://www.open.online/2026/03/23/referendum-giustizia-2026-risultati-diretta/"],["NASA, il rientro di Artemis II","https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/"],["FIFA, Spagna campione del mondo","https://inside.fifa.com/en/news/spain-crowned-world-cup-2026-champions-new-york-new-jersey"],["Bergamonews, Italia 2026: crescita lenta ed energia cara","https://www.bergamonews.it/2026/08/30/italia-2026-crescita-lenta-energia-cara-e-manovra-elettorale-allorizzonte/918456"],["Nobel Prize, Pace 2026","https://www.nobelprize.org/prizes/peace/2026/summary/"],["Washington Examiner, lezioni dal voto di midterm","https://www.washingtonexaminer.com/news/campaigns/4791815/takeaways-2026-midterm-elections/"],["Kyiv Independent, quadro europeo per i negoziati","https://kyivindependent.com/europe-outlines-framework-for-russia-peace-talks-develops-sanctions-snapback-mechanism-politico-reports/"],["Carbon Brief, i risultati della COP31","https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya-"],["Dubicars, Abu Dhabi e il riepilogo della stagione F1","https://www.dubicars.com/news/abu-dhabi-grand-prix-2026-results.html"],["CBS News, Notable deaths in 2026","https://www.cbsnews.com/pictures/notable-deaths-in-2026/"]];
 
+const R=(x,y,w,h,c,e="")=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" ${e}/>`;
+const C=(x,y,r,c,e="")=>`<circle class="${c}" cx="${x}" cy="${y}" r="${r}" ${e}/>`;
+const P=(d,c,e="")=>`<path class="${c}" d="${d}" ${e}/>`;
+const T=(x,y,t,c,z=28,a="middle")=>`<text class="${c}" x="${x}" y="${y}" font-size="${z}" text-anchor="${a}">${t}</text>`;
+const BG=R(0,0,320,180,"bg");
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+const heli=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse class="c" cx="0" cy="0" rx="22" ry="10"/>${P("M-18 -2L-50 -6V2L-18 4Z","c")}${P("M-30 -16H30M0 -16V-10M-12 10V15M10 10V15M-20 15H18","ln")}${R(4,-5,10,6,"w")}</g>`;
+const ship=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${P("M-74 0H74L60 24H-62Z","k")}${rep(5,i=>R(-62+i*18,-10,15,10,"c"))}${R(34,-32,22,32,"k")}${R(38,-27,14,6,"w")}${R(46,-46,6,14,"k")}</g>`;
+const flower=(x,y,r)=>rep(6,i=>C(x+Math.cos(i*1.047)*r,y+Math.sin(i*1.047)*r,r*.75,"c"))+C(x,y,r*.6,"w");
+const facade=(cols,frieze="")=>P("M60 74L160 30L260 74Z","k")+R(60,74,200,12,"k")+T(160,84,frieze,"w",11)+rep(cols,i=>R(76+i*(168/(cols-1))-7,90,14,56,"k"))+R(54,146,212,8,"k")+R(44,154,232,8,"k");
+const ILL={
+maduro:BG+C(42,34,12,"p")+P("M0 118L58 78L108 100L170 58L232 94L320 66V180H0Z","s")+P("M204 48L160 180H250Z","p","opacity=\".55\"")+[[10,122,30,58],[44,104,22,76],[70,128,30,52],[106,96,18,84],[128,116,34,64],[236,108,26,72],[266,124,44,56],[166,140,60,40]].map(a=>R(...a,"k")).join("")+rep(18,i=>R(14+(i%6)*44+(i>11?6:0),112+Math.floor(i/6)*18,5,7,"w","opacity=\".7\""))+heli(206,40,1)+heli(276,22,.55),
+olimpiadi:BG+P("M0 142L42 70L72 112L108 38L142 98L176 54L214 116L250 48L290 104L320 80V180H0Z","s")+P("M108 38L96 60L106 55L117 63ZM250 48L238 70L249 64L260 72ZM42 70L33 86L42 82L51 88Z","p")+P("M0 154Q160 122 320 152V180H0Z","p")+P("M228 14L246 64H262L280 14H263L254 40L245 14Z","c")+C(254,96,32,"c")+C(254,96,23,"w")+T(254,106,"30","k",26),
+iran:BG+[[78,72,26],[100,50,20],[66,42,16],[232,82,22],[248,58,16],[258,40,11]].map(a=>C(...a,"s")).join("")+R(20,128,52,52,"k")+R(96,72,10,108,"k")+P("M96 72L101 56L106 72Z","k")+R(214,72,10,108,"k")+P("M214 72L219 56L224 72Z","k")+P("M122 150V112a38 38 0 0 1 76 0V150Z","c")+R(106,140,108,40,"k")+R(250,118,60,62,"k")+rep(4,i=>P(`M${126+i*18} 180v-18a6 6 0 0 1 12 0v18Z`,"w"))+P("M6 28L42 24L60 16L66 20L50 30L66 40L60 44L42 36L6 34Z","k")+P("M196 12L226 9L240 3L245 6L232 14L245 22L240 25L226 18L196 17Z","k","opacity=\".75\""),
+sanremo:BG+P("M160 0L104 180H216Z","p","opacity=\".75\"")+P("M160 92V158","ln")+P("M134 162H186","ln")+R(145,38,30,56,"k","rx=\"15\"")+P("M151 56H169M151 66H169M151 76H169","lw")+flower(56,140,9)+flower(92,158,7)+flower(30,166,6)+flower(252,146,9)+flower(286,128,7)+flower(226,166,6)+P("M56 150V180M92 166V180M252 156V180M286 136V180","lg"),
+hormuz:BG+P("M0 56Q64 66 92 108T120 180H0Z","s")+P("M320 34Q240 58 218 100T204 180H320Z","s")+rep(4,i=>P(`M${118+i*6} ${148+i*8}q10-6 20 0t20 0`,"lc","opacity=\".5\""))+ship(164,112,.72)+T(14,40,"120 $","k",30,"start")+P("M106 46L120 22L134 46M120 22V60","lc"),
+referendum:BG+P("M118 22L206 14L214 100L126 108Z","p o")+T(167,74,"NO","c",38)+R(84,92,152,80,"k")+R(126,90,68,6,"w")+R(84,124,152,8,"c")+T(276,60,"53,7%","c",26)+T(276,84,"No","k",16)+T(276,128,"46,3%","k",22)+T(276,150,"Sì","k",16),
+artemis:BG+C(234,92,64,"s")+[[212,68,10],[256,112,14],[230,124,6],[264,70,7]].map(a=>C(...a,"d")).join("")+C(52,122,26,"c")+P("M44 108q8 6 16 0t10 10","lw")+P("M76 112C140 56 290 4 304 92C312 148 200 176 78 132","dash")+P("M288 50L300 50L307 64L281 64Z","k")+rep(30,i=>C((i*97)%320,(i*53)%60+4,1.4,"k","opacity=\".5\"")),
+tregua:BG+R(88,22,144,146,"p o")+T(160,56,"14 punti","pk",20)+rep(6,i=>R(108,72+i*11,104-(i%3)*18,4,"s"))+P("M112 150c10-16 20 10 30-4s16 8 26-2","lc")+P("M200 154L268 84L280 96L212 166L196 170Z","k")+P("M196 170L200 154L212 166Z","c"),
+warsh:BG+P("M8 124L56 112L96 120L146 92L196 98L248 60L312 48","lc")+facade(6),
+mondiali:BG+R(0,132,320,48,"s")+rep(9,i=>P(`M${48+i*19} 52V132`,"lt"))+rep(4,i=>P(`M42 ${70+i*18}H198`,"lt"))+P("M42 132V50H198V132","lk")+C(236,128,22,"p o")+P("M236 118l9 7-3 10h-12l-3-10z","pk")+R(228,22,82,44,"k","rx=\"4\"")+T(269,52,"1–0","w",26)+T(269,82,"106'","c",18),
+crollo:BG+R(0,122,320,58,"s")+ship(132,122,.9)+C(184,66,16,"k","opacity=\".25\"")+C(198,46,12,"k","opacity=\".2\"")+P("M178 112q-10-22 6-38q-2 16 8 20q4-12 0-22q22 16 12 40z","c")+P("M246 34L300 88M300 34L246 88","lx"),
+inflazione:BG+[60,52,58,46,38,28,18].map((y,i)=>R(24+i*30,y+40,20,140-y-40,i===6?"c":"s")).join("")+P("M110 78H292L276 130H164Z","k")+P("M86 64H108L118 78","ln")+R(150,136,132,6,"k")+C(178,152,10,"k")+C(262,152,10,"k")+T(222,114,"3,3%","w",26),
+nobel:BG+C(160,32,18,"c")+P("M38 144Q98 124 160 144V62Q98 42 38 62Z","p o")+P("M282 144Q222 124 160 144V62Q222 42 282 62Z","p o")+rep(6,i=>R(56,76+i*10,84-(i%2)*14,4,"s")+R(180,76+i*10,84-(i%3)*10,4,"s"))+rep(5,i=>`<ellipse class="c" cx="${120-i*10}" cy="${30+i*4}" rx="7" ry="3.5" transform="rotate(${30+i*12} ${120-i*10} ${30+i*4})"/>`+`<ellipse class="c" cx="${200+i*10}" cy="${30+i*4}" rx="7" ry="3.5" transform="rotate(${-30-i*12} ${200+i*10} ${30+i*4})"/>`),
+midterm:BG+R(30,128,40,40,"k")+R(250,128,40,40,"k")+R(70,118,180,50,"k")+R(118,84,84,34,"k")+P("M112 88a48 48 0 0 1 96 0Z","c")+R(154,30,12,16,"k")+P("M160 20V30","ln")+rep(9,i=>R(80+i*19,126,6,34,"w","opacity=\".6\""))+R(20,168,280,8,"k")+T(296,48,"54","c",34,"end")+T(296,72,"a 44","k",18,"end"),
+ucraina:BG+`<ellipse class="p o" cx="160" cy="98" rx="112" ry="40"/>`+C(46,98,15,"c")+C(274,98,15,"k")+C(160,156,15,"s")+R(96,86,30,20,"s","transform=\"rotate(-8 111 96)\"")+R(196,88,30,20,"s","transform=\"rotate(6 211 98)\"")+R(146,104,28,18,"s")+flower(36,30,8)+P("M36 40V58","lg"),
+cop31:BG+C(256,48,26,"c")+rep(8,i=>P(`M${256+Math.cos(i*.785)*34} ${48+Math.sin(i*.785)*34}L${256+Math.cos(i*.785)*44} ${48+Math.sin(i*.785)*44}`,"lc"))+C(124,104,58,"s")+P("M92 70q20-8 30 6t-6 22q-14 6-24-6t0-22zM132 118q18-6 26 8t-10 20q-16 2-18-12z","d")+R(232,88,18,74,"p o","rx=\"9\"")+C(241,160,14,"c")+R(237,104,8,58,"c"),
+antonelli:BG+R(0,140,320,40,"s")+rep(16,i=>R(i*20,140,20,6,i%2?"c":"w"))+P("M44 118L92 110L150 104L190 98L232 100L264 112L284 116V126H44Z","k")+R(272,120,26,8,"k")+R(38,92,10,28,"k")+R(30,88,30,6,"c")+P("M178 100Q198 84 218 100","lk")+P("M96 118H250","lc")+C(88,128,17,"k")+C(240,128,17,"k")+C(88,128,6,"s")+C(240,128,6,"s")+P("M246 14V70","ln")+rep(12,i=>R(248+(i%4)*12,14+Math.floor(i/4)*10,12,10,(i+Math.floor(i/4))%2?"w":"k")),
+musk:BG+P("M8 168L60 150L98 158L140 128L190 112L250 70L312 30","lc")+[[120,168,26],[150,174,22],[196,170,24],[172,160,18]].map(a=>C(...a,"s")).join("")+P("M160 14Q174 36 174 58V120H146V58Q146 36 160 14Z","p o")+P("M146 96L130 126H146ZM174 96L190 126H174Z","k")+C(160,58,6,"c")+P("M150 122Q160 168 170 122Z","c")+T(20,40,"1.000 mld $","k",22,"start"),
+ia:BG+rep(5,i=>P(`M${124+i*18} 50V28M${124+i*18} 130V152`,"ln"))+rep(4,i=>P(`M110 ${62+i*18}H88M210 ${62+i*18}H232`,"ln"))+R(110,50,100,80,"k","rx=\"8\"")+R(130,70,60,40,"c","rx=\"4\"")+T(160,98,"IA","w",22)+[[40,40],[280,40],[40,140],[280,140],[30,90],[290,90]].map(([x,y])=>C(x,y,7,"s")).join("")+P("M40 40L88 62M280 40L232 62M40 140L88 116M280 140L232 116","lt"),
+corte:BG+facade(5,"XIV EMENDAMENTO")+`<g transform="translate(22 16) rotate(-32 270 122)">${R(244,114,52,16,"c","rx=\"4\"")}${R(266,130,8,40,"k")}</g>`
+};
 const esc=v=>String(v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 let sel="tutte";
 const flt=document.getElementById("flt"),cal=document.getElementById("cal"),sto=document.getElementById("stories"),cnt=document.getElementById("cnt");
@@ -169,7 +221,7 @@ cal.innerHTML="<ol>"+MESI.map((mn,i)=>{const it=S.filter(x=>x.m===i);return `<li
 
 function render(){
   const list=S.filter(x=>sel==="tutte"||x.c===sel);
-  sto.innerHTML=list.length?list.map(x=>`<article class="st" id="n-${x.id}" style="--c:var(--${x.c})"><div class="tg"><span>${esc(CAT[x.c])}</span><time>${esc(x.d)}</time></div><h3>${esc(x.t)}</h3><p>${esc(x.b)}</p></article>`).join(""):`<p class="empty">Nessuna notizia in questa sezione.</p>`;
+  sto.innerHTML=list.length?list.map(x=>`<article class="st" id="n-${x.id}" style="--c:var(--${x.c})"><figure class="ill"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrazione: ${esc(x.t)}">${ILL[x.id]||""}</svg></figure><div class="tg"><span>${esc(CAT[x.c])}</span><time>${esc(x.d)}</time></div><h3>${esc(x.t)}</h3><p>${esc(x.b)}</p></article>`).join(""):`<p class="empty">Nessuna notizia in questa sezione.</p>`;
   cnt.textContent=list.length+(list.length===1?" articolo":" articoli");
   document.getElementById("sth").textContent=sel==="tutte"?"Tutte le notizie":CAT[sel];
   for(const b of flt.querySelectorAll(".f"))b.setAttribute("aria-pressed",String(b.dataset.k===sel));
