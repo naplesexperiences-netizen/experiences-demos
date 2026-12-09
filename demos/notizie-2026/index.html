@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il 2026 in breve</title>
+<meta name="claude:search" content="Sito di riepilogo delle notizie più rilevanti del 2026, impaginato come la prima pagina di un quotidiano di fine anno. Un calendario a dodici colonne mostra i fatti mese per mese; sotto, articoli brevi filtrabili per categoria (esteri, Stati Uniti, Italia, economia, scienza, sport, cultura), i numeri dell'anno, i personaggi scomparsi e le fonti. Detto anche almanacco, rassegna stampa annuale o year in review.">
+<meta name="description" content="Le notizie più rilevanti del 2026 in un'edizione speciale di fine anno: calendario mese per mese, articoli brevi per sezione, numeri dell'anno e fonti.">
+<meta name="demo:tags" content="notizie,2026,rassegna,editoriale">
+<meta name="demo:category" content="editoriale">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* VOICE everyday-news: sober, dense, a broadsheet's year-end special issue
+   IDEA the front page of a printed year-in-review newspaper, with a wall calendar of the year
+   PICTURE a full-width 12-month calendar band: each month a column of headline chips coloured by section
+   COLOUR newsprint white, black ink, press red for the masthead; one tag colour per section; night = ink-black page
+   TYPE Archivo condensed 800 for headlines + Source Serif 4 for text
+   LAYOUT masthead across; lead story + key figures; calendar band full width (scrolls sideways on phone); filtered stories in columns; numbers, obituaries, sources */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#111111,#ecebe7);--mute:light-dark(#5b5b5b,#a6a5a0);--rule:light-dark(#111111,#ecebe7);--soft:light-dark(#e7e5e0,#2a2b2e);--panel:light-dark(#f4f2ee,#1a1b1e);--red:light-dark(#c8102e,#ff4d5e);
+--esteri:light-dark(#c8102e,#ff6b78);--usa:light-dark(#1d4ed8,#7aa2ff);--italia:light-dark(#00804a,#3ccf8e);--eco:light-dark(#6d28d9,#b294ff);--sci:light-dark(#0e7490,#4cc9e0);--sport:light-dark(#c25e00,#ffa04d);--cult:light-dark(#b0156b,#ff6fb5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3,.hd{font-family:Archivo,"Arial Narrow",Arial,sans-serif;font-stretch:72%;letter-spacing:-.01em;line-height:1.05;text-wrap:balance;margin:0}
+.mast{border-bottom:4px double var(--rule);padding-top:22px;padding-bottom:14px}
+.mast .top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;font:500 14px/1.3 Archivo,Arial,sans-serif;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:8px}
+.mast h1{font-size:clamp(52px,9vw,110px);font-weight:900;font-stretch:62%;text-align:center;padding:10px 0 4px;letter-spacing:-.02em}
+.mast h1 b{color:var(--red)}
+.mast .sub{text-align:center;font-size:16px;color:var(--mute);margin:0}
+.lead{margin-top:30px;border-top:3px solid var(--rule);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:26px 0;border-bottom:1px solid var(--rule)}
+.kick{font:700 14px/1 Archivo,Arial,sans-serif;color:var(--red);margin-bottom:10px}
+.lead h2{font-size:clamp(34px,4.6vw,52px);font-weight:800}
+.lead p{margin:14px 0 0;max-width:68ch}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:3px solid var(--rule);align-self:start}
+.fg{padding:12px 10px 14px 0;border-bottom:1px solid var(--soft)}
+.fg b{display:block;font:800 clamp(30px,4vw,42px)/1 Archivo,Arial,sans-serif;font-stretch:70%;white-space:nowrap}
+.fg span{display:block;font-size:14px;line-height:1.35;color:var(--mute);margin-top:4px}
+.secth{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:3px solid var(--rule);padding-top:10px;margin:34px 0 14px}
+.secth.first{margin-top:18px}
+.secth h2{font-size:clamp(28px,3.4vw,38px);font-weight:800}
+.secth p{margin:0;font-size:14px;color:var(--mute)}
+.cal{overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}
+.cal ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(86px,1fr));border-left:1px solid var(--soft);min-width:1060px}
+.cal li.m{border-right:1px solid var(--soft);padding:0 6px 8px;scroll-snap-align:start}
+.cal .mn{font:800 15px/1 Archivo,Arial,sans-serif;font-stretch:80%;padding:8px 2px;border-bottom:2px solid var(--rule);margin-bottom:8px;display:flex;justify-content:space-between}
+.cal .mn i{font-style:normal;color:var(--mute);font-weight:500}
+.chip{display:block;width:100%;text-align:left;border:0;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 11%,var(--bg));color:var(--ink);font:600 13.5px/1.25 Archivo,Arial,sans-serif;font-stretch:88%;padding:7px 7px 7px 8px;margin-bottom:6px;cursor:pointer;min-height:44px}
+.chip small{display:block;font-weight:500;color:var(--mute);font-size:13px;margin-bottom:2px}
+.chip:hover,.chip:focus-visible{background:color-mix(in srgb,var(--c) 22%,var(--bg));outline:none}
+.chip:focus-visible{box-shadow:0 0 0 2px var(--ink)}
+.chip.dim{opacity:.28}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.f{font:600 15px/1 Archivo,Arial,sans-serif;border:1.5px solid var(--c,var(--ink));background:transparent;color:var(--ink);padding:0 14px;min-height:44px;border-radius:22px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.f::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
+.f[aria-pressed=true]{background:var(--c,var(--ink));color:var(--bg)}
+.f[aria-pressed=true]::before{background:var(--bg)}
+.f:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.stories{columns:3 300px;column-gap:32px;column-rule:1px solid var(--soft)}
+.st{break-inside:avoid;padding:4px 0 18px;margin-bottom:14px;border-bottom:1px solid var(--soft);scroll-margin-top:20px}
+.st .tg{font:700 13px/1 Archivo,Arial,sans-serif;color:var(--c);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.st .tg time{color:var(--mute);font-weight:500}
+.st h3{font-size:25px;font-weight:800;margin-bottom:6px}
+.st p{margin:0;font-size:16.5px}
+.st.hl{animation:hl 1.6s ease-out}
+@keyframes hl{0%{background:color-mix(in srgb,var(--c) 25%,transparent)}100%{background:transparent}}
+@media(prefers-reduced-motion:reduce){.st.hl{animation:none;outline:2px solid var(--c)}}
+.empty{color:var(--mute)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0 24px;border-top:1px solid var(--soft)}
+.nums div{padding:14px 0;border-bottom:1px solid var(--soft)}
+.nums b{display:block;font:800 clamp(34px,4.4vw,48px)/1 Archivo,Arial,sans-serif;font-stretch:68%;color:var(--c,var(--ink));white-space:nowrap}
+.nums span{font-size:15px;line-height:1.35;display:block;margin-top:6px}
+.obit{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:0 28px;list-style:none;margin:0;padding:0}
+.obit li{padding:12px 0;border-bottom:1px solid var(--soft);display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px}
+.obit time{font:600 14px/1.5 Archivo,Arial,sans-serif;color:var(--mute);white-space:nowrap}
+.obit b{font-family:Archivo,Arial,sans-serif;font-stretch:85%;font-size:17px}
+.obit span{display:block;font-size:15px;color:var(--mute);line-height:1.35}
+.src{font-size:15px;columns:2 320px;column-gap:32px;padding-left:1.1em}
+.src li{margin-bottom:6px;break-inside:avoid}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+footer{border-top:4px double var(--rule);margin-top:40px;padding:18px 0 40px;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mast .top{justify-content:center;text-align:center}.st h3{font-size:23px}.obit li{grid-template-columns:4.6em minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="wrap mast">
+  <div class="top"><span>Edizione speciale di fine anno</span><span>Aggiornato a mercoledì 9 dicembre 2026</span></div>
+  <h1>Il <b>2026</b> in breve</h1>
+  <p class="sub">I fatti che hanno segnato l'anno, mese per mese</p>
+</header>
+
+<main class="wrap">
+  <div class="secth first"><h2>Il calendario dell'anno</h2><p>Tocca un titolo per leggere l'articolo. Su telefono scorri di lato.</p></div>
+  <div class="legend" id="flt" role="group" aria-label="Filtra per sezione"></div>
+  <div class="cal" id="cal" tabindex="0" aria-label="Calendario dei fatti del 2026"></div>
+
+  <section class="lead" aria-labelledby="lt">
+    <div>
+      <div class="kick">La notizia dell'anno</div>
+      <h2 id="lt">La guerra all'Iran e lo Stretto di Hormuz chiuso hanno pesato su tutto il 2026</h2>
+      <p>Il 28 febbraio Stati Uniti e Israele attaccano l'Iran; nei raid viene ucciso la Guida suprema Ali Khamenei. Teheran risponde chiudendo lo Stretto di Hormuz, da cui passa una quota decisiva del petrolio mondiale. Una tregua mediata dal Pakistan ad aprile e il Memorandum di Islamabad a giugno non reggono: l'8 luglio il cessate il fuoco crolla e lo Stretto viene chiuso a tutte le navi straniere. Il petrolio supera i 120 dollari, l'inflazione risale ovunque, Italia compresa, e la guerra pesa sul voto di metà mandato negli Stati Uniti.</p>
+      <p>Il resto dell'anno è stato fitto lo stesso: la cattura di Maduro a gennaio, le Olimpiadi di Milano Cortina, il ritorno di astronauti attorno alla Luna, la Spagna campione del mondo, i democratici di nuovo padroni del Congresso americano.</p>
+    </div>
+    <div class="figs" aria-label="Cifre chiave">
+      <div class="fg"><b>&gt;120 $</b><span>prezzo del petrolio al picco, massimo da quattro anni</span></div>
+      <div class="fg"><b>17 / 88</b><span>navi in transito a Hormuz il 28 settembre, contro circa 88 al giorno prima della guerra</span></div>
+      <div class="fg"><b>3,3%</b><span>inflazione italiana ad agosto, dall'1,0% di inizio anno</span></div>
+      <div class="fg"><b>54–44</b><span>la nuova maggioranza democratica al Senato USA (stime di novembre)</span></div>
+    </div>
+  </section>
+
+  <div class="secth"><h2 id="sth">Tutte le notizie</h2><p id="cnt"></p></div>
+  <div class="stories" id="stories"></div>
+
+  <div class="secth"><h2>L'anno in numeri</h2><p>Cifre riportate dalle fonti in elenco</p></div>
+  <div class="nums" id="nums"></div>
+
+  <div class="secth"><h2>Ci hanno lasciato</h2><p>Una selezione</p></div>
+  <ul class="obit" id="obit"></ul>
+
+  <div class="secth"><h2>Fonti</h2><p>Consultate il 9 dicembre 2026</p></div>
+  <ol class="src" id="src"></ol>
+  <p class="note">Alcune cifre (seggi al Congresso, stato della tregua in Iran e dei negoziati sull'Ucraina) erano ancora in evoluzione alla data di aggiornamento: fanno fede le fonti primarie.</p>
+</main>
+
+<footer><div class="wrap">Il 2026 in breve · rassegna compilata dalle principali testate e agenzie internazionali e italiane.</div></footer>
+
+<script>
+{
+const CAT={esteri:"Esteri",usa:"Stati Uniti",italia:"Italia",eco:"Economia",sci:"Scienza e clima",sport:"Sport",cult:"Cultura"};
+const MESI=["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"];
+const S=[
+{id:"maduro",m:0,d:"3 gennaio",c:"esteri",s:"Gli USA catturano Maduro",t:"Gli Stati Uniti attaccano il Venezuela e catturano Maduro",b:"Con un raid lampo le forze americane prelevano il presidente Nicolás Maduro e la moglie Cilia Flores e li portano a New York, dove sono incriminati per droga e armi. Trump annuncia che gli USA \"gestiranno\" il Paese durante la transizione; l'UE chiede moderazione e rispetto del diritto internazionale."},
+{id:"olimpiadi",m:1,d:"6–22 febbraio",c:"sport",s:"Olimpiadi di Milano Cortina",t:"Milano Cortina: Norvegia prima, Italia mai così in alto",b:"La Norvegia vince il medagliere con 41 medaglie e 18 ori, trascinata dai sei ori su sei di Johannes Klæbo. L'Italia padrona di casa firma i suoi Giochi invernali migliori di sempre: 30 medaglie e 10 ori, terza nel medagliere. Lucas Pinheiro Braathen regala al Brasile il primo oro invernale del Sudamerica; gli USA battono il record di ori (12)."},
+{id:"iran",m:1,d:"28 febbraio",c:"esteri",s:"USA e Israele attaccano l'Iran",t:"Inizia la guerra all'Iran, ucciso Khamenei",b:"Raid congiunti di Stati Uniti e Israele colpiscono l'Iran; tra le vittime c'è la Guida suprema Ali Khamenei. È l'inizio del conflitto che dominerà l'anno: secondo il monitoraggio dei media di Onclusive è la notizia più seguita del 2026."},
+{id:"sanremo",m:1,d:"28 febbraio",c:"cult",s:"Sanremo a Sal Da Vinci",t:"Sal Da Vinci vince il 76° Festival di Sanremo",b:"Con \"Per sempre sì\" Sal Da Vinci conquista l'Ariston davanti a Sayf, che vince il televoto, e Ditonellapiaga. Conquista così il posto per l'Eurovision di maggio a Vienna."},
+{id:"hormuz",m:2,d:"Inizio marzo",c:"eco",s:"Hormuz chiuso, petrolio alle stelle",t:"Hormuz chiuso, il petrolio sopra i 120 dollari",b:"Teheran chiude lo Stretto alle navi dei Paesi \"ostili\". Il Brent arriva a oltre il 65% sopra i livelli prebellici e supera i 120 dollari, massimo da quattro anni. Gli economisti parlano di rischio stagflazione; il FMI taglia la crescita mondiale 2026 al 3%."},
+{id:"referendum",m:2,d:"22–23 marzo",c:"italia",s:"Referendum giustizia: vince il No",t:"Referendum sulla giustizia, vince il No con il 53,7%",b:"La riforma costituzionale della giustizia voluta dal governo viene bocciata: No al 53,74%, Sì al 46,26%. Giorgia Meloni esprime \"rammarico\" ma esclude crisi ed elezioni anticipate; il 26 marzo si dimette la ministra Daniela Santanchè."},
+{id:"artemis",m:3,d:"1–10 aprile",c:"sci",s:"Artemis II attorno alla Luna",t:"Artemis II riporta l'uomo attorno alla Luna dopo 54 anni",b:"Reid Wiseman, Victor Glover, Christina Koch e il canadese Jeremy Hansen partono il 1° aprile da Cape Canaveral, sorvolano la Luna e ammarano nel Pacifico il 10 aprile. Battono il record di distanza dalla Terra che apparteneva all'Apollo 13 (1970)."},
+{id:"tregua",m:3,d:"8 aprile",c:"esteri",s:"Prima tregua USA-Iran",t:"Tregua USA-Iran mediata dal Pakistan",b:"Una tregua di due settimane apre la strada ai negoziati. Il 14 giugno arriva il Memorandum d'intesa di Islamabad in 14 punti, con Qatar e Oman; il 18 giugno gli USA tolgono il blocco navale e il 19 giugno parte la tregua tra Israele ed Hezbollah."},
+{id:"warsh",m:4,d:"Maggio",c:"eco",s:"Warsh alla guida della Fed",t:"Kevin Warsh succede a Powell alla Federal Reserve",b:"Kevin Warsh presta giuramento come presidente della banca centrale americana, al posto di Jerome Powell, in un anno di inflazione risalita per lo shock energetico."},
+{id:"mondiali",m:6,d:"19 luglio",c:"sport",s:"Spagna campione del mondo",t:"Mondiali a 48 squadre: la Spagna batte l'Argentina 1-0",b:"Nel primo Mondiale a 48 squadre, ospitato da USA, Canada e Messico, la Spagna vince la finale al MetLife Stadium con un gol di Ferran Torres al 106'. È il secondo titolo dopo il 2010. Rodri pallone d'oro del torneo; l'ultimo Mondiale di Messi si chiude con una sconfitta."},
+{id:"crollo",m:6,d:"8 luglio",c:"esteri",s:"Crolla la tregua, Hormuz chiuso a tutti",t:"Crolla il cessate il fuoco, lo Stretto chiuso a ogni nave straniera",b:"Dopo attacchi iraniani a mercantili, la tregua salta. L'Iran chiude Hormuz a tutto il traffico straniero; a fine settembre transitano 17 navi al giorno contro le circa 88 di prima della guerra. A inizio dicembre non c'è alcun accordo in vigore."},
+{id:"inflazione",m:7,d:"Agosto",c:"italia",s:"Inflazione italiana al 3,3%",t:"In Italia l'inflazione tocca il 3,3%",b:"Il caro energia spinge i prezzi al massimo dell'anno (dall'1,0% di gennaio). La crescita regge meglio del previsto, con l'UPB che alza la stima 2026 allo 0,9%, ma il debito supera i 3.200 miliardi di euro. La manovra taglia l'Irpef sul secondo scaglione dal 35% al 33%."},
+{id:"nobel",m:9,d:"8–9 ottobre",c:"cult",s:"Nobel a Anne Carson e Navi Pillay",t:"Nobel: letteratura ad Anne Carson, pace a Navi Pillay",b:"La poetessa e classicista canadese Anne Carson vince il Nobel per la letteratura. Il premio per la pace va alla giurista sudafricana Navi Pillay, ex Alta commissaria ONU per i diritti umani: il comitato lo presenta come una difesa del diritto internazionale sotto attacco."},
+{id:"midterm",m:10,d:"3 novembre",c:"usa",s:"Midterm: i democratici prendono il Congresso",t:"Midterm, i democratici conquistano Camera e Senato",b:"Netta sconfitta per il Partito repubblicano: i democratici ribaltano entrambe le camere, con circa 54 seggi su 100 al Senato. In Texas James Talarico batte Ken Paxton; il voto è letto come una bocciatura della guerra all'Iran e del caro vita. Lo speaker Mike Johnson non si candida a leader della minoranza."},
+{id:"ucraina",m:10,d:"10–11 novembre",c:"esteri",s:"Ucraina: colloqui ad Abu Dhabi",t:"Ucraina, quinto anno di guerra e negoziati a tre",b:"Dopo i colloqui di febbraio, Ucraina, Russia e USA si incontrano ad Abu Dhabi; il 12 novembre gli inviati americani vedono Putin a Mosca. Gli europei propongono un quadro con revoca graduale delle sanzioni e clausola di ripristino. A dicembre non c'è tregua e il Cremlino esclude un cessate il fuoco per Capodanno."},
+{id:"cop31",m:10,d:"9–22 novembre",c:"sci",s:"COP31 senza Patto di Antalya",t:"Clima: la COP31 di Antalya chiude senza accordo politico",b:"La conferenza più lunga di sempre, con un record di 92.000 partecipanti, non trova il consenso sul \"Patto di Antalya\": UE, Regno Unito e Paesi vulnerabili lo respingono per la debolezza su uscita dai fossili e finanza. Passano solo decisioni tecniche su adattamento, finanza e mercati del carbonio."},
+{id:"antonelli",m:11,d:"6 dicembre",c:"sport",s:"Antonelli campione di F1",t:"Kimi Antonelli campione del mondo di Formula 1",b:"Il giovane bolognese della Mercedes chiude la stagione con 10 vittorie e 442 punti, 101 in più di Max Verstappen, conquistando il titolo prima dell'ultima gara. Mercedes vince anche il mondiale costruttori; ad Abu Dhabi, il 6 dicembre, vince Verstappen."},
+{id:"musk",m:-1,d:"Nel corso dell'anno",c:"eco",s:"",t:"SpaceX in Borsa, Musk primo \"trilionario\"",b:"La quotazione di SpaceX, l'azienda di razzi e intelligenza artificiale di Elon Musk, porta il suo patrimonio oltre i mille miliardi di dollari: è il primo nella storia."},
+{id:"ia",m:-1,d:"Nel corso dell'anno",c:"eco",s:"",t:"L'intelligenza artificiale assorbe 700 miliardi",b:"Le grandi aziende tecnologiche spendono quasi 700 miliardi di dollari in infrastrutture per l'IA. Apple si affida a un modello Gemini di Google per Siri, mentre i timori sul lavoro crescono con i tagli annunciati da Meta."},
+{id:"corte",m:-1,d:"Nel corso dell'anno",c:"usa",s:"",t:"La Corte Suprema salva la cittadinanza per nascita",b:"I giudici respingono il tentativo dell'amministrazione Trump di abolire lo ius soli garantito dal 14° emendamento."}
+];
+const NUMS=[["30","medaglie dell'Italia a Milano Cortina, record storico (10 ori)","italia"],["6/6","ori di Klæbo nello sci di fondo","sport"],["106'","il minuto del gol di Ferran Torres in finale","sport"],["695.081","miglia percorse da Artemis II","sci"],["53,74%","i No al referendum sulla giustizia","italia"],["+65%","il Brent sopra i livelli prebellici al picco","eco"],["0,9%","crescita italiana 2026 stimata dall'UPB","eco"],["92.000","partecipanti alla COP31, un record","sci"]];
+const OBIT=[["13 gen","Scott Adams","fumettista, creatore di Dilbert"],["19 gen","Valentino Garavani","stilista, 93 anni"],["30 gen","Catherine O'Hara","attrice, \"Mamma ho perso l'aereo\""],["15 feb","Robert Duvall","attore, 95 anni"],["17 feb","Jesse Jackson","leader dei diritti civili"],["19 feb","Eric Dane","attore, \"Grey's Anatomy\""],["27 feb","Neil Sedaka","cantautore, 86 anni"],["28 feb","Ali Khamenei","Guida suprema dell'Iran"],["19 mar","Chuck Norris","attore e campione di arti marziali"],["20 mar","Robert Mueller","ex direttore dell'FBI"]];
+const SRC=[["CNN, 2026 In Review Fast Facts","https://www.cnn.com/us/2026-in-review"],["Onclusive, Top news stories 2026","https://onclusive.com/resources/blog/top-news-stories-2026"],["PBS, la cattura di Maduro","https://www.pbs.org/newshour/world/what-we-know-about-a-u-s-strike-that-captured-venezuelas-maduro"],["Al Jazeera, come si è svolto l'attacco al Venezuela","https://www.aljazeera.com/news/2026/1/4/how-the-us-attack-on-venezuela-abduction-of-maduro-unfolded"],["TIME, cronologia della guerra USA-Iran","https://time.com/article/2026/06/22/how-did-we-get-here-a-timeline-of-the-u-s--iran-war/"],["Wikipedia, 2026 Iran war ceasefire","https://en.wikipedia.org/wiki/2026_Iran_war_ceasefire"],["Axios, petrolio e Hormuz","https://www.axios.com/2026/03/12/oil-prices-iran-strait-of-hormuz"],["NPR, l'economia dopo la fine della tregua","https://www.michiganpublic.org/2026-07-08/tensions-with-iran-add-fresh-uncertainty-to-an-already-shaky-global-economy"],["NBC, i momenti di Milano Cortina 2026","https://www.nbcnewyork.com/olympics/2026-milan-cortina/moments-that-defined-the-milan-cortina-winter-olympics/6467604/"],["Euronews, Sal Da Vinci vince Sanremo","https://it.euronews.com/2026/03/01/sal-da-vinci-ha-vinto-la-76esima-edizione-del-festival-di-sanremo"],["Open, risultati del referendum sulla giustizia","https://www.open.online/2026/03/23/referendum-giustizia-2026-risultati-diretta/"],["NASA, il rientro di Artemis II","https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/"],["FIFA, Spagna campione del mondo","https://inside.fifa.com/en/news/spain-crowned-world-cup-2026-champions-new-york-new-jersey"],["Bergamonews, Italia 2026: crescita lenta ed energia cara","https://www.bergamonews.it/2026/08/30/italia-2026-crescita-lenta-energia-cara-e-manovra-elettorale-allorizzonte/918456"],["Nobel Prize, Pace 2026","https://www.nobelprize.org/prizes/peace/2026/summary/"],["Washington Examiner, lezioni dal voto di midterm","https://www.washingtonexaminer.com/news/campaigns/4791815/takeaways-2026-midterm-elections/"],["Kyiv Independent, quadro europeo per i negoziati","https://kyivindependent.com/europe-outlines-framework-for-russia-peace-talks-develops-sanctions-snapback-mechanism-politico-reports/"],["Carbon Brief, i risultati della COP31","https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya-"],["Dubicars, Abu Dhabi e il riepilogo della stagione F1","https://www.dubicars.com/news/abu-dhabi-grand-prix-2026-results.html"],["CBS News, Notable deaths in 2026","https://www.cbsnews.com/pictures/notable-deaths-in-2026/"]];
+
+const esc=v=>String(v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+let sel="tutte";
+const flt=document.getElementById("flt"),cal=document.getElementById("cal"),sto=document.getElementById("stories"),cnt=document.getElementById("cnt");
+
+flt.innerHTML=`<button class="f" id="f-tutte" data-k="tutte" aria-pressed="true">Tutte</button>`+Object.entries(CAT).map(([k,v])=>`<button class="f" id="f-${k}" data-k="${k}" style="--c:var(--${k})" aria-pressed="false">${esc(v)}</button>`).join("");
+
+cal.innerHTML="<ol>"+MESI.map((mn,i)=>{const it=S.filter(x=>x.m===i);return `<li class="m"><div class="mn">${mn}<i>${it.length||""}</i></div>${it.map(x=>`<button class="chip" data-id="${x.id}" data-c="${x.c}" style="--c:var(--${x.c})"><small>${esc(x.d)}</small>${esc(x.s)}</button>`).join("")}</li>`}).join("")+"</ol>";
+
+function render(){
+  const list=S.filter(x=>sel==="tutte"||x.c===sel);
+  sto.innerHTML=list.length?list.map(x=>`<article class="st" id="n-${x.id}" style="--c:var(--${x.c})"><div class="tg"><span>${esc(CAT[x.c])}</span><time>${esc(x.d)}</time></div><h3>${esc(x.t)}</h3><p>${esc(x.b)}</p></article>`).join(""):`<p class="empty">Nessuna notizia in questa sezione.</p>`;
+  cnt.textContent=list.length+(list.length===1?" articolo":" articoli");
+  document.getElementById("sth").textContent=sel==="tutte"?"Tutte le notizie":CAT[sel];
+  for(const b of flt.querySelectorAll(".f"))b.setAttribute("aria-pressed",String(b.dataset.k===sel));
+  for(const c of cal.querySelectorAll(".chip"))c.classList.toggle("dim",sel!=="tutte"&&c.dataset.c!==sel);
+}
+flt.addEventListener("click",e=>{const b=e.target.closest(".f");if(!b)return;sel=b.dataset.k;try{localStorage.setItem("n26-sel",sel)}catch(_){}render()});
+cal.addEventListener("click",e=>{
+  const b=e.target.closest(".chip");if(!b)return;
+  const x=S.find(s=>s.id===b.dataset.id);
+  if(sel!=="tutte"&&x.c!==sel){sel="tutte";render()}
+  const el=document.getElementById("n-"+x.id);if(!el)return;
+  el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  el.classList.remove("hl");void el.offsetWidth;el.classList.add("hl");
+});
+try{const v=localStorage.getItem("n26-sel");if(v&&(v==="tutte"||CAT[v]))sel=v}catch(_){}
+render();
+
+document.getElementById("nums").innerHTML=NUMS.map(([n,t,c])=>`<div style="--c:var(--${c})"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join("");
+document.getElementById("obit").innerHTML=OBIT.map(([d,n,t])=>`<li><time>${esc(d)}</time><div><b>${esc(n)}</b><span>${esc(t)}</span></div></li>`).join("");
+document.getElementById("src").innerHTML=SRC.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("");
+}
+</script>
+</body>
+</html>
