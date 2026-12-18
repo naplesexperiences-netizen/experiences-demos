@@ -1,0 +1,584 @@
+anno_scolastico,personale,ordine_file,cod_comune,comune,entrate,uscite,saldo,interni,accantonamenti
+2025/26,docenti,primaria,A024,Acerra,43,9,34,12,0
+2025/26,docenti,primaria,A064,Afragola,46,18,28,7,0
+2025/26,docenti,primaria,A068,Agerola,8,5,3,2,0
+2025/26,docenti,primaria,A268,Anacapri,3,10,-7,0,0
+2025/26,docenti,primaria,A455,Arzano,19,6,13,2,0
+2025/26,docenti,primaria,A535,Bacoli,8,1,7,0,0
+2025/26,docenti,primaria,A617,Barano d'Ischia,5,7,-2,0,0
+2025/26,docenti,primaria,B076,Boscoreale,9,8,1,5,0
+2025/26,docenti,primaria,B077,Boscotrecase,4,2,2,0,0
+2025/26,docenti,primaria,B227,Brusciano,8,1,7,0,0
+2025/26,docenti,primaria,B371,Caivano,12,8,4,2,0
+2025/26,docenti,primaria,B452,Calvizzano,5,0,5,0,0
+2025/26,docenti,primaria,B759,Cardito,5,5,0,0,0
+2025/26,docenti,primaria,B905,Casalnuovo di Napoli,49,35,14,4,0
+2025/26,docenti,primaria,B924,Casamicciola Terme,1,1,0,1,0
+2025/26,docenti,primaria,B925,Casandrino,5,0,5,0,0
+2025/26,docenti,primaria,B946,Casavatore,9,7,2,1,0
+2025/26,docenti,primaria,B990,Casoria,34,19,15,8,0
+2025/26,docenti,primaria,C129,Castellammare di Stabia,32,10,22,10,0
+2025/26,docenti,primaria,C495,Cercola,10,4,6,0,0
+2025/26,docenti,primaria,C675,Cicciano,7,0,7,1,0
+2025/26,docenti,primaria,C697,Cimitile,6,2,4,0,0
+2025/26,docenti,primaria,D170,Crispano,2,0,2,0,0
+2025/26,docenti,primaria,D702,Forio,6,20,-14,1,0
+2025/26,docenti,primaria,D789,Frattamaggiore,27,10,17,4,0
+2025/26,docenti,primaria,D790,Frattaminore,13,5,8,0,0
+2025/26,docenti,primaria,E054,Giugliano in Campania,33,7,26,10,0
+2025/26,docenti,primaria,E131,Gragnano,18,7,11,3,0
+2025/26,docenti,primaria,E224,Grumo Nevano,7,3,4,0,0
+2025/26,docenti,primaria,E329,Ischia,2,3,-1,0,0
+2025/26,docenti,primaria,E396,Lacco Ameno,0,2,-2,0,0
+2025/26,docenti,primaria,E557,Lettere,8,5,3,1,0
+2025/26,docenti,primaria,E906,Marano di Napoli,27,17,10,3,0
+2025/26,docenti,primaria,E954,Mariglianella,3,1,2,0,0
+2025/26,docenti,primaria,E955,Marigliano,14,2,12,1,0
+2025/26,docenti,primaria,F030,Massa Lubrense,3,1,2,0,0
+2025/26,docenti,primaria,F111,Melito di Napoli,4,3,1,1,0
+2025/26,docenti,primaria,F162,Meta,4,1,3,0,0
+2025/26,docenti,primaria,F488,Monte di Procida,5,8,-3,0,0
+2025/26,docenti,primaria,F799,Mugnano di Napoli,6,1,5,0,0
+2025/26,docenti,primaria,F839,Napoli,269,268,1,131,0
+2025/26,docenti,primaria,F924,Nola,10,4,6,2,0
+2025/26,docenti,primaria,G190,Ottaviano,10,3,7,3,0
+2025/26,docenti,primaria,G283,Palma Campania,11,2,9,0,0
+2025/26,docenti,primaria,G309,Villaricca,16,2,14,3,0
+2025/26,docenti,primaria,G568,Piano di Sorrento,8,2,6,1,0
+2025/26,docenti,primaria,G670,Pimonte,8,8,0,1,0
+2025/26,docenti,primaria,G762,Poggiomarino,12,7,5,3,0
+2025/26,docenti,primaria,G795,Pollena Trocchia,3,6,-3,0,0
+2025/26,docenti,primaria,G812,Pomigliano d'Arco,23,8,15,10,0
+2025/26,docenti,primaria,G813,Pompei,9,5,4,0,0
+2025/26,docenti,primaria,G902,Portici,18,6,12,7,0
+2025/26,docenti,primaria,G964,Pozzuoli,43,21,22,11,0
+2025/26,docenti,primaria,H072,Procida,3,0,3,0,0
+2025/26,docenti,primaria,H101,Qualiano,8,0,8,0,0
+2025/26,docenti,primaria,H114,Quarto,24,9,15,5,0
+2025/26,docenti,primaria,H243,Ercolano,21,16,5,2,0
+2025/26,docenti,primaria,H433,Roccarainola,5,0,5,0,0
+2025/26,docenti,primaria,H860,San Gennaro Vesuviano,4,1,3,0,0
+2025/26,docenti,primaria,H892,San Giorgio a Cremano,24,21,3,7,0
+2025/26,docenti,primaria,H931,San Giuseppe Vesuviano,18,3,15,3,0
+2025/26,docenti,primaria,I151,San Sebastiano al Vesuvio,2,1,1,0,0
+2025/26,docenti,primaria,I208,Sant'Agnello,4,0,4,0,0
+2025/26,docenti,primaria,I262,Sant'Anastasia,13,9,4,0,0
+2025/26,docenti,primaria,I293,Sant'Antimo,25,7,18,1,0
+2025/26,docenti,primaria,I300,Sant'Antonio Abate,11,7,4,2,0
+2025/26,docenti,primaria,I391,San Vitaliano,4,1,3,0,0
+2025/26,docenti,primaria,I469,Saviano,0,2,-2,1,0
+2025/26,docenti,primaria,I820,Somma Vesuviana,6,2,4,1,0
+2025/26,docenti,primaria,I862,Sorrento,8,0,8,1,0
+2025/26,docenti,primaria,I978,Striano,3,2,1,1,0
+2025/26,docenti,primaria,L142,Terzigno,6,0,6,1,0
+2025/26,docenti,primaria,L245,Torre Annunziata,23,17,6,5,0
+2025/26,docenti,primaria,L259,Torre del Greco,31,54,-23,8,0
+2025/26,docenti,primaria,L845,Vico Equense,9,2,7,2,0
+2025/26,docenti,primaria,M072,Visciano,4,3,1,0,0
+2025/26,docenti,primaria,M115,Volla,22,16,6,3,0
+2025/26,docenti,primaria,M273,Santa Maria la Carità,15,11,4,1,0
+2025/26,docenti,primaria,M280,Trecase,9,8,1,3,0
+2025/26,docenti,secondaria I grado,A024,Acerra,16,15,1,1,4
+2025/26,docenti,secondaria I grado,A064,Afragola,22,15,7,1,19
+2025/26,docenti,secondaria I grado,A068,Agerola,4,0,4,0,0
+2025/26,docenti,secondaria I grado,A268,Anacapri,6,5,1,0,0
+2025/26,docenti,secondaria I grado,A455,Arzano,13,12,1,1,4
+2025/26,docenti,secondaria I grado,A535,Bacoli,8,4,4,1,0
+2025/26,docenti,secondaria I grado,A617,Barano d'Ischia,3,0,3,1,1
+2025/26,docenti,secondaria I grado,B076,Boscoreale,3,7,-4,2,1
+2025/26,docenti,secondaria I grado,B077,Boscotrecase,1,0,1,0,0
+2025/26,docenti,secondaria I grado,B227,Brusciano,6,2,4,0,0
+2025/26,docenti,secondaria I grado,B371,Caivano,9,14,-5,0,5
+2025/26,docenti,secondaria I grado,B452,Calvizzano,2,0,2,0,0
+2025/26,docenti,secondaria I grado,B759,Cardito,1,2,-1,0,0
+2025/26,docenti,secondaria I grado,B905,Casalnuovo di Napoli,23,16,7,0,10
+2025/26,docenti,secondaria I grado,B924,Casamicciola Terme,0,1,-1,0,0
+2025/26,docenti,secondaria I grado,B925,Casandrino,2,2,0,0,1
+2025/26,docenti,secondaria I grado,B946,Casavatore,8,5,3,0,2
+2025/26,docenti,secondaria I grado,B990,Casoria,30,14,16,0,6
+2025/26,docenti,secondaria I grado,C129,Castellammare di Stabia,12,8,4,7,4
+2025/26,docenti,secondaria I grado,C188,Castello di Cisterna,2,2,0,0,0
+2025/26,docenti,secondaria I grado,C495,Cercola,3,2,1,1,0
+2025/26,docenti,secondaria I grado,C675,Cicciano,9,1,8,0,0
+2025/26,docenti,secondaria I grado,C697,Cimitile,3,0,3,0,0
+2025/26,docenti,secondaria I grado,D170,Crispano,2,2,0,0,4
+2025/26,docenti,secondaria I grado,D702,Forio,1,4,-3,0,2
+2025/26,docenti,secondaria I grado,D789,Frattamaggiore,12,4,8,1,0
+2025/26,docenti,secondaria I grado,D790,Frattaminore,5,4,1,0,2
+2025/26,docenti,secondaria I grado,E054,Giugliano in Campania,23,9,14,3,9
+2025/26,docenti,secondaria I grado,E131,Gragnano,10,5,5,2,0
+2025/26,docenti,secondaria I grado,E224,Grumo Nevano,3,2,1,0,1
+2025/26,docenti,secondaria I grado,E329,Ischia,1,2,-1,1,0
+2025/26,docenti,secondaria I grado,E396,Lacco Ameno,1,2,-1,0,0
+2025/26,docenti,secondaria I grado,E557,Lettere,1,3,-2,0,0
+2025/26,docenti,secondaria I grado,E906,Marano di Napoli,22,15,7,2,10
+2025/26,docenti,secondaria I grado,E954,Mariglianella,3,1,2,0,0
+2025/26,docenti,secondaria I grado,E955,Marigliano,15,3,12,1,1
+2025/26,docenti,secondaria I grado,F030,Massa Lubrense,4,2,2,0,2
+2025/26,docenti,secondaria I grado,F111,Melito di Napoli,13,5,8,0,2
+2025/26,docenti,secondaria I grado,F162,Meta,1,1,0,0,1
+2025/26,docenti,secondaria I grado,F488,Monte di Procida,2,0,2,0,0
+2025/26,docenti,secondaria I grado,F799,Mugnano di Napoli,5,3,2,0,0
+2025/26,docenti,secondaria I grado,F839,Napoli,149,104,45,99,46
+2025/26,docenti,secondaria I grado,F924,Nola,9,1,8,1,0
+2025/26,docenti,secondaria I grado,G190,Ottaviano,17,7,10,0,0
+2025/26,docenti,secondaria I grado,G283,Palma Campania,9,2,7,0,0
+2025/26,docenti,secondaria I grado,G309,Villaricca,2,5,-3,2,2
+2025/26,docenti,secondaria I grado,G568,Piano di Sorrento,1,2,-1,0,0
+2025/26,docenti,secondaria I grado,G670,Pimonte,3,3,0,1,1
+2025/26,docenti,secondaria I grado,G762,Poggiomarino,8,5,3,1,1
+2025/26,docenti,secondaria I grado,G795,Pollena Trocchia,10,2,8,0,3
+2025/26,docenti,secondaria I grado,G812,Pomigliano d'Arco,22,4,18,1,2
+2025/26,docenti,secondaria I grado,G813,Pompei,8,8,0,0,0
+2025/26,docenti,secondaria I grado,G902,Portici,9,4,5,3,0
+2025/26,docenti,secondaria I grado,G964,Pozzuoli,11,10,1,8,7
+2025/26,docenti,secondaria I grado,H072,Procida,1,0,1,0,0
+2025/26,docenti,secondaria I grado,H101,Qualiano,13,3,10,1,4
+2025/26,docenti,secondaria I grado,H114,Quarto,7,3,4,0,10
+2025/26,docenti,secondaria I grado,H243,Ercolano,12,14,-2,1,8
+2025/26,docenti,secondaria I grado,H433,Roccarainola,0,1,-1,0,0
+2025/26,docenti,secondaria I grado,H860,San Gennaro Vesuviano,1,2,-1,0,0
+2025/26,docenti,secondaria I grado,H892,San Giorgio a Cremano,14,7,7,0,3
+2025/26,docenti,secondaria I grado,H931,San Giuseppe Vesuviano,13,2,11,0,0
+2025/26,docenti,secondaria I grado,I151,San Sebastiano al Vesuvio,1,1,0,0,0
+2025/26,docenti,secondaria I grado,I208,Sant'Agnello,0,6,-6,0,0
+2025/26,docenti,secondaria I grado,I262,Sant'Anastasia,8,6,2,0,2
+2025/26,docenti,secondaria I grado,I293,Sant'Antimo,14,9,5,1,15
+2025/26,docenti,secondaria I grado,I300,Sant'Antonio Abate,7,4,3,0,0
+2025/26,docenti,secondaria I grado,I469,Saviano,4,4,0,0,0
+2025/26,docenti,secondaria I grado,I540,Scisciano,5,0,5,0,0
+2025/26,docenti,secondaria I grado,I820,Somma Vesuviana,12,3,9,0,2
+2025/26,docenti,secondaria I grado,I862,Sorrento,7,0,7,2,0
+2025/26,docenti,secondaria I grado,I978,Striano,3,5,-2,0,0
+2025/26,docenti,secondaria I grado,L142,Terzigno,2,1,1,0,0
+2025/26,docenti,secondaria I grado,L245,Torre Annunziata,12,2,10,3,2
+2025/26,docenti,secondaria I grado,L259,Torre del Greco,29,8,21,3,4
+2025/26,docenti,secondaria I grado,L845,Vico Equense,2,3,-1,0,0
+2025/26,docenti,secondaria I grado,M072,Visciano,3,3,0,0,0
+2025/26,docenti,secondaria I grado,M115,Volla,10,11,-1,0,6
+2025/26,docenti,secondaria I grado,M273,Santa Maria la Carità,8,0,8,0,0
+2025/26,docenti,secondaria I grado,M280,Trecase,3,2,1,0,1
+2025/26,docenti,secondaria II grado,A024,Acerra,22,13,9,0,6
+2025/26,docenti,secondaria II grado,A064,Afragola,32,24,8,6,7
+2025/26,docenti,secondaria II grado,A268,Anacapri,2,5,-3,0,0
+2025/26,docenti,secondaria II grado,A455,Arzano,25,12,13,1,5
+2025/26,docenti,secondaria II grado,A535,Bacoli,6,3,3,0,0
+2025/26,docenti,secondaria II grado,A617,Barano d'Ischia,0,1,-1,0,0
+2025/26,docenti,secondaria II grado,B076,Boscoreale,0,3,-3,0,0
+2025/26,docenti,secondaria II grado,B371,Caivano,22,12,10,2,3
+2025/26,docenti,secondaria II grado,B452,Calvizzano,0,4,-4,0,0
+2025/26,docenti,secondaria II grado,B905,Casalnuovo di Napoli,8,9,-1,0,0
+2025/26,docenti,secondaria II grado,B924,Casamicciola Terme,17,18,-1,2,2
+2025/26,docenti,secondaria II grado,B946,Casavatore,0,5,-5,0,0
+2025/26,docenti,secondaria II grado,B990,Casoria,23,17,6,4,5
+2025/26,docenti,secondaria II grado,C129,Castellammare di Stabia,52,28,24,23,10
+2025/26,docenti,secondaria II grado,C495,Cercola,0,1,-1,0,0
+2025/26,docenti,secondaria II grado,C675,Cicciano,17,8,9,2,2
+2025/26,docenti,secondaria II grado,D789,Frattamaggiore,25,13,12,1,10
+2025/26,docenti,secondaria II grado,E054,Giugliano in Campania,40,28,12,10,14
+2025/26,docenti,secondaria II grado,E131,Gragnano,10,9,1,0,0
+2025/26,docenti,secondaria II grado,E224,Grumo Nevano,0,1,-1,0,0
+2025/26,docenti,secondaria II grado,E329,Ischia,16,24,-8,2,2
+2025/26,docenti,secondaria II grado,E396,Lacco Ameno,0,1,-1,0,0
+2025/26,docenti,secondaria II grado,E906,Marano di Napoli,18,8,10,3,1
+2025/26,docenti,secondaria II grado,E955,Marigliano,19,10,9,1,2
+2025/26,docenti,secondaria II grado,F030,Massa Lubrense,0,1,-1,0,0
+2025/26,docenti,secondaria II grado,F111,Melito di Napoli,5,5,0,3,2
+2025/26,docenti,secondaria II grado,F162,Meta,4,1,3,0,0
+2025/26,docenti,secondaria II grado,F488,Monte di Procida,0,1,-1,0,0
+2025/26,docenti,secondaria II grado,F799,Mugnano di Napoli,0,2,-2,0,0
+2025/26,docenti,secondaria II grado,F839,Napoli,266,135,131,217,55
+2025/26,docenti,secondaria II grado,F924,Nola,27,11,16,1,5
+2025/26,docenti,secondaria II grado,G190,Ottaviano,20,6,14,0,9
+2025/26,docenti,secondaria II grado,G283,Palma Campania,5,5,0,0,0
+2025/26,docenti,secondaria II grado,G309,Villaricca,0,2,-2,0,0
+2025/26,docenti,secondaria II grado,G568,Piano di Sorrento,6,5,1,0,0
+2025/26,docenti,secondaria II grado,G762,Poggiomarino,11,2,9,0,0
+2025/26,docenti,secondaria II grado,G795,Pollena Trocchia,0,1,-1,0,0
+2025/26,docenti,secondaria II grado,G812,Pomigliano d'Arco,53,26,27,8,6
+2025/26,docenti,secondaria II grado,G813,Pompei,20,10,10,0,0
+2025/26,docenti,secondaria II grado,G902,Portici,21,20,1,3,2
+2025/26,docenti,secondaria II grado,G964,Pozzuoli,29,26,3,16,9
+2025/26,docenti,secondaria II grado,H072,Procida,3,8,-5,2,0
+2025/26,docenti,secondaria II grado,H101,Qualiano,0,3,-3,0,0
+2025/26,docenti,secondaria II grado,H114,Quarto,15,7,8,1,1
+2025/26,docenti,secondaria II grado,H243,Ercolano,12,4,8,0,2
+2025/26,docenti,secondaria II grado,H860,San Gennaro Vesuviano,5,4,1,0,0
+2025/26,docenti,secondaria II grado,H892,San Giorgio a Cremano,28,20,8,3,3
+2025/26,docenti,secondaria II grado,H931,San Giuseppe Vesuviano,4,3,1,0,0
+2025/26,docenti,secondaria II grado,I151,San Sebastiano al Vesuvio,5,8,-3,0,0
+2025/26,docenti,secondaria II grado,I262,Sant'Anastasia,12,10,2,1,0
+2025/26,docenti,secondaria II grado,I293,Sant'Antimo,17,24,-7,2,4
+2025/26,docenti,secondaria II grado,I469,Saviano,5,6,-1,0,3
+2025/26,docenti,secondaria II grado,I820,Somma Vesuviana,9,2,7,0,8
+2025/26,docenti,secondaria II grado,I862,Sorrento,19,16,3,3,1
+2025/26,docenti,secondaria II grado,I978,Striano,4,5,-1,0,1
+2025/26,docenti,secondaria II grado,L245,Torre Annunziata,39,25,14,5,5
+2025/26,docenti,secondaria II grado,L259,Torre del Greco,45,26,19,9,7
+2025/26,docenti,secondaria II grado,L845,Vico Equense,5,5,0,1,0
+2025/26,docenti,secondaria II grado,M115,Volla,0,1,-1,0,0
+2026/27,ATA,ATA,A024,Acerra,17,2,15,5,0
+2026/27,ATA,ATA,A064,Afragola,19,14,5,7,0
+2026/27,ATA,ATA,A068,Agerola,1,0,1,0,0
+2026/27,ATA,ATA,A268,Anacapri,6,9,-3,0,0
+2026/27,ATA,ATA,A455,Arzano,12,8,4,1,0
+2026/27,ATA,ATA,A535,Bacoli,9,7,2,0,0
+2026/27,ATA,ATA,A617,Barano d'Ischia,1,0,1,0,0
+2026/27,ATA,ATA,B076,Boscoreale,3,1,2,1,0
+2026/27,ATA,ATA,B077,Boscotrecase,1,0,1,0,0
+2026/27,ATA,ATA,B227,Brusciano,5,1,4,0,0
+2026/27,ATA,ATA,B371,Caivano,20,16,4,4,0
+2026/27,ATA,ATA,B452,Calvizzano,7,4,3,0,0
+2026/27,ATA,ATA,B759,Cardito,6,3,3,0,0
+2026/27,ATA,ATA,B905,Casalnuovo di Napoli,17,9,8,7,0
+2026/27,ATA,ATA,B924,Casamicciola Terme,5,2,3,0,0
+2026/27,ATA,ATA,B925,Casandrino,4,1,3,0,0
+2026/27,ATA,ATA,B946,Casavatore,9,8,1,0,0
+2026/27,ATA,ATA,B990,Casoria,31,15,16,5,0
+2026/27,ATA,ATA,C129,Castellammare di Stabia,24,9,15,22,0
+2026/27,ATA,ATA,C495,Cercola,7,3,4,0,0
+2026/27,ATA,ATA,C675,Cicciano,6,1,5,4,0
+2026/27,ATA,ATA,C697,Cimitile,4,1,3,0,0
+2026/27,ATA,ATA,D170,Crispano,4,2,2,0,0
+2026/27,ATA,ATA,D789,Frattamaggiore,23,11,12,8,0
+2026/27,ATA,ATA,D790,Frattaminore,3,1,2,0,0
+2026/27,ATA,ATA,E054,Giugliano in Campania,30,8,22,14,0
+2026/27,ATA,ATA,E131,Gragnano,17,2,15,3,0
+2026/27,ATA,ATA,E224,Grumo Nevano,7,1,6,0,0
+2026/27,ATA,ATA,E329,Ischia,12,4,8,3,0
+2026/27,ATA,ATA,E557,Lettere,5,2,3,0,0
+2026/27,ATA,ATA,E906,Marano di Napoli,23,12,11,6,0
+2026/27,ATA,ATA,E954,Mariglianella,1,1,0,0,0
+2026/27,ATA,ATA,E955,Marigliano,13,3,10,8,0
+2026/27,ATA,ATA,F030,Massa Lubrense,13,10,3,0,0
+2026/27,ATA,ATA,F111,Melito di Napoli,6,1,5,2,0
+2026/27,ATA,ATA,F162,Meta,11,9,2,0,0
+2026/27,ATA,ATA,F488,Monte di Procida,7,4,3,0,0
+2026/27,ATA,ATA,F799,Mugnano di Napoli,6,2,4,0,0
+2026/27,ATA,ATA,F839,Napoli,492,311,181,161,0
+2026/27,ATA,ATA,F924,Nola,8,1,7,5,0
+2026/27,ATA,ATA,G190,Ottaviano,14,4,10,6,0
+2026/27,ATA,ATA,G283,Palma Campania,6,0,6,0,0
+2026/27,ATA,ATA,G309,Villaricca,10,3,7,2,0
+2026/27,ATA,ATA,G568,Piano di Sorrento,7,4,3,0,0
+2026/27,ATA,ATA,G670,Pimonte,1,1,0,0,0
+2026/27,ATA,ATA,G762,Poggiomarino,12,1,11,0,0
+2026/27,ATA,ATA,G795,Pollena Trocchia,4,2,2,0,0
+2026/27,ATA,ATA,G812,Pomigliano d'Arco,18,11,7,10,0
+2026/27,ATA,ATA,G813,Pompei,6,2,4,2,0
+2026/27,ATA,ATA,G902,Portici,23,10,13,5,0
+2026/27,ATA,ATA,G964,Pozzuoli,41,27,14,15,0
+2026/27,ATA,ATA,H101,Qualiano,10,2,8,0,0
+2026/27,ATA,ATA,H114,Quarto,20,13,7,2,0
+2026/27,ATA,ATA,H243,Ercolano,19,4,15,4,0
+2026/27,ATA,ATA,H860,San Gennaro Vesuviano,6,1,5,0,0
+2026/27,ATA,ATA,H892,San Giorgio a Cremano,33,14,19,5,0
+2026/27,ATA,ATA,H931,San Giuseppe Vesuviano,11,2,9,4,0
+2026/27,ATA,ATA,I151,San Sebastiano al Vesuvio,4,3,1,0,0
+2026/27,ATA,ATA,I208,Sant'Agnello,3,2,1,0,0
+2026/27,ATA,ATA,I262,Sant'Anastasia,7,5,2,3,0
+2026/27,ATA,ATA,I293,Sant'Antimo,16,1,15,8,0
+2026/27,ATA,ATA,I300,Sant'Antonio Abate,5,2,3,0,0
+2026/27,ATA,ATA,I469,Saviano,9,4,5,1,0
+2026/27,ATA,ATA,I540,Scisciano,3,0,3,0,0
+2026/27,ATA,ATA,I820,Somma Vesuviana,7,3,4,2,0
+2026/27,ATA,ATA,I862,Sorrento,34,35,-1,1,0
+2026/27,ATA,ATA,I978,Striano,5,0,5,0,0
+2026/27,ATA,ATA,L142,Terzigno,3,1,2,0,0
+2026/27,ATA,ATA,L245,Torre Annunziata,14,0,14,11,0
+2026/27,ATA,ATA,L259,Torre del Greco,25,6,19,17,0
+2026/27,ATA,ATA,L845,Vico Equense,7,6,1,0,0
+2026/27,ATA,ATA,M072,Visciano,5,1,4,0,0
+2026/27,ATA,ATA,M115,Volla,5,3,2,2,0
+2026/27,ATA,ATA,M273,Santa Maria la Carità,3,0,3,1,0
+2026/27,ATA,ATA,M280,Trecase,3,0,3,0,0
+2026/27,docenti,infanzia,A024,Acerra,9,8,1,2,0
+2026/27,docenti,infanzia,A064,Afragola,23,4,19,2,0
+2026/27,docenti,infanzia,A068,Agerola,4,4,0,0,0
+2026/27,docenti,infanzia,A268,Anacapri,0,6,-6,0,0
+2026/27,docenti,infanzia,A455,Arzano,6,9,-3,3,0
+2026/27,docenti,infanzia,A535,Bacoli,3,1,2,0,0
+2026/27,docenti,infanzia,A617,Barano d'Ischia,1,11,-10,0,0
+2026/27,docenti,infanzia,B076,Boscoreale,9,7,2,0,0
+2026/27,docenti,infanzia,B077,Boscotrecase,1,0,1,0,0
+2026/27,docenti,infanzia,B227,Brusciano,5,2,3,0,0
+2026/27,docenti,infanzia,B371,Caivano,5,5,0,0,0
+2026/27,docenti,infanzia,B452,Calvizzano,1,0,1,0,0
+2026/27,docenti,infanzia,B759,Cardito,6,3,3,0,0
+2026/27,docenti,infanzia,B905,Casalnuovo di Napoli,16,5,11,0,0
+2026/27,docenti,infanzia,B925,Casandrino,3,1,2,0,0
+2026/27,docenti,infanzia,B946,Casavatore,4,3,1,0,0
+2026/27,docenti,infanzia,B990,Casoria,9,7,2,2,0
+2026/27,docenti,infanzia,C129,Castellammare di Stabia,8,4,4,2,0
+2026/27,docenti,infanzia,C495,Cercola,8,2,6,0,0
+2026/27,docenti,infanzia,C675,Cicciano,5,2,3,0,0
+2026/27,docenti,infanzia,C697,Cimitile,4,0,4,0,0
+2026/27,docenti,infanzia,D170,Crispano,1,0,1,0,0
+2026/27,docenti,infanzia,D702,Forio,1,19,-18,2,0
+2026/27,docenti,infanzia,D789,Frattamaggiore,6,2,4,0,0
+2026/27,docenti,infanzia,D790,Frattaminore,4,3,1,1,0
+2026/27,docenti,infanzia,E054,Giugliano in Campania,20,3,17,9,0
+2026/27,docenti,infanzia,E131,Gragnano,5,3,2,2,0
+2026/27,docenti,infanzia,E224,Grumo Nevano,4,0,4,0,0
+2026/27,docenti,infanzia,E329,Ischia,4,2,2,2,0
+2026/27,docenti,infanzia,E396,Lacco Ameno,0,3,-3,1,0
+2026/27,docenti,infanzia,E557,Lettere,0,2,-2,0,0
+2026/27,docenti,infanzia,E906,Marano di Napoli,13,3,10,0,0
+2026/27,docenti,infanzia,E954,Mariglianella,3,1,2,0,0
+2026/27,docenti,infanzia,E955,Marigliano,6,2,4,0,0
+2026/27,docenti,infanzia,F030,Massa Lubrense,3,1,2,0,0
+2026/27,docenti,infanzia,F111,Melito di Napoli,0,3,-3,1,0
+2026/27,docenti,infanzia,F162,Meta,3,1,2,1,0
+2026/27,docenti,infanzia,F488,Monte di Procida,5,2,3,0,0
+2026/27,docenti,infanzia,F799,Mugnano di Napoli,6,3,3,1,0
+2026/27,docenti,infanzia,F839,Napoli,108,132,-24,56,0
+2026/27,docenti,infanzia,F924,Nola,3,0,3,3,0
+2026/27,docenti,infanzia,G190,Ottaviano,1,0,1,1,0
+2026/27,docenti,infanzia,G283,Palma Campania,7,4,3,0,0
+2026/27,docenti,infanzia,G309,Villaricca,5,1,4,2,0
+2026/27,docenti,infanzia,G670,Pimonte,2,9,-7,0,0
+2026/27,docenti,infanzia,G762,Poggiomarino,0,2,-2,1,0
+2026/27,docenti,infanzia,G812,Pomigliano d'Arco,9,8,1,3,0
+2026/27,docenti,infanzia,G813,Pompei,5,2,3,0,0
+2026/27,docenti,infanzia,G902,Portici,6,5,1,1,0
+2026/27,docenti,infanzia,G964,Pozzuoli,23,5,18,3,0
+2026/27,docenti,infanzia,H072,Procida,3,0,3,0,0
+2026/27,docenti,infanzia,H101,Qualiano,3,1,2,2,0
+2026/27,docenti,infanzia,H114,Quarto,9,5,4,0,0
+2026/27,docenti,infanzia,H243,Ercolano,3,8,-5,2,0
+2026/27,docenti,infanzia,H433,Roccarainola,2,2,0,0,0
+2026/27,docenti,infanzia,H860,San Gennaro Vesuviano,1,0,1,0,0
+2026/27,docenti,infanzia,H892,San Giorgio a Cremano,7,11,-4,0,0
+2026/27,docenti,infanzia,H931,San Giuseppe Vesuviano,7,2,5,0,0
+2026/27,docenti,infanzia,I151,San Sebastiano al Vesuvio,1,1,0,0,0
+2026/27,docenti,infanzia,I262,Sant'Anastasia,5,1,4,0,0
+2026/27,docenti,infanzia,I293,Sant'Antimo,7,0,7,1,0
+2026/27,docenti,infanzia,I300,Sant'Antonio Abate,7,1,6,1,0
+2026/27,docenti,infanzia,I469,Saviano,1,0,1,0,0
+2026/27,docenti,infanzia,I540,Scisciano,2,1,1,0,0
+2026/27,docenti,infanzia,I820,Somma Vesuviana,5,0,5,0,0
+2026/27,docenti,infanzia,I862,Sorrento,1,1,0,0,0
+2026/27,docenti,infanzia,I978,Striano,2,1,1,0,0
+2026/27,docenti,infanzia,L142,Terzigno,5,3,2,1,0
+2026/27,docenti,infanzia,L245,Torre Annunziata,8,5,3,5,0
+2026/27,docenti,infanzia,L259,Torre del Greco,6,15,-9,2,0
+2026/27,docenti,infanzia,L845,Vico Equense,4,1,3,1,0
+2026/27,docenti,infanzia,M072,Visciano,2,2,0,1,0
+2026/27,docenti,infanzia,M115,Volla,17,7,10,3,0
+2026/27,docenti,infanzia,M273,Santa Maria la Carità,4,2,2,0,0
+2026/27,docenti,infanzia,M280,Trecase,1,0,1,0,0
+2026/27,docenti,primaria,A024,Acerra,32,13,19,5,0
+2026/27,docenti,primaria,A064,Afragola,24,23,1,3,0
+2026/27,docenti,primaria,A068,Agerola,5,3,2,0,0
+2026/27,docenti,primaria,A268,Anacapri,1,12,-11,0,3
+2026/27,docenti,primaria,A455,Arzano,12,12,0,1,0
+2026/27,docenti,primaria,A535,Bacoli,9,7,2,0,0
+2026/27,docenti,primaria,A617,Barano d'Ischia,1,6,-5,4,0
+2026/27,docenti,primaria,B076,Boscoreale,9,2,7,4,0
+2026/27,docenti,primaria,B077,Boscotrecase,1,2,-1,0,0
+2026/27,docenti,primaria,B227,Brusciano,8,2,6,1,0
+2026/27,docenti,primaria,B371,Caivano,17,8,9,2,0
+2026/27,docenti,primaria,B759,Cardito,6,0,6,1,0
+2026/27,docenti,primaria,B905,Casalnuovo di Napoli,56,36,20,3,0
+2026/27,docenti,primaria,B924,Casamicciola Terme,3,1,2,0,0
+2026/27,docenti,primaria,B925,Casandrino,3,1,2,0,0
+2026/27,docenti,primaria,B946,Casavatore,2,1,1,0,0
+2026/27,docenti,primaria,B990,Casoria,36,21,15,0,0
+2026/27,docenti,primaria,C129,Castellammare di Stabia,17,4,13,8,0
+2026/27,docenti,primaria,C495,Cercola,16,8,8,1,0
+2026/27,docenti,primaria,C675,Cicciano,6,3,3,0,0
+2026/27,docenti,primaria,C697,Cimitile,2,2,0,0,0
+2026/27,docenti,primaria,D170,Crispano,5,3,2,0,0
+2026/27,docenti,primaria,D702,Forio,1,15,-14,0,6
+2026/27,docenti,primaria,D789,Frattamaggiore,23,8,15,1,0
+2026/27,docenti,primaria,D790,Frattaminore,11,4,7,0,0
+2026/27,docenti,primaria,E054,Giugliano in Campania,41,8,33,9,0
+2026/27,docenti,primaria,E131,Gragnano,12,9,3,0,0
+2026/27,docenti,primaria,E224,Grumo Nevano,6,4,2,0,0
+2026/27,docenti,primaria,E329,Ischia,3,6,-3,0,0
+2026/27,docenti,primaria,E396,Lacco Ameno,2,4,-2,0,0
+2026/27,docenti,primaria,E557,Lettere,2,4,-2,0,0
+2026/27,docenti,primaria,E906,Marano di Napoli,16,7,9,1,0
+2026/27,docenti,primaria,E955,Marigliano,12,5,7,2,0
+2026/27,docenti,primaria,F030,Massa Lubrense,4,3,1,0,0
+2026/27,docenti,primaria,F111,Melito di Napoli,7,5,2,1,0
+2026/27,docenti,primaria,F162,Meta,2,1,1,1,0
+2026/27,docenti,primaria,F488,Monte di Procida,7,5,2,0,0
+2026/27,docenti,primaria,F799,Mugnano di Napoli,11,4,7,1,0
+2026/27,docenti,primaria,F839,Napoli,242,259,-17,128,26
+2026/27,docenti,primaria,F924,Nola,18,2,16,0,0
+2026/27,docenti,primaria,G190,Ottaviano,10,1,9,0,0
+2026/27,docenti,primaria,G283,Palma Campania,15,7,8,1,0
+2026/27,docenti,primaria,G309,Villaricca,6,4,2,1,0
+2026/27,docenti,primaria,G568,Piano di Sorrento,3,1,2,0,0
+2026/27,docenti,primaria,G670,Pimonte,7,3,4,1,0
+2026/27,docenti,primaria,G762,Poggiomarino,8,4,4,0,0
+2026/27,docenti,primaria,G795,Pollena Trocchia,4,8,-4,0,0
+2026/27,docenti,primaria,G812,Pomigliano d'Arco,29,7,22,12,0
+2026/27,docenti,primaria,G813,Pompei,6,6,0,0,0
+2026/27,docenti,primaria,G902,Portici,14,2,12,4,0
+2026/27,docenti,primaria,G964,Pozzuoli,25,17,8,11,0
+2026/27,docenti,primaria,H072,Procida,7,0,7,0,0
+2026/27,docenti,primaria,H101,Qualiano,6,1,5,0,0
+2026/27,docenti,primaria,H114,Quarto,13,8,5,0,0
+2026/27,docenti,primaria,H243,Ercolano,12,13,-1,2,0
+2026/27,docenti,primaria,H433,Roccarainola,5,2,3,0,0
+2026/27,docenti,primaria,H860,San Gennaro Vesuviano,6,3,3,0,0
+2026/27,docenti,primaria,H892,San Giorgio a Cremano,18,23,-5,0,0
+2026/27,docenti,primaria,H931,San Giuseppe Vesuviano,14,8,6,1,0
+2026/27,docenti,primaria,I151,San Sebastiano al Vesuvio,3,2,1,0,0
+2026/27,docenti,primaria,I208,Sant'Agnello,4,1,3,0,0
+2026/27,docenti,primaria,I262,Sant'Anastasia,13,8,5,5,0
+2026/27,docenti,primaria,I293,Sant'Antimo,6,5,1,2,0
+2026/27,docenti,primaria,I300,Sant'Antonio Abate,9,2,7,1,0
+2026/27,docenti,primaria,I391,San Vitaliano,10,0,10,1,0
+2026/27,docenti,primaria,I469,Saviano,3,2,1,0,0
+2026/27,docenti,primaria,I820,Somma Vesuviana,11,3,8,1,0
+2026/27,docenti,primaria,I862,Sorrento,7,1,6,1,0
+2026/27,docenti,primaria,I978,Striano,6,1,5,0,0
+2026/27,docenti,primaria,L142,Terzigno,11,3,8,1,0
+2026/27,docenti,primaria,L245,Torre Annunziata,17,14,3,3,0
+2026/27,docenti,primaria,L259,Torre del Greco,21,26,-5,8,19
+2026/27,docenti,primaria,L845,Vico Equense,13,1,12,2,0
+2026/27,docenti,primaria,M072,Visciano,11,0,11,0,0
+2026/27,docenti,primaria,M115,Volla,14,10,4,2,0
+2026/27,docenti,primaria,M273,Santa Maria la Carità,7,5,2,4,0
+2026/27,docenti,primaria,M280,Trecase,4,7,-3,0,0
+2026/27,docenti,secondaria I grado,A024,Acerra,8,5,3,2,1
+2026/27,docenti,secondaria I grado,A064,Afragola,23,23,0,3,2
+2026/27,docenti,secondaria I grado,A068,Agerola,4,1,3,0,0
+2026/27,docenti,secondaria I grado,A268,Anacapri,0,2,-2,0,4
+2026/27,docenti,secondaria I grado,A455,Arzano,9,14,-5,2,0
+2026/27,docenti,secondaria I grado,A535,Bacoli,5,3,2,0,0
+2026/27,docenti,secondaria I grado,A617,Barano d'Ischia,2,3,-1,2,0
+2026/27,docenti,secondaria I grado,B076,Boscoreale,10,5,5,1,0
+2026/27,docenti,secondaria I grado,B077,Boscotrecase,2,0,2,0,0
+2026/27,docenti,secondaria I grado,B227,Brusciano,4,4,0,0,0
+2026/27,docenti,secondaria I grado,B371,Caivano,8,11,-3,1,0
+2026/27,docenti,secondaria I grado,B452,Calvizzano,5,2,3,0,0
+2026/27,docenti,secondaria I grado,B759,Cardito,1,4,-3,0,0
+2026/27,docenti,secondaria I grado,B905,Casalnuovo di Napoli,11,7,4,0,1
+2026/27,docenti,secondaria I grado,B924,Casamicciola Terme,3,3,0,0,2
+2026/27,docenti,secondaria I grado,B925,Casandrino,3,1,2,0,0
+2026/27,docenti,secondaria I grado,B946,Casavatore,6,4,2,0,0
+2026/27,docenti,secondaria I grado,B990,Casoria,28,19,9,2,0
+2026/27,docenti,secondaria I grado,C129,Castellammare di Stabia,22,6,16,7,0
+2026/27,docenti,secondaria I grado,C495,Cercola,7,3,4,0,0
+2026/27,docenti,secondaria I grado,C675,Cicciano,5,2,3,0,0
+2026/27,docenti,secondaria I grado,C697,Cimitile,4,0,4,0,0
+2026/27,docenti,secondaria I grado,D170,Crispano,1,2,-1,0,0
+2026/27,docenti,secondaria I grado,D702,Forio,3,5,-2,1,6
+2026/27,docenti,secondaria I grado,D789,Frattamaggiore,5,6,-1,2,0
+2026/27,docenti,secondaria I grado,D790,Frattaminore,8,1,7,2,0
+2026/27,docenti,secondaria I grado,E054,Giugliano in Campania,13,12,1,5,0
+2026/27,docenti,secondaria I grado,E131,Gragnano,7,6,1,2,0
+2026/27,docenti,secondaria I grado,E224,Grumo Nevano,4,4,0,0,1
+2026/27,docenti,secondaria I grado,E329,Ischia,5,4,1,1,1
+2026/27,docenti,secondaria I grado,E396,Lacco Ameno,1,2,-1,0,1
+2026/27,docenti,secondaria I grado,E557,Lettere,1,1,0,0,0
+2026/27,docenti,secondaria I grado,E906,Marano di Napoli,18,15,3,5,0
+2026/27,docenti,secondaria I grado,E955,Marigliano,7,1,6,1,0
+2026/27,docenti,secondaria I grado,F030,Massa Lubrense,1,1,0,0,0
+2026/27,docenti,secondaria I grado,F111,Melito di Napoli,5,13,-8,2,0
+2026/27,docenti,secondaria I grado,F162,Meta,2,0,2,0,0
+2026/27,docenti,secondaria I grado,F488,Monte di Procida,1,1,0,0,0
+2026/27,docenti,secondaria I grado,F799,Mugnano di Napoli,5,2,3,0,0
+2026/27,docenti,secondaria I grado,F839,Napoli,109,114,-5,134,29
+2026/27,docenti,secondaria I grado,F924,Nola,11,2,9,0,0
+2026/27,docenti,secondaria I grado,G190,Ottaviano,10,6,4,0,0
+2026/27,docenti,secondaria I grado,G283,Palma Campania,5,2,3,0,0
+2026/27,docenti,secondaria I grado,G309,Villaricca,5,1,4,1,0
+2026/27,docenti,secondaria I grado,G568,Piano di Sorrento,4,0,4,0,0
+2026/27,docenti,secondaria I grado,G670,Pimonte,1,1,0,0,0
+2026/27,docenti,secondaria I grado,G762,Poggiomarino,11,6,5,0,0
+2026/27,docenti,secondaria I grado,G795,Pollena Trocchia,3,2,1,0,0
+2026/27,docenti,secondaria I grado,G812,Pomigliano d'Arco,17,11,6,6,0
+2026/27,docenti,secondaria I grado,G813,Pompei,5,8,-3,0,0
+2026/27,docenti,secondaria I grado,G902,Portici,7,2,5,4,0
+2026/27,docenti,secondaria I grado,G964,Pozzuoli,20,6,14,5,2
+2026/27,docenti,secondaria I grado,H072,Procida,2,4,-2,0,0
+2026/27,docenti,secondaria I grado,H101,Qualiano,3,3,0,1,0
+2026/27,docenti,secondaria I grado,H114,Quarto,4,3,1,1,0
+2026/27,docenti,secondaria I grado,H243,Ercolano,17,14,3,2,0
+2026/27,docenti,secondaria I grado,H433,Roccarainola,1,1,0,0,0
+2026/27,docenti,secondaria I grado,H860,San Gennaro Vesuviano,0,1,-1,0,0
+2026/27,docenti,secondaria I grado,H892,San Giorgio a Cremano,14,12,2,1,0
+2026/27,docenti,secondaria I grado,H931,San Giuseppe Vesuviano,7,2,5,2,0
+2026/27,docenti,secondaria I grado,I151,San Sebastiano al Vesuvio,5,2,3,0,0
+2026/27,docenti,secondaria I grado,I208,Sant'Agnello,3,1,2,0,0
+2026/27,docenti,secondaria I grado,I262,Sant'Anastasia,7,6,1,1,0
+2026/27,docenti,secondaria I grado,I293,Sant'Antimo,13,9,4,2,1
+2026/27,docenti,secondaria I grado,I300,Sant'Antonio Abate,4,3,1,0,0
+2026/27,docenti,secondaria I grado,I391,San Vitaliano,0,2,-2,0,0
+2026/27,docenti,secondaria I grado,I469,Saviano,2,2,0,0,0
+2026/27,docenti,secondaria I grado,I540,Scisciano,5,1,4,0,0
+2026/27,docenti,secondaria I grado,I820,Somma Vesuviana,3,2,1,0,0
+2026/27,docenti,secondaria I grado,I862,Sorrento,6,6,0,0,0
+2026/27,docenti,secondaria I grado,I978,Striano,2,0,2,0,0
+2026/27,docenti,secondaria I grado,L142,Terzigno,5,3,2,0,0
+2026/27,docenti,secondaria I grado,L245,Torre Annunziata,10,4,6,3,0
+2026/27,docenti,secondaria I grado,L259,Torre del Greco,23,15,8,7,0
+2026/27,docenti,secondaria I grado,L845,Vico Equense,7,6,1,0,0
+2026/27,docenti,secondaria I grado,M072,Visciano,3,2,1,0,0
+2026/27,docenti,secondaria I grado,M115,Volla,9,10,-1,1,0
+2026/27,docenti,secondaria I grado,M273,Santa Maria la Carità,6,4,2,0,0
+2026/27,docenti,secondaria I grado,M280,Trecase,1,0,1,0,0
+2026/27,docenti,secondaria II grado,A024,Acerra,15,17,-2,3,0
+2026/27,docenti,secondaria II grado,A064,Afragola,42,31,11,4,0
+2026/27,docenti,secondaria II grado,A268,Anacapri,6,17,-11,0,0
+2026/27,docenti,secondaria II grado,A455,Arzano,24,20,4,1,0
+2026/27,docenti,secondaria II grado,A535,Bacoli,5,1,4,0,0
+2026/27,docenti,secondaria II grado,A617,Barano d'Ischia,0,2,-2,0,0
+2026/27,docenti,secondaria II grado,B076,Boscoreale,0,1,-1,0,0
+2026/27,docenti,secondaria II grado,B227,Brusciano,0,1,-1,0,0
+2026/27,docenti,secondaria II grado,B371,Caivano,16,21,-5,3,0
+2026/27,docenti,secondaria II grado,B905,Casalnuovo di Napoli,13,8,5,3,0
+2026/27,docenti,secondaria II grado,B924,Casamicciola Terme,13,22,-9,1,0
+2026/27,docenti,secondaria II grado,B990,Casoria,22,22,0,4,0
+2026/27,docenti,secondaria II grado,C129,Castellammare di Stabia,41,23,18,18,0
+2026/27,docenti,secondaria II grado,C495,Cercola,0,3,-3,0,0
+2026/27,docenti,secondaria II grado,C675,Cicciano,23,13,10,2,0
+2026/27,docenti,secondaria II grado,C697,Cimitile,0,2,-2,0,0
+2026/27,docenti,secondaria II grado,D789,Frattamaggiore,40,12,28,5,0
+2026/27,docenti,secondaria II grado,D790,Frattaminore,0,2,-2,0,0
+2026/27,docenti,secondaria II grado,E054,Giugliano in Campania,34,23,11,10,0
+2026/27,docenti,secondaria II grado,E131,Gragnano,5,3,2,0,0
+2026/27,docenti,secondaria II grado,E329,Ischia,11,31,-20,0,0
+2026/27,docenti,secondaria II grado,E906,Marano di Napoli,21,6,15,2,0
+2026/27,docenti,secondaria II grado,E955,Marigliano,27,13,14,2,0
+2026/27,docenti,secondaria II grado,F111,Melito di Napoli,7,5,2,0,0
+2026/27,docenti,secondaria II grado,F162,Meta,5,4,1,0,0
+2026/27,docenti,secondaria II grado,F488,Monte di Procida,0,1,-1,0,0
+2026/27,docenti,secondaria II grado,F799,Mugnano di Napoli,0,4,-4,0,0
+2026/27,docenti,secondaria II grado,F839,Napoli,224,195,29,245,0
+2026/27,docenti,secondaria II grado,F924,Nola,22,12,10,6,0
+2026/27,docenti,secondaria II grado,G190,Ottaviano,22,9,13,2,0
+2026/27,docenti,secondaria II grado,G283,Palma Campania,3,2,1,0,0
+2026/27,docenti,secondaria II grado,G309,Villaricca,0,1,-1,0,0
+2026/27,docenti,secondaria II grado,G568,Piano di Sorrento,6,2,4,0,0
+2026/27,docenti,secondaria II grado,G762,Poggiomarino,8,5,3,1,0
+2026/27,docenti,secondaria II grado,G812,Pomigliano d'Arco,46,35,11,9,0
+2026/27,docenti,secondaria II grado,G813,Pompei,15,11,4,0,0
+2026/27,docenti,secondaria II grado,G902,Portici,29,21,8,8,0
+2026/27,docenti,secondaria II grado,G964,Pozzuoli,31,32,-1,8,0
+2026/27,docenti,secondaria II grado,H072,Procida,4,6,-2,1,0
+2026/27,docenti,secondaria II grado,H101,Qualiano,0,4,-4,0,0
+2026/27,docenti,secondaria II grado,H114,Quarto,3,5,-2,1,0
+2026/27,docenti,secondaria II grado,H243,Ercolano,5,7,-2,4,0
+2026/27,docenti,secondaria II grado,H860,San Gennaro Vesuviano,8,2,6,0,0
+2026/27,docenti,secondaria II grado,H892,San Giorgio a Cremano,21,17,4,7,0
+2026/27,docenti,secondaria II grado,H931,San Giuseppe Vesuviano,13,4,9,0,0
+2026/27,docenti,secondaria II grado,I151,San Sebastiano al Vesuvio,2,3,-1,0,0
+2026/27,docenti,secondaria II grado,I208,Sant'Agnello,0,1,-1,0,0
+2026/27,docenti,secondaria II grado,I262,Sant'Anastasia,10,5,5,0,0
+2026/27,docenti,secondaria II grado,I293,Sant'Antimo,15,20,-5,2,0
+2026/27,docenti,secondaria II grado,I391,San Vitaliano,0,2,-2,0,0
+2026/27,docenti,secondaria II grado,I469,Saviano,4,1,3,0,0
+2026/27,docenti,secondaria II grado,I820,Somma Vesuviana,9,6,3,0,0
+2026/27,docenti,secondaria II grado,I862,Sorrento,15,12,3,2,0
+2026/27,docenti,secondaria II grado,I978,Striano,7,3,4,0,0
+2026/27,docenti,secondaria II grado,L245,Torre Annunziata,35,27,8,11,0
+2026/27,docenti,secondaria II grado,L259,Torre del Greco,38,32,6,5,0
+2026/27,docenti,secondaria II grado,L845,Vico Equense,4,9,-5,0,0
+2026/27,docenti,secondaria II grado,M115,Volla,0,4,-4,0,0
+2026/27,docenti,secondaria II grado,M273,Santa Maria la Carità,0,1,-1,0,0
