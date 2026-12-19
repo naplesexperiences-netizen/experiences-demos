@@ -35,6 +35,7 @@ Estrazione del 18 dicembre 2026.
 | `tabelle/sedi_disponibili_ata_post_mobilita_2026-27.csv` | 158 | Posti ATA ancora liberi dopo la mobilità 2026/27 (469 posti) |
 | `fonti_documenti.csv` | — | Ogni PDF usato, con data e URL originale |
 | `mappa/` | — | Mappa interattiva (index.html + dati.json + confini comunali): vista supplenze GPS e vista mobilità di ruolo (entrate, uscite, saldo per comune) |
+| `cerca/` | — | Sito di ricerca: classe di concorso + anno + tipo di incarico (30/06, 31/08, spezzoni, conferme sostegno) → elenco delle scuole per comune e mappa. Dati da `script/cerca_dati.py` |
 | `analisi/informatica_per_scuola.csv` | 147 | Test su informatica (A041, B016): supplenze per scuola 2022–2027 e docenti di ruolo arrivati con la mobilità 2026/27 |
 | `script/` | — | Estrazione e costruzione delle tabelle, riproducibili |
 

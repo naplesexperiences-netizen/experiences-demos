@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dove si fanno supplenze a Napoli</title>
+<meta name="claude:search" content="Strumento di ricerca delle supplenze assegnate da GPS nella provincia di Napoli: scegli la classe di concorso, l'anno e il tipo di contratto (fino al 30 giugno, fino al 31 agosto, spezzoni, conferme di continuità sul sostegno) e compare l'elenco delle scuole, raggruppate per comune, mentre sulla mappa si illuminano i comuni corrispondenti. Filtri a pulsanti, mappa coropletica cliccabile e lista.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#00463c;--g2:#0b5a4e;--lime:#e6f5c8;--coral:#ff6f59;
+  --bg:light-dark(#f6f8f6,#0c1f1b);--card:light-dark(#fff,#12302a);--ink:light-dark(#10201c,#e8f1ec);
+  --mute:light-dark(#4b5d57,#a9bdb5);--line:light-dark(#d8e3df,#24433b);--soft:light-dark(#eef4f1,#173a33);
+  --t-g:#0b7a63;--t-a:#c2410c;--t-s:#6d28d9;--t-c:#0369a1;--t-o:#6b7280}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);max-width:20ch;text-wrap:balance}
+.band{padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--g);color:#fff;padding-block:clamp(26px,4vw,48px) 0}
+header p{color:var(--lime);max-width:62ch;margin:12px 0 0}
+.filters{background:var(--card);color:var(--ink);border-radius:16px 16px 0 0;margin-top:clamp(22px,3vw,36px);padding:20px clamp(16px,2.4vw,28px) 18px;
+  display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 32px}
+@media(max-width:860px){.filters{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;gap:8px;align-content:start}
+.f.wide{grid-column:1/-1}
+.lab{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--mute);text-transform:uppercase}
+.combo{position:relative}
+#q{width:100%;font:500 17px Inter,sans-serif;min-height:48px;padding:0 44px 0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+#q:focus-visible{outline:none;border-color:var(--g2);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 55%,transparent)}
+#clear{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:22px;cursor:pointer;border-radius:8px}
+#opts{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);max-height:320px;overflow:auto;margin:0;padding:6px;list-style:none;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgb(0 0 0/.18)}
+#opts[hidden]{display:none}
+#opts li{padding:9px 10px;border-radius:8px;cursor:pointer;display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:10px;align-items:baseline;font-size:15px}
+#opts li b{font-variant-numeric:tabular-nums}
+#opts li small{color:var(--mute);font-variant-numeric:tabular-nums}
+#opts li[aria-selected=true]{background:var(--soft)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.chip{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding-left:10px}
+.chip i{width:12px;height:12px;border-radius:3px;border:2px solid var(--c);flex:none}
+.chip[aria-pressed=true] i{background:var(--c)}
+.chip[aria-pressed=false]{color:var(--mute)}
+.chip small{font-variant-numeric:tabular-nums;color:var(--mute)}
+.chip:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+main{padding-block:0 48px}
+.res{background:var(--card);border-radius:0 0 16px 16px;padding:18px clamp(16px,2.4vw,28px) 28px;border-top:1px solid var(--line)}
+.sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-bottom:16px}
+.sum h2{font-size:clamp(22px,2.6vw,30px)}
+.sum p{margin:0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:sticky;top:12px;background:var(--g);border-radius:14px;padding:12px}
+@media(max-width:860px){.mapbox{position:static}}
+#map{width:100%;height:auto;display:block;touch-action:manipulation}
+#map path{stroke:#00463c;stroke-width:.6}
+#map path.on{cursor:pointer}
+#map path.on:hover{stroke:#fff;stroke-width:1.4}
+#map path.sel{stroke:var(--coral);stroke-width:2.6}
+@media(prefers-reduced-motion:no-preference){#map path{transition:fill .3s}}
+.leg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--lime);padding:4px 4px 0}
+.leg i{flex:1;max-width:200px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3f8f78,#e6f5c8)}
+.leg .off{width:14px;height:10px;border-radius:3px;background:#0b3d35;flex:none;max-width:none}
+.filtro{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:15px}
+.filtro button{font:600 14px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.com{border-top:1px solid var(--line);padding-block:12px 4px}
+.com:first-child{border-top:0;padding-top:0}
+.com h3{display:flex;justify-content:space-between;gap:10px;font:700 18px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+.com h3 span{font:500 14px Inter,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 10px;border-radius:10px}
+.sc:nth-child(even){background:var(--soft)}
+.sc .n{font-weight:600}
+.sc .n small{font-weight:400;color:var(--mute);margin-left:6px;font-size:13px}
+.sc .tot{font:700 18px/1.2 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+.sc .det{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute)}
+.b{display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.b::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
+.list{display:grid}
+.more{margin-top:12px;font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.empty{padding:28px 0;color:var(--mute);max-width:52ch}
+.note{padding-block:8px 40px;font-size:14px;color:var(--mute)}
+.note p{max-width:84ch;margin:0 0 10px}
+.note b{color:var(--ink)}
+a{color:inherit}
+#load{color:var(--mute);padding:24px 0}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Dove si fanno supplenze nella provincia di Napoli</h1>
+  <p>Scegli la tua classe di concorso e il tipo di incarico: vedi quali scuole li hanno assegnati da GPS negli ultimi anni e in quali comuni. Dai bollettini ufficiali dell'Ambito Territoriale di Napoli, senza nomi.</p>
+  <section class="filters" aria-label="Filtri">
+    <div class="f">
+      <label class="lab" for="q">Classe di concorso</label>
+      <div class="combo">
+        <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" autocomplete="off" placeholder="Scrivi un codice o una materia, es. A041 o informatica">
+        <button id="clear" type="button" aria-label="Cancella la classe">×</button>
+        <ul id="opts" role="listbox" hidden></ul>
+      </div>
+    </div>
+    <div class="f">
+      <span class="lab" id="lanno">Anno scolastico</span>
+      <div class="seg" id="anni" role="group" aria-labelledby="lanno"></div>
+    </div>
+    <div class="f wide">
+      <span class="lab" id="ltipo">Cosa ti interessa</span>
+      <div class="chips" id="tipi" role="group" aria-labelledby="ltipo"></div>
+    </div>
+  </section>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <section class="res" aria-live="polite">
+    <div id="load">Caricamento dati…</div>
+    <div class="sum" id="sum"></div>
+    <div class="grid" id="grid" hidden>
+      <div class="mapbox">
+        <svg id="map" role="img" aria-label="Mappa dei comuni della provincia di Napoli: si illuminano quelli con incarichi corrispondenti ai filtri"></svg>
+        <div class="leg"><span class="off"></span><span>nessuno</span><span style="margin-left:10px">1</span><i></i><span id="lmax"></span><span>incarichi</span></div>
+      </div>
+      <div>
+        <div class="filtro" id="filtro" hidden></div>
+        <div class="list" id="list"></div>
+      </div>
+    </div>
+  </section>
+</div></main>
+
+<footer class="band note"><div class="wrap">
+  <p><b>Come leggere i dati.</b> <b>Fino al 31/08</b>: cattedra vacante, senza un titolare, assegnata per tutto l'anno. <b>Fino al 30/06</b>: posto disponibile fino alla fine delle lezioni (per esempio il titolare è in aspettativa o in un altro incarico). <b>Spezzoni</b>: incarichi con meno ore di una cattedra intera. <b>Conferme sostegno</b>: supplenti di sostegno confermati sullo stesso alunno per continuità didattica (2025/26 e 2026/27).</p>
+  <p><b>Attenzione.</b> I numeri contano le nomine, non i posti: un posto rifiutato e riassegnato compare più volte in bollettini diversi. Mancano il 2023/24 e il primo bollettino del 2024/25, e mancano le supplenze date direttamente dalle scuole (graduatorie d'istituto, interpelli): un posto ancora libero oggi non compare qui. Verificare sui documenti originali prima di decidere.</p>
+  <p><b>Fonti.</b> Bollettini delle nomine pubblicati da <a href="https://www.uat-napoli.it/tag/graduatorie-provinciali-di-supplenza/">USR Campania – Ambito Territoriale di Napoli</a>; anagrafe scuole dagli <a href="https://dati.istruzione.it/opendata/">open data del Ministero dell'istruzione e del merito</a>; confini comunali da <a href="https://github.com/openpolis/geojson-italy">openpolis</a>.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n).toLocaleString('it-IT');
+const TIPI = [['a', 'Fino al 31/08', 'var(--t-a)'], ['g', 'Fino al 30/06', 'var(--t-g)'], ['s', 'Spezzoni', 'var(--t-s)'],
+  ['c', 'Conferme sostegno', 'var(--t-c)'], ['o', 'Altro (contratto non indicato)', 'var(--t-o)']];
+const TN = Object.fromEntries(TIPI.map(t => [t[0], t]));
+const st = { classe: 'A041', anno: null, tipi: new Set(['a', 'g', 's']), comune: null, limite: 30 };
+let D, G, NOMI = {}, perClasse = {}, paths, cnt = {};
+
+const SIGLE = new Set('IC IS ISS IIS IISS IISSS ISIS ITI ITIS ITT IT ITC ITCG ITN IPS IPIA IPSEOA IPSSEOA IPSCT IPCT IPSIA SMS CD CPIA LC LS RI NA II I'.split(' '));
+const MIN = new Set('DI DE DEL DELLA DEGLI DEI E A IN AL DA'.split(' '));
+const cap = s => s.split(/\s+/).map((w, i) => {
+  const l = w.replace(/[^\p{L}]/gu, '');
+  if (w.includes('.') || SIGLE.has(l)) return w;
+  if (i && MIN.has(w)) return w.toLowerCase();
+  return w.toLowerCase().replace(/(^|['"(-])(\p{L})/u, (m, a, b) => a + b.toUpperCase());
+}).join(' ');
+const titolo = s => s.charAt(0) + s.slice(1).toLowerCase();
+
+Promise.all([fetch('dati.json').then(r => r.json()), fetch('comuni.json').then(r => r.json())]).then(([d, g]) => {
+  D = d; G = g; $('load').remove(); $('grid').hidden = false;
+  G.features.forEach(f => NOMI[f.properties.cat] = f.properties.nome);
+  D.righe.forEach(r => (perClasse[r[2]] ||= []).push(r));
+  st.anno = D.anni.length - 1;
+  leggiHash();
+  const svg = d3.select('#map');
+  paths = svg.append('g').selectAll('path').data(G.features).join('path')
+    .on('click', (e, f) => { if (!cnt[f.properties.cat]) return; st.comune = st.comune === f.properties.cat ? null : f.properties.cat; st.limite = 30; render(); })
+    .on('keydown', (e, f) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click')); } });
+  paths.append('title');
+  new ResizeObserver(fit).observe($('map'));
+  combo(); render();
+});
+
+function leggiHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('c') && D.classi[h.get('c')] !== undefined) st.classe = h.get('c');
+  if (h.get('a')) { const i = h.get('a') === 'tutti' ? -1 : D.anni.indexOf(h.get('a').replace('-', '/')); if (i >= -1) st.anno = i; }
+  if (h.get('t')) st.tipi = new Set(h.get('t').split('').filter(t => TN[t]));
+}
+function scriviHash() {
+  const a = st.anno < 0 ? 'tutti' : D.anni[st.anno].replace('/', '-');
+  history.replaceState(null, '', `#c=${st.classe}&a=${a}&t=${[...st.tipi].join('')}`);
+}
+
+function fit() {
+  const w = $('map').clientWidth, h = Math.round(w * 0.86);
+  $('map').setAttribute('viewBox', `0 0 ${w} ${h}`); $('map').setAttribute('height', h);
+  paths.attr('d', d3.geoPath(d3.geoMercator().fitSize([w, h], G)));
+}
+
+/* ---------- classe: campo con suggerimenti ---------- */
+function combo() {
+  const q = $('q'), ul = $('opts');
+  const tot = Object.fromEntries(Object.entries(perClasse).map(([k, v]) => [k, v.length]));
+  const voci = Object.keys(D.classi).map(k => ({ k, t: titolo(D.classi[k] || ''), n: tot[k] || 0 }));
+  let att = -1, vis = [];
+  const label = k => `${k} – ${titolo(D.classi[k] || '')}`;
+  q.value = label(st.classe);
+  const mostra = () => {
+    const s = q.value.trim().toLowerCase();
+    vis = voci.filter(v => !s || q.value === label(st.classe) || (v.k + ' ' + v.t).toLowerCase().includes(s)).sort((a, b) => b.n - a.n).slice(0, 60);
+    att = -1;
+    ul.innerHTML = vis.length ? vis.map((v, i) => `<li role="option" id="o${i}" data-k="${esc(v.k)}"><b>${esc(v.k)}</b><span>${esc(v.t)}</span><small>${fmt(v.n)}</small></li>`).join('')
+      : '<li role="option" aria-disabled="true"><span></span><span>Nessuna classe trovata</span></li>';
+    ul.hidden = false; q.setAttribute('aria-expanded', 'true');
+  };
+  const chiudi = () => { ul.hidden = true; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); };
+  const scegli = k => { st.classe = k; st.comune = null; st.limite = 30; q.value = label(k); chiudi(); render(); };
+  const evid = i => { [...ul.children].forEach((li, j) => li.setAttribute('aria-selected', j === i)); att = i;
+    if (ul.children[i]) { ul.children[i].scrollIntoView({ block: 'nearest' }); q.setAttribute('aria-activedescendant', 'o' + i); } };
+  q.addEventListener('focus', () => { q.select(); mostra(); });
+  q.addEventListener('input', mostra);
+  q.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (ul.hidden) mostra(); evid(Math.min(att + 1, vis.length - 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); evid(Math.max(att - 1, 0)); }
+    else if (e.key === 'Enter') { e.preventDefault(); const v = vis[att] || vis[0]; if (v) scegli(v.k); }
+    else if (e.key === 'Escape') { q.value = label(st.classe); chiudi(); }
+  });
+  ul.addEventListener('mousedown', e => { const li = e.target.closest('li[data-k]'); if (li) { e.preventDefault(); scegli(li.dataset.k); } });
+  q.addEventListener('blur', () => setTimeout(() => { if (!ul.hidden) { q.value = label(st.classe); chiudi(); } }, 120));
+  $('clear').onclick = () => { q.value = ''; q.focus(); mostra(); };
+}
+
+/* ---------- filtri anno e tipo ---------- */
+function filtri(base) {
+  const anni = [...D.anni.map((a, i) => [i, a]), [-1, 'Tutti gli anni']];
+  $('anni').innerHTML = anni.map(([i, a]) => `<button type="button" data-i="${i}" aria-pressed="${st.anno === i}">${esc(a)}</button>`).join('');
+  $('anni').querySelectorAll('button').forEach(b => b.onclick = () => { st.anno = +b.dataset.i; st.comune = null; st.limite = 30; render(); });
+  const perTipo = d3.rollup(base, v => v.length, r => r[4]);
+  $('tipi').innerHTML = TIPI.map(([k, t, c]) => {
+    const n = perTipo.get(k) || 0;
+    return `<button type="button" class="chip" style="--c:${c}" data-k="${k}" aria-pressed="${st.tipi.has(k)}"${n || st.tipi.has(k) ? '' : ' disabled'}><i></i>${esc(t)} <small>${fmt(n)}</small></button>`;
+  }).join('');
+  $('tipi').querySelectorAll('button').forEach(b => b.onclick = () => {
+    st.tipi.has(b.dataset.k) ? st.tipi.delete(b.dataset.k) : st.tipi.add(b.dataset.k); st.comune = null; st.limite = 30; render();
+  });
+}
+
+/* ---------- risultati ---------- */
+function render() {
+  const tutte = perClasse[st.classe] || [];
+  const base = st.anno < 0 ? tutte : tutte.filter(r => r[0] === st.anno);
+  filtri(base);
+  const sel = base.filter(r => st.tipi.has(r[4]));
+  scriviHash();
+
+  // per comune e scuola
+  const comuni = new Map();
+  for (const r of sel) {
+    const [cod, nome, cat] = D.scuole[r[3]], k = cat || '?';
+    if (!comuni.has(k)) comuni.set(k, { k, n: 0, scuole: new Map() });
+    const c = comuni.get(k); c.n++;
+    if (!c.scuole.has(cod)) c.scuole.set(cod, { cod, nome, n: 0, t: {}, ore: 0, boll: new Set(), anni: new Set(), catt: {} });
+    const s = c.scuole.get(cod); s.n++; s.t[r[4]] = (s.t[r[4]] || 0) + 1; s.ore += r[5];
+    s.boll.add(r[1]); s.anni.add(r[0]);
+    const ct = D.cattedre[r[6]]; if (ct && ct !== 'Interna') s.catt[ct] = (s.catt[ct] || 0) + 1;
+  }
+  cnt = Object.fromEntries([...comuni.values()].map(c => [c.k, c.n]));
+  if (st.comune && !cnt[st.comune]) st.comune = null;
+
+  const nScuole = d3.sum([...comuni.values()], c => c.scuole.size), nCom = [...comuni.keys()].filter(k => k !== '?').length;
+  const desc = titolo(D.classi[st.classe] || '');
+  const anno = st.anno < 0 ? 'in tutti gli anni disponibili' : `nel ${D.anni[st.anno]}`;
+  $('sum').innerHTML = sel.length
+    ? `<h2>${fmt(sel.length)} ${sel.length === 1 ? 'incarico' : 'incarichi'} in ${fmt(nScuole)} ${nScuole === 1 ? 'scuola' : 'scuole'} di ${fmt(nCom)} ${nCom === 1 ? 'comune' : 'comuni'}</h2><p>${esc(st.classe)} – ${esc(desc)}, ${esc(anno)}</p>`
+    : `<h2>Nessun incarico con questi filtri</h2><p>${esc(st.classe)} – ${esc(desc)}, ${esc(anno)}</p>`;
+
+  // mappa
+  const max = d3.max(Object.values(cnt)) || 1;
+  const col = d3.scaleSequentialSqrt([1, Math.max(max, 2)], d3.interpolateRgb('#3f8f78', '#e6f5c8'));
+  paths.attr('fill', f => cnt[f.properties.cat] ? col(cnt[f.properties.cat]) : '#0b3d35')
+    .classed('on', f => !!cnt[f.properties.cat]).classed('sel', f => f.properties.cat === st.comune)
+    .attr('tabindex', f => cnt[f.properties.cat] ? 0 : null)
+    .attr('role', f => cnt[f.properties.cat] ? 'button' : null)
+    .attr('aria-label', f => cnt[f.properties.cat] ? `${f.properties.nome}: ${cnt[f.properties.cat]} incarichi` : null)
+    .select('title').text(f => `${f.properties.nome}: ${fmt(cnt[f.properties.cat] || 0)}`);
+  paths.filter(f => f.properties.cat === st.comune).raise();
+  $('lmax').textContent = fmt(max);
+
+  // filtro comune
+  $('filtro').hidden = !st.comune;
+  if (st.comune) {
+    $('filtro').innerHTML = `<span>Solo <b>${esc(NOMI[st.comune] || st.comune)}</b></span><button type="button" id="tutti">Mostra tutti i comuni</button>`;
+    $('tutti').onclick = () => { st.comune = null; render(); };
+  }
+
+  // elenco
+  let lista = [...comuni.values()].filter(c => !st.comune || c.k === st.comune).sort((a, b) => b.n - a.n || nomeCom(a.k).localeCompare(nomeCom(b.k)));
+  if (!sel.length) {
+    $('list').innerHTML = `<p class="empty">${st.tipi.size ? 'Prova un altro anno o aggiungi altri tipi di incarico.' : 'Seleziona almeno un tipo di incarico qui sopra.'}</p>`;
+    return;
+  }
+  let shown = 0, html = '';
+  for (const c of lista) {
+    if (shown >= st.limite && !st.comune) break;
+    shown++;
+    const sc = [...c.scuole.values()].sort((a, b) => b.n - a.n || a.nome.localeCompare(b.nome));
+    html += `<section class="com"><h3>${esc(nomeCom(c.k))}<span>${fmt(c.n)} · ${fmt(sc.length)} ${sc.length === 1 ? 'scuola' : 'scuole'}</span></h3>${sc.map(scuola).join('')}</section>`;
+  }
+  if (lista.length > shown) html += `<button type="button" class="more" id="more">Mostra altri ${fmt(lista.length - shown)} comuni</button>`;
+  $('list').innerHTML = html;
+  if ($('more')) $('more').onclick = () => { st.limite += 40; render(); };
+}
+
+const nomeCom = k => k === '?' ? 'Comune non indicato' : (NOMI[k] || k);
+
+function scuola(s) {
+  const t = TIPI.filter(([k]) => s.t[k]).map(([k, n, c]) => `<span class="b" style="--c:${c}">${fmt(s.t[k])} ${esc(k === 's' ? 'spezzon' + (s.t[k] === 1 ? 'e' : 'i') + (s.ore ? ` (${s.ore} ore)` : '') : n.toLowerCase())}</span>`);
+  const b = [...s.boll].filter(Boolean).sort((x, y) => x - y);
+  const extra = [];
+  if (b.length) extra.push(`bollettin${b.length === 1 ? 'o' : 'i'} ${b.join(', ')}`);
+  if (st.anno < 0) extra.push([...s.anni].sort().map(i => D.anni[i]).join(', '));
+  Object.entries(s.catt).forEach(([k, n]) => extra.push(`${k.toLowerCase()}${n > 1 ? ' ×' + n : ''}`));
+  return `<div class="sc"><span class="n">${esc(cap(s.nome || s.cod))}<small>${esc(s.cod)}</small></span><span class="tot">${fmt(s.n)}</span>
+    <div class="det">${t.join('')}${extra.length ? `<span>${esc(extra.join(' · '))}</span>` : ''}</div></div>`;
+}
+
+addEventListener('claude:export', e => {
+  if (!D) return;
+  const tutte = perClasse[st.classe] || [], rows = [];
+  for (const r of tutte) if ((st.anno < 0 || r[0] === st.anno) && st.tipi.has(r[4])) {
+    const [cod, nome, cat] = D.scuole[r[3]];
+    rows.push({ Anno: D.anni[r[0]], Bollettino: r[1], Classe: r[2], Comune: nomeCom(cat || '?'), Scuola: nome, Codice: cod, Tipo: TN[r[4]][1], Ore: r[5] || '' });
+  }
+  e.detail.setRows('#list', rows);
+});
+}
+</script>
+</body>
+</html>
