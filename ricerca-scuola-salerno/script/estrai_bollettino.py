@@ -1,7 +1,7 @@
 """Estrae le nomine dai bollettini dell'Ambito Territoriale di Salerno (adattato dallo script di Napoli) (PDF esportati da Excel).
 Riconosce le colonne dall'intestazione di ogni pagina; scarta cognome, nome e data di nascita."""
-import pdfplumber, csv, sys, re
-CODE = re.compile(r"SA[A-Z]{2}(?=[A-Z0-9]{0,5}\d)[A-Z0-9]{6}(?![A-Z0-9])")
+import pdfplumber, csv, sys, re, os
+CODE = re.compile(os.environ.get("SIGLA", "SA") + r"[A-Z]{2}(?=[A-Z0-9]{0,5}\d)[A-Z0-9]{6}(?![A-Z0-9])")
 OUT = ["classe","tipo_grad","fascia","elenco_agg","posizione","punteggio","ordine_nomina","l104","riserva",
        "cod_scuola","scuola","contratto","ore","tipo_cattedra","tipo_posto","operazione"]
 def canon(lbl):
