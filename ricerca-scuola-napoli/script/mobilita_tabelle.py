@@ -49,6 +49,13 @@ for r in grezze:
         if r[k + "_cod"] and len(r[k]) > len(r[k + "_cod"]) + 3: desc[r[k + "_cod"]][re.sub(r"\s+", " ", r[k]).strip()] += 1
 desc = {c: re.sub(r"\b(?:[A-Z] ){2,}[A-Z]\b", lambda m: m.group(0).replace(" ", ""), t.most_common(1)[0][0])
         for c, t in desc.items() if t.most_common(1)[0][1] >= 3}
+# codici senza descrizione nei bollettini della mobilità: descrizione presa dai bollettini delle nomine GPS
+gps = C.defaultdict(C.Counter)
+for r in csv.DictReader(open(os.path.join(TAB, "nomine_bollettini_gps.csv"))):
+    if r["classe_cod"] and r["classe"].startswith(r["classe_cod"] + " - "): gps[r["classe_cod"]][r["classe"]] += 1
+for c, t in gps.items():
+    if c not in desc and t.most_common(1)[0][1] >= 3 and " " not in t.most_common(1)[0][0][7:9]:
+        desc[c] = t.most_common(1)[0][0]
 # aree di laboratorio ATA: nel PDF la colonna è contigua al cognome, descrizione fissata a mano
 desc.update({"AR02": "AR02 - ELETTRONICA ED ELETTROTECNICA", "AR20": "AR20 - ALBERGHIERA", "ARR3": "ARR3 - MECCANICA (ALTRI LABORATORI)"})
 # testo della precedenza solo se ricorre almeno 5 volte (formule standard del contratto)
@@ -59,8 +66,10 @@ for r in grezze:
     for k in ("dest_cod_comune", "tit_cod_comune"):
         if not re.fullmatch(r"[A-Z]\d{3}", r[k]): r[k] = ""
     for k in ("classe_dest", "classe_tit"):
-        if r[k + "_cod"] in (r["dest_cod_comune"], r["tit_cod_comune"]): r[k + "_cod"] = ""   # era un codice catastale
-        if r[k + "_cod"] not in desc and ncod[r[k + "_cod"]] < 3: r[k + "_cod"] = ""            # codice non riconosciuto
+        # codice non riconosciuto (raro e senza descrizione) o codice catastale letto come classe
+        if r[k + "_cod"] not in desc and (ncod[r[k + "_cod"]] < 3 or r[k + "_cod"] in comuni
+                                       or r[k + "_cod"] in (r["dest_cod_comune"], r["tit_cod_comune"])):
+            r[k + "_cod"] = ""
         r[k] = desc.get(r[k + "_cod"], r[k + "_cod"])
     pt = re.sub(r"\s+", " ", r["precedenza_testo"]).strip()
     pz = pt.replace(" ", "").upper()

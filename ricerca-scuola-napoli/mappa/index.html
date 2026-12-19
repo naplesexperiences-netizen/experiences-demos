@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Supplenze GPS a Napoli</title>
-<meta name="claude:search" content="Mappa interattiva dei comuni della provincia di Napoli colorati per numero di nomine di supplenza da graduatorie provinciali (GPS) per anno scolastico. Selezionando un comune si vedono scuole, classi di concorso, quota di sostegno e spezzoni; un grafico mostra come scende il punteggio dell'ultimo nominato bollettino dopo bollettino. Una mappa coropletica con pannello di dettaglio, in stile infografica.">
+<title>Supplenze e mobilità della scuola a Napoli</title>
+<meta name="claude:search" content="Mappa interattiva dei comuni della provincia di Napoli colorati per numero di nomine di supplenza da graduatorie provinciali (GPS) per anno scolastico. Selezionando un comune si vedono scuole, classi di concorso, quota di sostegno e spezzoni; un grafico mostra come scende il punteggio dell'ultimo nominato bollettino dopo bollettino. Una seconda vista mostra la mobilità del personale di ruolo (docenti e ATA): entrate, uscite e saldo per comune, da dove arrivano e dove vanno. Una mappa coropletica con pannello di dettaglio, in stile infografica.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -35,6 +35,9 @@ select:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline
 #map path.sel{stroke:var(--coral);stroke-width:2.6}
 .leg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--lime);margin-top:8px}
 .leg i{flex:1;max-width:220px;height:10px;border-radius:5px;background:linear-gradient(90deg,#14604f,#e6f5c8)}
+.leg.div i{background:linear-gradient(90deg,#ff6f59,#0f4a40,#e6f5c8)}
+.pos{color:var(--lime)}.neg{color:#ffb4a6}
+.mini{font-size:13px;color:var(--lime);margin:-6px 0 12px}
 .panel{background:#003a32;border-radius:14px;padding:20px}
 .panel h3{font:700 26px/1.1 "Inter Tight",Inter,sans-serif;margin:0 0 4px}
 .panel .sub{color:var(--lime);font-size:14px;margin:0 0 14px}
@@ -72,16 +75,17 @@ a{color:inherit}
   <p id="lede">Nomine a tempo determinato assegnate dall'Ambito Territoriale di Napoli, comune per comune, dai bollettini ufficiali. Dati anonimi: nessun nome.</p>
   <div class="figs" id="figs"></div>
   <div class="ctl">
-    <select id="anno" aria-label="Anno scolastico"></select>
-    <select id="metrica" aria-label="Cosa colorare">
-      <option value="n">Tutte le nomine</option>
-      <option value="sost">Solo sostegno</option>
-      <option value="sp">Solo spezzoni</option>
+    <select id="vista" aria-label="Cosa mostrare">
+      <option value="gps">Supplenze da GPS</option>
+      <option value="mob">Mobilità di ruolo (maggio)</option>
     </select>
+    <select id="anno" aria-label="Anno scolastico"></select>
+    <select id="pers" aria-label="Personale" hidden></select>
+    <select id="metrica" aria-label="Cosa colorare"></select>
   </div>
   <div class="grid">
     <div><svg id="map" role="img" aria-label="Mappa dei comuni della provincia di Napoli"></svg>
-      <div class="leg"><span id="lmin">0</span><i></i><span id="lmax"></span><span>nomine</span></div>
+      <div class="leg" id="leg"><span id="lmin">0</span><i></i><span id="lmax"></span><span id="lunit">nomine</span></div>
       <div id="load">Caricamento dati…</div></div>
     <div class="panel" id="panel" aria-live="polite"></div>
   </div>
@@ -103,6 +107,7 @@ a{color:inherit}
 
 <section class="band note"><div class="wrap">
   <p><b>Fonti.</b> Bollettini delle nomine e report degli ultimi nominati pubblicati da <a href="https://www.uat-napoli.it/tag/graduatorie-provinciali-di-supplenza/">USR Campania – Ambito Territoriale di Napoli</a>; anagrafe scuole statali dagli <a href="https://dati.istruzione.it/opendata/">open data del Ministero dell'istruzione e del merito</a>; confini comunali da <a href="https://github.com/openpolis/geojson-italy">openpolis</a>.</p>
+  <p><b>Mobilità.</b> Esiti dei trasferimenti e dei passaggi del personale di ruolo pubblicati dall'Ambito a fine maggio (docenti) e a giugno (ATA). Una persona che cambia scuola nello stesso comune non conta come entrata né come uscita. Mancano i docenti dell'infanzia 2025/26 (PDF scansionati) e l'ATA 2025/26; per i movimenti ATA il tipo (nel comune, provinciale, interprovinciale) è ricavato da province e comuni.</p>
   <p><b>Limiti.</b> Il 2023/24 manca (bollettini non pubblicati sul sito) e del 2024/25 manca il primo bollettino, il più grande. Le nomine sono attribuite al comune della scuola; le sezioni d'infanzia degli istituti comprensivi al comune dell'istituto. Lo 0,5% delle nomine non è collegato a un comune. Non sono incluse le supplenze conferite direttamente dalle scuole (graduatorie d'istituto e interpelli). Prototipo: verificare sui documenti originali prima di citare un singolo dato.</p>
 </div></section>
 
@@ -116,12 +121,13 @@ let D, G, sel = 'F839', paths, proj, path;
 
 Promise.all([fetch('dati.json').then(r => r.json()), fetch('comuni.json').then(r => r.json())]).then(([d, g]) => {
   D = d; G = g; $('load').remove();
-  const anni = Object.keys(D.comuni).sort().reverse();
-  $('anno').innerHTML = anni.map(a => `<option>${esc(a)}</option>`).join('');
+  vista(false);
   const cl = [...new Set(D.ultimi.map(u => u[1]))].sort();
   $('classe').innerHTML = cl.map(c => `<option value="${esc(c)}">${esc(c)} – ${esc((D.classi[c] || '').replace(/^\S+ - /, '').toLowerCase())}</option>`).join('');
   $('classe').value = cl.includes('ADEE') ? 'ADEE' : cl[0];
-  $('anno').onchange = $('metrica').onchange = draw;
+  $('vista').onchange = () => vista();
+  $('anno').onchange = () => { pers(); draw(); };
+  $('pers').onchange = $('metrica').onchange = draw;
   $('classe').onchange = score;
   const svg = d3.select('#map');
   paths = svg.append('g').selectAll('path').data(G.features).join('path')
@@ -139,7 +145,27 @@ function fit() {
   paths.attr('d', path);
 }
 
+const MET = { gps: [['n', 'Tutte le nomine'], ['sost', 'Solo sostegno'], ['sp', 'Solo spezzoni']],
+  mob: [['s', 'Saldo: entrate meno uscite'], ['e', 'Entrate'], ['u', 'Uscite']] };
+const opts = (id, xs, keep) => { const v = $(id).value; $(id).innerHTML = xs.map(([k, t]) => `<option value="${esc(k)}">${esc(t)}</option>`).join(''); if (keep && xs.some(x => x[0] === v)) $(id).value = v; };
+function vista(go) {
+  const w = $('vista').value, src = w === 'mob' ? D.mob : D.comuni;
+  opts('anno', Object.keys(src).sort().reverse().map(a => [a, a]), true);
+  opts('metrica', MET[w]);
+  $('pers').hidden = w !== 'mob';
+  pers(); if (go !== false) draw();
+}
+function pers() {
+  if ($('vista').value !== 'mob') return;
+  opts('pers', Object.keys(D.mob[$('anno').value]).sort().reverse().map(p => [p, p === 'ATA' ? 'Personale ATA' : 'Docenti']), true);
+}
+const LEDE = document.getElementById('lede').textContent;
+const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
+
 function draw() {
+  if ($('vista').value === 'mob') return drawMob();
+  $('leg').classList.remove('div'); $('lmin').textContent = '0'; $('lunit').textContent = 'nomine';
+  $('lede').textContent = LEDE;
   const a = $('anno').value, m = $('metrica').value, C = D.comuni[a];
   const v = f => (C[f.properties.cat] || {})[m] || 0;
   const max = d3.max(G.features, v) || 1;
@@ -169,6 +195,47 @@ function panel(a) {
     <div class="rows list">${c.scuole.map(([k, s, n]) => `<div class="row"><span>${esc(s || k)} <small>${esc(k)}</small></span><b>${fmt(n)}</b><div class="bar" style="width:${n / mx * 100}%"></div></div>`).join('')}</div>`;
 }
 
+function drawMob() {
+  const a = $('anno').value, p = $('pers').value, m = $('metrica').value, C = D.mob[a][p], F = D.mob_fuori[a][p];
+  const v = f => (C[f.properties.cat] || {})[m] || 0;
+  const chi = p === 'ATA' ? 'lavoratori ATA' : 'docenti';
+  if (m === 's') {
+    const mx = d3.max(G.features, f => Math.abs(v(f))) || 1;
+    const neg = d3.interpolateRgb('#0f4a40', '#ff6f59'), pos = d3.interpolateRgb('#0f4a40', '#e6f5c8');
+    const col = x => (x < 0 ? neg : pos)(Math.sqrt(Math.abs(x) / mx));
+    paths.attr('fill', f => col(v(f)));
+    $('leg').classList.add('div'); $('lmin').textContent = sg(-mx); $('lmax').textContent = sg(mx); $('lunit').textContent = 'saldo';
+  } else {
+    const mx = d3.max(G.features, v) || 1;
+    const col = d3.scaleSequentialSqrt([0, mx], d3.interpolateRgb('#14604f', '#e6f5c8'));
+    paths.attr('fill', f => v(f) ? col(v(f)) : '#0b3d35');
+    $('leg').classList.remove('div'); $('lmin').textContent = '0'; $('lmax').textContent = fmt(mx); $('lunit').textContent = m === 'e' ? 'entrate' : 'uscite';
+  }
+  paths.classed('sel', f => f.properties.cat === sel).select('title').text(f => `${f.properties.nome}: ${m === 's' ? sg(v(f)) : fmt(v(f))}`);
+  paths.filter(f => f.properties.cat === sel).raise();
+  const all = Object.values(C), tot = d3.sum(all, x => x.e + x.i);
+  $('lede').textContent = `Trasferimenti e passaggi del personale di ruolo decisi a fine anno, dai bollettini dell'Ambito Territoriale di Napoli: chi arriva e chi lascia ogni comune. Dati anonimi: nessun nome.`;
+  $('title').textContent = `${a}: ${fmt(F.in)} ${chi} di ruolo arrivano da altre province, ${fmt(F.out)} vanno via`;
+  $('figs').innerHTML = [[fmt(F.in), 'entrate da altre province'], [fmt(F.out), 'uscite verso altre province'], [fmt(tot), 'cambi di sede verso scuole napoletane'], [fmt(d3.sum(all, x => x.acc)), 'posti accantonati']]
+    .map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+  panelMob(a, p); boll(D.comuni[a] ? a : Object.keys(D.comuni).sort().pop());
+}
+
+function panelMob(a, p) {
+  const f = G.features.find(f => f.properties.cat === sel), c = D.mob[a][p][sel];
+  const nome = f ? f.properties.nome : '', chi = p === 'ATA' ? 'personale ATA' : 'docenti';
+  if (!c) { $('panel').innerHTML = `<h3>${esc(nome)}</h3><p class="sub">Nessun movimento di ${chi} nel ${esc(a)}.</p>`; return; }
+  const luogo = k => k.replace(/^Fuori provincia \((\w\w)\)$/, 'Provincia di $1');
+  const lista = (xs, cls) => { const mx = d3.max(xs, x => x[1]) || 1; return xs.length ? `<div class="rows">${xs.map(([k, n]) => `<div class="row"><span>${esc(luogo(k))}</span><b>${fmt(n)}</b><div class="bar" style="width:${n / mx * 100}%"></div></div>`).join('')}</div>` : '<p class="mini">Nessuno</p>'; };
+  $('panel').innerHTML = `<h3>${esc(nome)}</h3><p class="sub">Mobilità di ruolo ${esc(a)} · ${chi}</p>
+    <div class="kv"><div><b>${fmt(c.e)}</b><span>entrate</span></div><div><b>${fmt(c.u)}</b><span>uscite</span></div><div><b class="${c.s < 0 ? 'neg' : 'pos'}">${sg(c.s)}</b><span>saldo</span></div></div>
+    <p class="mini">${fmt(c.i)} cambi di scuola dentro il comune${c.acc ? ` · ${fmt(c.acc)} posti accantonati` : ''}</p>
+    <h4>Da dove arrivano</h4>${lista(c.da)}
+    <h4>Dove vanno</h4>${lista(c.a)}
+    <h4>Scuole (entrate / uscite)</h4>
+    <div class="rows list">${c.scuole.map(([k, s, e, u]) => `<div class="row"><span>${esc(s || k)} <small>${esc(k)}</small></span><b><span class="pos">+${fmt(e)}</span> <span class="neg">−${fmt(u)}</span></b></div>`).join('')}</div>`;
+}
+
 function boll(a) {
   const t = {};
   Object.values(D.comuni[a]).forEach(c => c.boll.forEach(([b, n]) => t[b] = (t[b] || 0) + n));
@@ -186,6 +253,10 @@ function score() {
 addEventListener('claude:export', e => {
   if (!D) return;
   const a = $('anno').value;
+  if ($('vista').value === 'mob') {
+    const p = $('pers').value;
+    return e.detail.setRows('#panel', Object.entries(D.mob[a][p]).map(([k, c]) => ({ Comune: (G.features.find(f => f.properties.cat === k) || { properties: { nome: k } }).properties.nome, Entrate: c.e, Uscite: c.u, Saldo: c.s, Interni: c.i })));
+  }
   e.detail.setRows('#panel', Object.entries(D.comuni[a]).map(([k, c]) => ({ Comune: (G.features.find(f => f.properties.cat === k) || { properties: { nome: k } }).properties.nome, Nomine: c.n, Sostegno: c.sost, Spezzoni: c.sp })));
 });
 }

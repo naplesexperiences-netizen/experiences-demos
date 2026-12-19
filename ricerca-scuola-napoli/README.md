@@ -34,7 +34,8 @@ Estrazione del 18 dicembre 2026.
 | `tabelle/mobilita_riepilogo_per_bollettino.csv` | 16 | Righe per bollettino e quanto è completa l'estrazione |
 | `tabelle/sedi_disponibili_ata_post_mobilita_2026-27.csv` | 158 | Posti ATA ancora liberi dopo la mobilità 2026/27 (469 posti) |
 | `fonti_documenti.csv` | — | Ogni PDF usato, con data e URL originale |
-| `mappa/` | — | Mappa interattiva (index.html + dati.json + confini comunali) |
+| `mappa/` | — | Mappa interattiva (index.html + dati.json + confini comunali): vista supplenze GPS e vista mobilità di ruolo (entrate, uscite, saldo per comune) |
+| `analisi/informatica_per_scuola.csv` | 147 | Test su informatica (A041, B016): supplenze per scuola 2022–2027 e docenti di ruolo arrivati con la mobilità 2026/27 |
 | `script/` | — | Estrazione e costruzione delle tabelle, riproducibili |
 
 ### Copertura per anno
@@ -109,6 +110,8 @@ python3 script/mob_all.py pdf/mob lavoro/mobilita.csv lavoro/mobilita_url.tsv   
 python3 script/mob_uscita_semplice.py pdf/mob/<uscite I grado 2026>.pdf lavoro/uscite_ig.csv 2026-05-29
 python3 script/mob_sedi_ata.py pdf/mob/SEDI-DISPONIBILI-POST-MOBILITA-1.pdf lavoro/sedi_ata.csv
 python3 script/mobilita_tabelle.py lavoro/mobilita_unito.csv lavoro/sedi_ata.csv
+python3 script/mobilita_mappa.py          # aggiunge la mobilità a mappa/dati.json
+python3 script/analisi_informatica.py     # analisi/informatica_per_scuola.csv
 ```
 
 ## Metodo
@@ -142,8 +145,8 @@ python3 script/estrai_ultimi_nominati.py pdf lavoro/ultimi_nominati.csv pdf/down
   riassegnato compare due volte in bollettini diversi. Le rettifiche non sono applicate
   alle tabelle delle nomine, sono in una tabella a parte.
 - Mobilità: nel II grado 2025/26 manca la sede di titolarità in 214 movimenti su 1.382;
-  nelle uscite della primaria 2025/26 in 23 su 115. Nel II grado molte classi sono lette
-  solo come codice, senza descrizione.
+  nelle uscite della primaria 2025/26 in 23 su 115. Le descrizioni delle classi
+  lette solo come codice vengono dai bollettini delle nomine GPS.
 - Mancano le supplenze conferite direttamente dalle scuole (graduatorie d'istituto,
   interpelli) e quasi tutte le supplenze ATA.
 
