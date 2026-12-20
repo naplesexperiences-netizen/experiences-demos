@@ -1,0 +1,36 @@
+# Ricerca scuola — Sud (sito di ricerca)
+
+`cerca/` è il sito "Dove si fanno supplenze al Sud" (prima "in Campania", cartella `ricerca-scuola-campania/`).
+Le regioni si aggiungono una alla volta, da sud verso nord. Ogni regione ha la sua cartella di ricerca
+con le tabelle, e il sito le mette insieme.
+
+| Regione | Province con dati | Tabelle |
+|---|---|---|
+| Sicilia | PA CT ME AG TP SR RG CL EN (docenti) | `ricerca-scuola-sicilia/` |
+| Campania | NA SA CE (docenti e ATA); AV BN solo anagrafe | `ricerca-scuola-napoli/`, `-salerno/`, `-caserta/` |
+
+- **Docenti**: regione, provincia, classe di concorso, anno, tipo di incarico (31/08, 30/06, spezzoni, conferme sostegno).
+  Napoli dal 2022/23 (manca il 2023/24); le altre province 2026/27.
+- **ATA**: solo Campania. Profilo (CS, AA, AT, altri) e procedura (turni di supplenza t.d., immissioni in ruolo, posti dopo la mobilità).
+  Napoli ha solo i posti dopo la mobilità 2026. Per la Sicilia i posti ATA non sono ancora nel sito.
+- **Avellino e Benevento**: solo istituti e plessi dall'anagrafe MIM. I siti degli Ambiti Territoriali
+  (atavellino.it, uspbenevento.it) bloccano lo scaricamento automatico. Non si è provato ad aggirare il blocco.
+  Se i PDF vengono scaricati a mano, si possono estrarre con gli stessi script di Caserta.
+
+## Mappa
+
+`cerca/geo/<regione>.json` contiene i confini comunali di una regione (openpolis, coordinate arrotondate
+a 3 decimali). Il sito carica il file solo quando si apre quella regione.
+
+## Rifare i dati
+
+```
+python3 script/comuni_geo.py cerca/geo/campania.json <openpolis limits_R_15_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/sicilia.json  <openpolis limits_R_19_municipalities.geojson>
+python3 -I script/cerca_dati.py <SCUANAGRAFESTAT20262720260901.csv>   # anagrafe MIM nazionale
+```
+
+Per aggiungere una regione: tabelle nella sua cartella `ricerca-scuola-<regione>/`, lettura in `cerca_dati.py`,
+confini in `cerca/geo/`, voce nella lista `REG` di `cerca/index.html`.
+
+`dati.json` non contiene nomi: solo codici scuola, classi, contratti, ore e posti.

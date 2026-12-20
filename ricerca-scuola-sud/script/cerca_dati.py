@@ -1,5 +1,5 @@
-"""Dati compatti per il sito di ricerca della Campania (cerca/dati.json).
-Legge le tabelle di ricerca-scuola-napoli, -salerno, -caserta e l'anagrafe MIM per Avellino e Benevento.
+"""Dati compatti per il sito di ricerca del Sud (cerca/dati.json).
+Legge le tabelle di ricerca-scuola-napoli, -salerno, -caserta, -sicilia e l'anagrafe MIM (istituti di tutte le province).
 righe (docenti): [indice anno, n. bollettino, classe, indice scuola, tipo, ore, indice tipo cattedra]
   tipo: g = fino al 30/06, a = fino al 31/08, s = spezzone, c = conferma continuità sostegno, o = non indicato.
 ata: [indice scuola, profilo, procedura, indice fase, posti, scadenza]
@@ -49,6 +49,15 @@ for p in (SA, CE):
         ore = int(float(r["ore"])) if r["ore"] and tipo == "s" else 0
         docenti.append((r["anno_scolastico"], int(r["n_bollettino"] or 0), r["classe_cod"],
                         sc(r["cod_scuola"], r["denominazione_ufficiale"], r["cod_catastale"]), tipo, ore, cattedra(r["tipo_cattedra"])))
+SIC = "ricerca-scuola-sicilia/tabelle/nomine_supplenze_docenti_2026-27.csv"
+if os.path.exists(os.path.join(R, SIC)):
+    for r in rd(SIC):
+        if not CL(r["classe_cod"]) or not OK.fullmatch(r["cod_scuola"]): continue
+        if r.get("classe_desc") and r["classe_cod"] not in DESC: DESC[r["classe_cod"]] = r["classe_desc"]
+        tipo = "c" if r["procedura"].startswith("conferma") else TIPO.get(r["contratto"], "o")
+        ore = int(float(r["ore"])) if r["ore"] and tipo == "s" else 0
+        docenti.append((r["anno_scolastico"], int(r["n_turno"] or 0), r["classe_cod"],
+                        sc(r["cod_scuola"], r["denominazione_ufficiale"] or r["istituto"], r["cod_catastale"]), tipo, ore, cattedra(r["tipo_cattedra"])))
 anni = sorted({d[0] for d in docenti})
 righe = [[anni.index(d[0]), *d[1:]] for d in docenti]
 
@@ -83,7 +92,7 @@ for r in rd(CE + "disponibilita_ata_2026-27.csv"):
 ist = C.defaultdict(lambda: [None, None, C.Counter()])
 for r in csv.DictReader(open(sys.argv[1], encoding="utf-8")):
     pv = r["PROVINCIA"]
-    if pv not in ("NAPOLI", "SALERNO", "CASERTA", "AVELLINO", "BENEVENTO"): continue
+    if pv not in ("NAPOLI", "SALERNO", "CASERTA", "AVELLINO", "BENEVENTO", "AGRIGENTO", "CALTANISSETTA", "CATANIA", "ENNA", "MESSINA", "PALERMO", "RAGUSA", "SIRACUSA", "TRAPANI"): continue
     k = r["CODICEISTITUTORIFERIMENTO"]; x = ist[k]
     x[0] = r["DENOMINAZIONEISTITUTORIFERIMENTO"]
     if r["CODICESCUOLA"] == k or not x[1]: x[1] = r["CODICECOMUNESCUOLA"]
@@ -93,7 +102,7 @@ anag = [[k, v[0], v[1], sum(v[2].values())] for k, v in sorted(ist.items())]
 used = {d[2] for d in docenti}
 classi = {c: DESC.get(c, "") for c in sorted(used)}
 out = {"anni": anni, "classi": classi, "scuole": scuole, "cattedre": catt, "righe": righe, "fasi": fasi, "ata": ata, "istituti": anag}
-json.dump(out, open(os.path.join(R, "ricerca-scuola-campania", "cerca", "dati.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+json.dump(out, open(os.path.join(R, "ricerca-scuola-sud", "cerca", "dati.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 pv = lambda i: scuole[i][0][:2]
 print(len(righe), C.Counter(pv(r[3]) for r in righe), len(ata), C.Counter((pv(a[0]), a[2]) for a in ata), len(anag), C.Counter(a[0][:2] for a in anag))
 print("senza descrizione:", [c for c, t in classi.items() if not t])
