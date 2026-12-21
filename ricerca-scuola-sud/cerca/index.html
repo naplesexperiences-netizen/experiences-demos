@@ -182,7 +182,7 @@ const REG = [
   { k: 'campania', n: 'Campania', ata: true, ratio: 1.05, prov: [['NA', 'Napoli'], ['SA', 'Salerno'], ['CE', 'Caserta'], ['AV', 'Avellino'], ['BN', 'Benevento']] }];
 const PN = Object.fromEntries(REG.flatMap(r => r.prov));
 const REGDI = Object.fromEntries(REG.flatMap(r => r.prov.map(p => [p[0], r.k])));
-const SENZA = new Set(['AV', 'BN', 'CS', 'CZ', 'KR', 'RC', 'VV', 'PZ', 'MT', 'BA', 'BT', 'LE', 'TA', 'BR', 'CB']);  // province con sola anagrafe: togliere quando arrivano i bollettini
+const SENZA = new Set(['AV', 'BN', 'CS', 'CZ', 'KR', 'RC', 'VV', 'PZ', 'MT', 'BA', 'BT', 'LE', 'BR', 'CB']);  // province con sola anagrafe: togliere quando arrivano i bollettini
 // note sulle fonti per provincia, per le regioni con soli docenti
 const FONTI = {
   PA: 'Palermo: turni I–X (il I nella versione rettificata del 31/08) e conferme di continuità sul sostegno.',
@@ -199,7 +199,8 @@ const FONTI = {
   FG: 'Foggia: turni I–VIII (31/08 → 9/12) e conferme di continuità sul sostegno del 28/08.',
   IS: 'Isernia: turni 3, 4, 5, 6, 9 e 10 (18/09 → 4/12), gli unici con il bollettino allegato alla notizia; gli altri turni e le conferme di continuità sono solo sull\'Albo on line.',
   molise: 'Molise: per ora solo Isernia. Campobasso pubblica i bollettini solo sull\'Albo on line del portale MIM, che il 21/12/2026 non si lasciava consultare da programma: per Campobasso ci sono solo le scuole statali (anagrafe).',
-  puglia: 'Puglia: per ora solo Foggia. Il 21/12/2026 i siti degli Ambiti di Bari (anche per la BAT), Lecce, Taranto e Brindisi non rispondevano o rispondevano a tratti: per le altre province ci sono solo le scuole statali (anagrafe).',
+  TA: 'Taranto: turni 6–10, 12 e 13 (20/10 → 16/12). Mancano i turni 1–5 (i più grandi), l\'11 e le conferme di continuità: il 21/12/2026 il sito rispondeva a tratti. Del turno 10 c\'erano tre versioni e se n\'è scaricata solo la prima.',
+  puglia: 'Puglia: Foggia completa, Taranto in parte. Il 21/12/2026 i siti degli Ambiti di Bari (anche per la BAT), Lecce e Brindisi non rispondevano o rispondevano a tratti: per quelle province ci sono solo le scuole statali (anagrafe).',
   basilicata: 'Basilicata: dati in arrivo. Il 21/12/2026 i siti degli Ambiti Territoriali di Potenza e Matera non rispondevano: per ora ci sono solo le scuole statali (anagrafe), scegliendo una provincia.'
 };
 const regione = () => REG.find(r => r.k === st.reg);

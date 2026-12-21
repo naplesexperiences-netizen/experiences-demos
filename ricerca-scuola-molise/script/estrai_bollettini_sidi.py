@@ -70,7 +70,7 @@ def turno_dal_nome(b):
     if m: return ORD[m.group(1)]
     m = re.search(r"(?:^|[-_])(" + R + r")[-_]di[-_]nomin", b)
     if m: return ROM[m.group(1)]
-    for pat in (r"[-_]n[-_](\d{1,2})(?:[-_.]|$)", r"(?:bollettino|sedi-assegnate|nomine)[-_](?:n[-_])?(\d{1,2})(?:[-_.]|$)", r"(?:^|[-_])(\d{1,2})[-_]bollettino"):
+    for pat in (r"[-_]n[-_](\d{1,2})(?:[-_.]|$)", r"turno[-_](\d{1,2})(?:[-_.]|$)", r"(?:bollettino|sedi-assegnate|nomine)[-_](?:n[-_])?(\d{1,2})(?:[-_.]|$)", r"(?:^|[-_])(\d{1,2})[-_]bollettino"):
         m = re.search(pat, b)
         if m: return int(m.group(1))
     return None
