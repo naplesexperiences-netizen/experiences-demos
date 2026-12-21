@@ -1,5 +1,5 @@
 """Nomine dai bollettini supplenze in formato SIDI ("Bollettino totale nomine"), per qualunque provincia.
-Uso: python3 -I estrai_bollettini_sidi.py <SIGLA> <out.csv> <pdf...>
+Uso: python3 -I estrai_bollettini_sidi.py <SIGLA[+SIGLA]> <out.csv> <pdf...>   (la provincia di ogni riga è la sigla del codice scuola)
 I file sono ordinati per nome (che inizia con la data di pubblicazione): il numero del turno è l'ordine.
 Il numero del turno si legge dal nome del file quando c'è (II-turno, ottavo, bollettino-5); con ORDINE=1 si usa solo l'ordine.
 I file pubblicati lo stesso giorno (es. un file per ordine di scuola) contano come un solo turno.
@@ -9,7 +9,7 @@ Le colonne sono prese per nome d'intestazione e si leggono solo quelle a vocabol
 cognome, nome e data di nascita non vengono mai letti."""
 import pdfplumber, csv, re, sys, os
 sigla, out, files = sys.argv[1], sys.argv[2], sorted(sys.argv[3:], key=os.path.basename)
-CODE = re.compile(sigla + r"[A-Z]{2}(?=[A-Z0-9]{0,5}\d)[A-Z0-9]{6}")
+CODE = re.compile("(?:" + sigla.replace("+", "|") + r")[A-Z]{2}(?=[A-Z0-9]{0,5}\d)[A-Z0-9]{6}")  # SIGLA può essere BA+BT (un Ambito, due province)
 FIELDS = ["provincia", "anno_scolastico", "procedura", "n_turno", "data_pubblicazione", "file", "classe_cod", "classe_desc", "sostegno", "tipo_grad", "fascia",
           "posizione", "punteggio", "cod_scuola", "contratto", "ore", "tipo_cattedra", "tipo_posto"]
 WANT = {"classe": ("classe di concorso", "classe concorso"), "grad": "tipo graduatoria", "fascia": "fascia", "pos": "posizione", "punt": "punteggio",
@@ -102,7 +102,7 @@ with open(out, "w", newline="") as fo:
             elif g != gprec: n += 1
             gprec = g
         for v in rows:
-            w.writerow({"provincia": sigla, "anno_scolastico": "2026/27", "procedura": "conferma continuità sostegno" if cont else "nomina da GPS/GAE",
+            w.writerow({"provincia": v["cod"][:2], "anno_scolastico": "2026/27", "procedura": "conferma continuità sostegno" if cont else "nomina da GPS/GAE",
                         "n_turno": "" if cont else n, "data_pubblicazione": b[:10], "file": b,
                         "cod_scuola": v["cod"], **norm(v)})
         print("C" if cont else n, b[:70], len(rows), file=sys.stderr)
