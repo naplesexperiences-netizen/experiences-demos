@@ -174,12 +174,14 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => Number(n).toLocaleString('it-IT', { maximumFractionDigits: 1 });
 const REG = [
-  { k: 'sicilia', n: 'Sicilia', prov: [['PA', 'Palermo'], ['CT', 'Catania'], ['ME', 'Messina'], ['AG', 'Agrigento'], ['TP', 'Trapani'], ['SR', 'Siracusa'], ['RG', 'Ragusa'], ['CL', 'Caltanissetta'], ['EN', 'Enna']] },
-  { k: 'campania', n: 'Campania', prov: [['NA', 'Napoli'], ['SA', 'Salerno'], ['CE', 'Caserta'], ['AV', 'Avellino'], ['BN', 'Benevento']] }];
+  { k: 'sicilia', n: 'Sicilia', ratio: 0.72, prov: [['PA', 'Palermo'], ['CT', 'Catania'], ['ME', 'Messina'], ['AG', 'Agrigento'], ['TP', 'Trapani'], ['SR', 'Siracusa'], ['RG', 'Ragusa'], ['CL', 'Caltanissetta'], ['EN', 'Enna']] },
+  { k: 'calabria', n: 'Calabria', ratio: 1.45, prov: [['CS', 'Cosenza'], ['CZ', 'Catanzaro'], ['RC', 'Reggio Calabria'], ['KR', 'Crotone'], ['VV', 'Vibo Valentia']] },
+  { k: 'campania', n: 'Campania', ata: true, ratio: 1.05, prov: [['NA', 'Napoli'], ['SA', 'Salerno'], ['CE', 'Caserta'], ['AV', 'Avellino'], ['BN', 'Benevento']] }];
 const PN = Object.fromEntries(REG.flatMap(r => r.prov));
 const REGDI = Object.fromEntries(REG.flatMap(r => r.prov.map(p => [p[0], r.k])));
 const SENZA = new Set(['AV', 'BN']);
-const FONTI_SIC = {
+// note sulle fonti per provincia, per le regioni con soli docenti
+const FONTI = {
   PA: 'Palermo: turni I–X (il I nella versione rettificata del 31/08) e conferme di continuità sul sostegno.',
   CT: 'Catania: 12 turni su 13 (manca il 4°, non scaricabile) e conferme di continuità sul sostegno.',
   ME: 'Messina: turni I–X (il IX nella versione rettificata).',
@@ -188,7 +190,9 @@ const FONTI_SIC = {
   CL: 'Caltanissetta: 11 turni da fine agosto a dicembre.',
   EN: 'Enna: 11 turni da fine agosto a dicembre.',
   AG: 'Agrigento: turni I–XI (il I nella versione rettificata del 31/08) e conferme di continuità sul sostegno.',
-  RG: 'Ragusa: 13 pubblicazioni di nomine (31/08 → 17/12), un file per ordine di scuola, e conferme di continuità sul sostegno. Il numero è l’ordine di pubblicazione; le rettifiche parziali non sono incluse.'
+  RG: 'Ragusa: 13 pubblicazioni di nomine (31/08 → 17/12), un file per ordine di scuola, e conferme di continuità sul sostegno. Il numero è l’ordine di pubblicazione; le rettifiche parziali non sono incluse.',
+  sicilia: 'Sicilia: bollettini 2026/27 degli Ambiti Territoriali, da fine agosto a metà dicembre. Dettagli per provincia selezionandola.',
+  calabria: 'Calabria: dati in arrivo. Il 21/12/2026 il sito degli Ambiti Territoriali calabresi non rispondeva: per ora ci sono solo i confini dei comuni.'
 };
 const regione = () => REG.find(r => r.k === st.reg);
 const TIPI = [['a', 'Fino al 31/08', 'var(--t-a)'], ['g', 'Fino al 30/06', 'var(--t-g)'], ['s', 'Spezzoni', 'var(--t-s)'],
@@ -263,7 +267,7 @@ function scriviHash() {
 let fitKey = '';
 function fit() {
   const feats = G.features.filter(f => !st.prov || f.properties.prov === st.prov);
-  const w = $('map').clientWidth, h = Math.round(w * (st.prov ? 0.86 : st.reg === 'sicilia' ? 0.72 : 1.05));
+  const w = $('map').clientWidth, h = Math.round(w * (st.prov ? 0.86 : regione().ratio));
   fitKey = st.reg + st.prov + w;
   $('map').setAttribute('viewBox', `0 0 ${w} ${h}`); $('map').setAttribute('height', h);
   paths.style('display', f => !st.prov || f.properties.prov === st.prov ? null : 'none')
@@ -383,9 +387,9 @@ function render() {
     const nScuole = d3.sum([...comuni.values()], c => c.scuole.size), nCom = [...comuni.keys()].filter(k => k !== '?').length;
     const anno = st.anno < 0 ? 'in tutti gli anni disponibili' : `nel ${D.anni[st.anno]}`;
     sumH = sel.length ? `${fmt(sel.length)} ${sel.length === 1 ? 'incarico' : 'incarichi'} in ${fmt(nScuole)} ${nScuole === 1 ? 'scuola' : 'scuole'} di ${fmt(nCom)} ${nCom === 1 ? 'comune' : 'comuni'}` : 'Nessun incarico con questi filtri';
-    sumP = `${st.classe} – ${titolo(D.classi[st.classe])}, ${anno}${st.prov ? ', provincia di ' + PN[st.prov] : st.reg === 'campania' ? ', Napoli, Salerno e Caserta' : ', Sicilia'}`;
+    sumP = `${st.classe} – ${titolo(D.classi[st.classe])}, ${anno}${st.prov ? ', provincia di ' + PN[st.prov] : st.reg === 'campania' ? ', Napoli, Salerno e Caserta' : ', ' + regione().n}`;
     if (!st.prov && st.reg === 'campania' && st.anno !== D.anni.length - 1) src = 'Prima del 2026/27 ci sono solo i dati di Napoli.';
-    if (st.reg === 'sicilia') src = FONTI_SIC[st.prov] || 'Sicilia: bollettini 2026/27 degli Ambiti Territoriali, da fine agosto a metà dicembre. Dettagli per provincia selezionandola.';
+    if (!regione().ata) src = FONTI[st.prov] || FONTI[st.reg];
     if (!sel.length) sumP += '. ' + (st.tipi.size ? 'Prova un altro anno, un\'altra provincia o aggiungi altri tipi di incarico.' : 'Seleziona almeno un tipo di incarico.');
   } else {
     const sel = D.ata.filter(r => inProv(D.scuole[r[0]][0]) && st.profili.has(prof(r[1])) && st.proc.has(r[2]));
@@ -399,9 +403,9 @@ function render() {
     sumH = tot ? `${fmt(tot)} ${tot === 1 ? 'posto' : 'posti'} in ${fmt(nScuole)} ${nScuole === 1 ? 'scuola' : 'scuole'} di ${fmt(nCom)} ${nCom === 1 ? 'comune' : 'comuni'}` : 'Nessun posto con questi filtri';
     sumP = `Personale ATA, a.s. 2026/27${st.prov ? ', provincia di ' + PN[st.prov] : ', ' + regione().n}`;
     const fonti = { NA: 'Napoli: sedi disponibili dopo la mobilità', SA: 'Salerno: turni t.d. e immissioni in ruolo', CE: 'Caserta: turni t.d. settembre–novembre, ruolo e dopo la mobilità' };
-    src = st.reg === 'sicilia' ? '' : (st.prov ? [fonti[st.prov]] : Object.values(fonti)).join(' · ') + '. I posti dei turni sono quelli offerti a ogni convocazione.';
-    if (st.reg === 'sicilia') $('avviso').innerHTML = '<div class="avviso"><p><b>Per la Sicilia i posti ATA non sono ancora nel sito.</b> Ogni provincia li pubblica in un formato diverso: per ora ci sono solo le supplenze dei docenti.</p></div>';
-    if (!tot && st.reg !== 'sicilia') sumP += '. ' + (st.prov === 'NA' && !st.proc.has('m') ? 'Per Napoli ci sono solo i posti dopo la mobilità: selezionali qui sopra.' : 'Prova un\'altra procedura o un altro profilo.');
+    src = !regione().ata ? '' : (st.prov ? [fonti[st.prov]] : Object.values(fonti)).join(' · ') + '. I posti dei turni sono quelli offerti a ogni convocazione.';
+    if (!regione().ata) $('avviso').innerHTML = `<div class="avviso"><p><b>Per la ${regione().n} i posti ATA non sono ancora nel sito.</b> Ogni provincia li pubblica in un formato diverso: per ora ci sono solo le supplenze dei docenti.</p></div>`;
+    if (!tot && regione().ata) sumP += '. ' + (st.prov === 'NA' && !st.proc.has('m') ? 'Per Napoli ci sono solo i posti dopo la mobilità: selezionali qui sopra.' : 'Prova un\'altra procedura o un altro profilo.');
   }
   scriviHash();
   $('sum').innerHTML = `<h2>${esc(sumH)}</h2><p>${esc(sumP)}</p>`;
