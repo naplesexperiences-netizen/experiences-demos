@@ -19,7 +19,8 @@ def colmap(hdr):
     k = [key(h) for h in hdr]; m = {}
     for name, lab in WANT.items():
         for i, h in enumerate(k):
-            if h in [key(x) for x in (lab if isinstance(lab, tuple) else (lab,))] and name not in m: m[name] = i
+            labs = [key(x) for x in (lab if isinstance(lab, tuple) else (lab,))]
+            if (h in labs or h[::-1] in labs) and name not in m: m[name] = i  # intestazioni ruotate: pdfplumber le legge al contrario
     return m if {"classe", "cod", "contr"} <= m.keys() else None
 num = lambda s: s if re.fullmatch(r"\d+(\.\d+)?", (s or "").replace(",", ".")) else ""
 def norm(v):

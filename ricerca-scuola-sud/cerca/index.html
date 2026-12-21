@@ -178,10 +178,11 @@ const REG = [
   { k: 'calabria', n: 'Calabria', ratio: 1.45, prov: [['CS', 'Cosenza'], ['CZ', 'Catanzaro'], ['RC', 'Reggio Calabria'], ['KR', 'Crotone'], ['VV', 'Vibo Valentia']] },
   { k: 'basilicata', n: 'Basilicata', ratio: 0.95, prov: [['PZ', 'Potenza'], ['MT', 'Matera']] },
   { k: 'puglia', n: 'Puglia', ratio: 0.85, prov: [['BA', 'Bari'], ['BT', 'Barletta-Andria-Trani'], ['FG', 'Foggia'], ['LE', 'Lecce'], ['TA', 'Taranto'], ['BR', 'Brindisi']] },
+  { k: 'molise', n: 'Molise', per: 'il Molise', ratio: 0.78, prov: [['CB', 'Campobasso'], ['IS', 'Isernia']] },
   { k: 'campania', n: 'Campania', ata: true, ratio: 1.05, prov: [['NA', 'Napoli'], ['SA', 'Salerno'], ['CE', 'Caserta'], ['AV', 'Avellino'], ['BN', 'Benevento']] }];
 const PN = Object.fromEntries(REG.flatMap(r => r.prov));
 const REGDI = Object.fromEntries(REG.flatMap(r => r.prov.map(p => [p[0], r.k])));
-const SENZA = new Set(['AV', 'BN', 'CS', 'CZ', 'KR', 'RC', 'VV', 'PZ', 'MT', 'BA', 'BT', 'LE', 'TA', 'BR']);  // province con sola anagrafe: togliere quando arrivano i bollettini
+const SENZA = new Set(['AV', 'BN', 'CS', 'CZ', 'KR', 'RC', 'VV', 'PZ', 'MT', 'BA', 'BT', 'LE', 'TA', 'BR', 'CB']);  // province con sola anagrafe: togliere quando arrivano i bollettini
 // note sulle fonti per provincia, per le regioni con soli docenti
 const FONTI = {
   PA: 'Palermo: turni I–X (il I nella versione rettificata del 31/08) e conferme di continuità sul sostegno.',
@@ -196,6 +197,8 @@ const FONTI = {
   sicilia: 'Sicilia: bollettini 2026/27 degli Ambiti Territoriali, da fine agosto a metà dicembre. Dettagli per provincia selezionandola.',
   calabria: 'Calabria: dati in arrivo. Il 21/12/2026 il sito degli Ambiti Territoriali calabresi non rispondeva: per ora ci sono solo le scuole statali (anagrafe), scegliendo una provincia.',
   FG: 'Foggia: turni I–VIII (31/08 → 9/12) e conferme di continuità sul sostegno del 28/08.',
+  IS: 'Isernia: turni 3, 4, 5, 6, 9 e 10 (18/09 → 4/12), gli unici con il bollettino allegato alla notizia; gli altri turni e le conferme di continuità sono solo sull\'Albo on line.',
+  molise: 'Molise: per ora solo Isernia. Campobasso pubblica i bollettini solo sull\'Albo on line del portale MIM, che il 21/12/2026 non si lasciava consultare da programma: per Campobasso ci sono solo le scuole statali (anagrafe).',
   puglia: 'Puglia: per ora solo Foggia. Il 21/12/2026 i siti degli Ambiti di Bari (anche per la BAT), Lecce, Taranto e Brindisi non rispondevano o rispondevano a tratti: per le altre province ci sono solo le scuole statali (anagrafe).',
   basilicata: 'Basilicata: dati in arrivo. Il 21/12/2026 i siti degli Ambiti Territoriali di Potenza e Matera non rispondevano: per ora ci sono solo le scuole statali (anagrafe), scegliendo una provincia.'
 };
@@ -409,7 +412,7 @@ function render() {
     sumP = `Personale ATA, a.s. 2026/27${st.prov ? ', provincia di ' + PN[st.prov] : ', ' + regione().n}`;
     const fonti = { NA: 'Napoli: sedi disponibili dopo la mobilità', SA: 'Salerno: turni t.d. e immissioni in ruolo', CE: 'Caserta: turni t.d. settembre–novembre, ruolo e dopo la mobilità' };
     src = !regione().ata ? '' : (st.prov ? [fonti[st.prov]] : Object.values(fonti)).join(' · ') + '. I posti dei turni sono quelli offerti a ogni convocazione.';
-    if (!regione().ata) $('avviso').innerHTML = `<div class="avviso"><p><b>Per la ${regione().n} i posti ATA non sono ancora nel sito.</b> Ogni provincia li pubblica in un formato diverso: per ora ci sono solo le supplenze dei docenti.</p></div>`;
+    if (!regione().ata) $('avviso').innerHTML = `<div class="avviso"><p><b>Per ${regione().per || 'la ' + regione().n} i posti ATA non sono ancora nel sito.</b> Ogni provincia li pubblica in un formato diverso: per ora ci sono solo le supplenze dei docenti.</p></div>`;
     if (!tot && regione().ata) sumP += '. ' + (st.prov === 'NA' && !st.proc.has('m') ? 'Per Napoli ci sono solo i posti dopo la mobilità: selezionali qui sopra.' : 'Prova un\'altra procedura o un altro profilo.');
   }
   scriviHash();

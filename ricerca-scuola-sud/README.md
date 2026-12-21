@@ -10,6 +10,7 @@ con le tabelle, e il sito le mette insieme.
 | Calabria | in corso: il 21/12/2026 il sito degli AT (istruzione.calabria.it) non rispondeva | `ricerca-scuola-calabria/` |
 | Basilicata | in corso: il 21/12/2026 i siti degli AT (istruzionepotenza.it, istruzionematera.it) non rispondevano | `ricerca-scuola-basilicata/` |
 | Puglia | FG (docenti); BA BT BR LE TA solo anagrafe (21/12/2026: siti non raggiungibili) | `ricerca-scuola-puglia/` |
+| Molise | IS (docenti, 6 turni su 10); CB solo anagrafe (bollettini solo sull'Albo on line MIM, non consultabile da programma) | `ricerca-scuola-molise/` |
 | Campania | NA SA CE (docenti e ATA); AV BN solo anagrafe | `ricerca-scuola-napoli/`, `-salerno/`, `-caserta/` |
 
 - **Docenti**: regione, provincia, classe di concorso, anno, tipo di incarico (31/08, 30/06, spezzoni, conferme sostegno).
@@ -32,6 +33,7 @@ python3 script/comuni_geo.py cerca/geo/campania.json <openpolis limits_R_15_muni
 python3 script/comuni_geo.py cerca/geo/sicilia.json  <openpolis limits_R_19_municipalities.geojson>
 python3 script/comuni_geo.py cerca/geo/calabria.json <openpolis limits_R_18_municipalities.geojson>
 python3 script/comuni_geo.py cerca/geo/basilicata.json <openpolis limits_R_17_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/molise.json <openpolis limits_R_14_municipalities.geojson>
 python3 script/comuni_geo.py cerca/geo/puglia.json <openpolis limits_R_16_municipalities.geojson>
 python3 -I script/cerca_dati.py <SCUANAGRAFESTAT20262720260901.csv>   # anagrafe MIM nazionale
 ```
