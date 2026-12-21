@@ -1,5 +1,5 @@
 """Dati compatti per il sito di ricerca del Sud (cerca/dati.json).
-Legge le tabelle di ricerca-scuola-napoli, -salerno, -caserta, -sicilia, -calabria e l'anagrafe MIM (istituti di tutte le province).
+Legge le tabelle di ricerca-scuola-napoli, -salerno, -caserta, -sicilia, -calabria, -basilicata e l'anagrafe MIM (istituti di tutte le province).
 righe (docenti): [indice anno, n. bollettino, classe, indice scuola, tipo, ore, indice tipo cattedra]
   tipo: g = fino al 30/06, a = fino al 31/08, s = spezzone, c = conferma continuità sostegno, o = non indicato.
 ata: [indice scuola, profilo, procedura, indice fase, posti, scadenza]
@@ -49,7 +49,8 @@ for p in (SA, CE):
         ore = int(float(r["ore"])) if r["ore"] and tipo == "s" else 0
         docenti.append((r["anno_scolastico"], int(r["n_bollettino"] or 0), r["classe_cod"],
                         sc(r["cod_scuola"], r["denominazione_ufficiale"], r["cod_catastale"]), tipo, ore, cattedra(r["tipo_cattedra"])))
-for SIC in ("ricerca-scuola-sicilia/tabelle/nomine_supplenze_docenti_2026-27.csv", "ricerca-scuola-calabria/tabelle/nomine_supplenze_docenti_2026-27.csv"):
+for SIC in ("ricerca-scuola-sicilia/tabelle/nomine_supplenze_docenti_2026-27.csv", "ricerca-scuola-calabria/tabelle/nomine_supplenze_docenti_2026-27.csv",
+            "ricerca-scuola-basilicata/tabelle/nomine_supplenze_docenti_2026-27.csv"):
     if not os.path.exists(os.path.join(R, SIC)): continue
     for r in rd(SIC):
         if not CL(r["classe_cod"]) or not OK.fullmatch(r["cod_scuola"]): continue
@@ -93,7 +94,7 @@ ist = C.defaultdict(lambda: [None, None, C.Counter()])
 for r in csv.DictReader(open(sys.argv[1], encoding="utf-8")):
     pv = r["PROVINCIA"]
     if pv not in ("NAPOLI", "SALERNO", "CASERTA", "AVELLINO", "BENEVENTO", "AGRIGENTO", "CALTANISSETTA", "CATANIA", "ENNA", "MESSINA", "PALERMO", "RAGUSA", "SIRACUSA", "TRAPANI",
-                  "COSENZA", "CATANZARO", "CROTONE", "REGGIO CALABRIA", "VIBO VALENTIA"): continue
+                  "COSENZA", "CATANZARO", "CROTONE", "REGGIO CALABRIA", "VIBO VALENTIA", "POTENZA", "MATERA"): continue
     k = r["CODICEISTITUTORIFERIMENTO"]; x = ist[k]
     x[0] = r["DENOMINAZIONEISTITUTORIFERIMENTO"]
     if r["CODICESCUOLA"] == k or not x[1]: x[1] = r["CODICECOMUNESCUOLA"]
