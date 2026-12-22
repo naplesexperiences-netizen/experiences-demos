@@ -3,12 +3,12 @@
     "date": "2026-12-22",
     "macrostructure": "Catalogue",
     "theme": "custom",
-    "theme_axes": "light / expanded-sans / warm",
-    "vibe": "gozzo, tendalino a righe, mare verde",
+    "theme_axes": "light / slab-serif / warm",
+    "vibe": "nome dipinto a poppa, mogano, mare verde",
     "enrichment": "none (fotografia reale)",
     "nav": "N9 edge-aligned",
     "footer": "Ft4 dense",
-    "brief": "Noleggio Barche Stabia · tour, barche con skipper e senza patente: scelta guidata dal numero di persone"
+    "brief": "Noleggio Barche Stabia · tour, barche con skipper e senza patente: scelta guidata dal numero di persone. Besley + Schibsted Grotesk, accento mogano"
   },
   {
     "date": "2026-09-29",
@@ -29,5 +29,16 @@
     "nav": "N5 floating pill",
     "footer": "Ft5 statement",
     "brief": "Marèzzo · albergo di scogliera di fantasia, Costiera Amalfitana — landing + area prenotazioni + scroll cinematografico"
+  },
+  {
+    "date": "2026-12-22",
+    "macrostructure": "Video a tappe",
+    "theme": "custom",
+    "theme_axes": "light / grotesk-sans / warm",
+    "vibe": "basalto, cenere, ginestra",
+    "enrichment": "video del cliente",
+    "nav": "logo + pulsante",
+    "footer": "minimo",
+    "brief": "Vesuvio Express · dalla stazione al cratere (voce aggiunta a posteriori, data di registrazione). Archivo + Atkinson Hyperlegible Next, accento giallo, linea con fermate: non riusare"
   }
 ]
