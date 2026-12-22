@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#00463c">
 <title>Posti disponibili per docenze in Italia</title>
-<meta name="claude:search" content="Strumento di ricerca delle supplenze nelle scuole statali della Campania (Napoli, Salerno, Caserta; Avellino e Benevento solo con l'elenco delle scuole). Per i docenti: scegli provincia, classe di concorso, anno e tipo di contratto (fino al 30 giugno, fino al 31 agosto, spezzoni, conferme sul sostegno) e compare l'elenco delle scuole per comune, con la mappa dei comuni. Per il personale ATA: posti offerti per profilo (collaboratore scolastico, assistente amministrativo, assistente tecnico) nei turni di supplenza, nelle immissioni in ruolo e dopo la mobilità.">
+<meta name="claude:search" content="Strumento di ricerca dei posti per docenti nelle scuole statali italiane, dai bollettini delle nomine da GPS degli Ambiti Territoriali 2026/27 (Napoli anche dal 2022/23). Scegli regione e provincia dai menù a tendina; per i docenti scegli classe di concorso, anno e tipo di contratto (fino al 30 giugno, fino al 31 agosto, spezzoni, conferme sul sostegno) e compare l'elenco delle scuole per comune, con la mappa. Modalità «posti docenti scoperti»: stima dei posti rimasti senza supplente dopo l'ultimo turno. Per la Campania anche i posti ATA.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--g:#00463c;--g2:#0b5a4e;--lime:#e6f5c8;--coral:#ff6f59;
   --bg:light-dark(#f6f8f6,#0c1f1b);--card:light-dark(#fff,#12302a);--ink:light-dark(#10201c,#e8f1ec);
   --mute:light-dark(#4b5d57,#a9bdb5);--line:light-dark(#d8e3df,#24433b);--soft:light-dark(#eef4f1,#173a33);
-  --t-g:#0b7a63;--t-a:#c2410c;--t-s:#6d28d9;--t-c:#0369a1;--t-o:#6b7280}
+  --ctl:light-dark(#768c85,#5f8478);--focus:light-dark(#0b5a4e,#e6f5c8);--t-g:#0b7a63;--t-a:#c2410c;--t-s:#6d28d9;--t-c:#0369a1;--t-o:#6b7280}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -29,8 +30,9 @@ header p{color:var(--lime);max-width:62ch;margin:12px 0 0}
 .f.wide{grid-column:1/-1}
 .lab{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--mute);text-transform:uppercase}
 .combo{position:relative}
-#q{width:100%;font:500 17px Inter,sans-serif;min-height:48px;padding:0 44px 0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
-#q:focus-visible{outline:none;border-color:var(--g2);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 55%,transparent)}
+#q{width:100%;font:500 17px Inter,sans-serif;min-height:48px;padding:0 44px 0 14px;border-radius:10px;border:1.5px solid var(--ctl);background:var(--bg);color:var(--ink)}
+#q:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#clear:hover{color:var(--ink)}
 #clear{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:22px;cursor:pointer;border-radius:8px}
 #opts{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);max-height:320px;overflow:auto;margin:0;padding:6px;list-style:none;
   background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgb(0 0 0/.18)}
@@ -40,7 +42,8 @@ header p{color:var(--lime);max-width:62ch;margin:12px 0 0}
 #opts li small{color:var(--mute);font-variant-numeric:tabular-nums}
 #opts li[aria-selected=true]{background:var(--soft)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button,.chip{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button,.chip{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--ctl);background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.seg button:hover,.chip:not(:disabled):hover,.more:hover,.filtro button:hover{border-color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding-left:10px}
@@ -48,8 +51,10 @@ header p{color:var(--lime);max-width:62ch;margin:12px 0 0}
 .chip[aria-pressed=true] i{background:var(--c)}
 .chip[aria-pressed=false]{color:var(--mute)}
 .chip small{font-variant-numeric:tabular-nums;color:var(--mute)}
-.chip:disabled{opacity:.45;cursor:default}
-button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.chip:disabled{opacity:.55;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--lime);color:var(--g);font-weight:600;padding:10px 14px;border-radius:8px}
+.skip:focus{top:12px}
 main{padding-block:0 48px}
 .res{background:var(--card);border-radius:0 0 16px 16px;padding:18px clamp(16px,2.4vw,28px) 28px;border-top:1px solid var(--line)}
 .sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-bottom:16px}
@@ -60,14 +65,15 @@ main{padding-block:0 48px}
 .mapbox{position:sticky;top:12px;background:var(--g);border-radius:14px;padding:12px}
 @media(max-width:860px){.mapbox{position:static}}
 #map{width:100%;height:auto;display:block;touch-action:manipulation}
-#map path{stroke:#00463c;stroke-width:.6}
+#map path{stroke:#2a7a6a;stroke-width:.6}
 #map path.on{cursor:pointer}
 #map path.on:hover{stroke:#fff;stroke-width:1.4}
+#map path:focus-visible{outline:none;stroke:var(--lime);stroke-width:3}
 #map path.sel{stroke:var(--coral);stroke-width:2.6}
 @media(prefers-reduced-motion:no-preference){#map path{transition:fill .3s}}
 .leg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--lime);padding:4px 4px 0}
 .leg i{flex:1;max-width:200px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3f8f78,#e6f5c8)}
-.leg .off{width:14px;height:10px;border-radius:3px;background:#0b3d35;flex:none;max-width:none}
+.leg .off{width:14px;height:10px;border-radius:3px;background:#0b3d35;border:1px solid #5f8478;flex:none;max-width:none}
 .filtro{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:15px}
 .filtro button{font:600 14px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .com{border-top:1px solid var(--line);padding-block:12px 4px}
@@ -93,7 +99,7 @@ a{color:inherit}
 .dove{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:22px}
 .sel{display:flex;flex-direction:column;gap:6px;flex:1 1 240px;max-width:340px}
 .sel span{font:600 13px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--lime)}
-.sel select{appearance:none;font:600 17px Inter,sans-serif;min-height:50px;padding:0 44px 0 16px;border-radius:12px;border:1.5px solid rgb(255 255 255/.4);
+.sel select{appearance:none;touch-action:manipulation;font:600 17px Inter,sans-serif;min-height:50px;padding:0 44px 0 16px;border-radius:12px;border:1.5px solid rgb(255 255 255/.4);
   background:rgb(255 255 255/.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23e6f5c8' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;color:#fff;cursor:pointer}
 .sel select:hover{border-color:var(--lime)}
 .sel select:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
@@ -110,6 +116,7 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<a class="skip" href="#risultati">Vai ai risultati</a>
 <header class="band"><div class="wrap">
   <h1>Posti disponibili per docenze in Italia</h1>
   <p>Scegli regione e provincia, poi docenti, posti docenti ancora scoperti o personale ATA: vedi quali scuole hanno avuto incarichi o posti disponibili e in quali comuni. Dai documenti ufficiali degli Ambiti Territoriali, senza nomi.</p>
@@ -125,7 +132,7 @@ a{color:inherit}
     <div class="f" data-m="d">
       <label class="lab" for="q">Classe di concorso</label>
       <div class="combo">
-        <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" autocomplete="off" placeholder="Scrivi un codice o una materia, es. A041 o informatica">
+        <input id="q" name="classe" type="text" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" autocomplete="off" placeholder="Codice o materia, es. A041 o informatica…">
         <button id="clear" type="button" aria-label="Cancella la classe">×</button>
         <ul id="opts" role="listbox" hidden></ul>
       </div>
@@ -158,15 +165,15 @@ a{color:inherit}
 </div></header>
 
 <main class="band"><div class="wrap">
-  <section class="res" aria-live="polite">
+  <section class="res" id="risultati" tabindex="-1" aria-label="Risultati">
     <div id="load">Caricamento dati…</div>
     <div id="avviso"></div>
-    <div class="sum" id="sum"></div>
+    <div class="sum" id="sum" aria-live="polite" aria-atomic="true"></div>
     <p class="src" id="src"></p>
     <div class="grid" id="grid" hidden>
       <div class="mapbox">
-        <svg id="map" role="img" aria-label="Mappa dei comuni: si illuminano quelli con risultati corrispondenti ai filtri"></svg>
-        <div class="leg"><span class="off"></span><span>nessuno</span><span style="margin-left:10px">1</span><i></i><span id="lmax"></span><span id="lunit">incarichi</span></div>
+        <svg id="map" role="group" aria-label="Mappa dei comuni: si illuminano quelli con risultati; premi Invio su un comune per vedere solo le sue scuole"></svg>
+        <div class="leg"><span class="off" aria-hidden="true"></span><span>nessuno</span><span style="margin-left:10px">1</span><i></i><span id="lmax"></span><span id="lunit">incarichi</span></div>
       </div>
       <div>
         <div class="filtro" id="filtro" hidden></div>
@@ -180,10 +187,9 @@ a{color:inherit}
   <p><b>Posti docenti scoperti.</b> Stima dei posti rimasti senza supplente: l'ultimo elenco di disponibilità pubblicato da ogni Ambito Territoriale (dicembre 2026 per quasi tutti), meno le nomine dei bollettini usciti da quella data per la stessa scuola e classe di concorso. Se dopo l'elenco non c'è ancora un bollettino letto, il posto è indicato come «esito del turno non ancora letto». Elenchi letti per 34 province del Centro-Nord e del Sud; dati e metodo in <code>ricerca-scuola-sud/tabelle/posti_scoperti_docenti_2026-27.csv</code>.</p>
   <p><b>Docenti.</b> <b>Fino al 31/08</b>: cattedra vacante, senza titolare, assegnata per tutto l'anno. <b>Fino al 30/06</b>: posto disponibile fino alla fine delle lezioni. <b>Spezzoni</b>: incarichi con meno ore di una cattedra intera. <b>Conferme sostegno</b>: supplenti di sostegno confermati per continuità (solo Napoli, 2025/26 e 2026/27). Napoli ha i bollettini dal 2022/23 (manca il 2023/24); Salerno e Caserta il 2026/27, da settembre a dicembre.</p>
   <p><b>ATA.</b> I posti dei turni di supplenza sono quelli <b>offerti</b> a ogni convocazione: un posto non accettato può tornare nel turno dopo. Per Napoli ci sono solo le sedi disponibili dopo la mobilità 2026; per Salerno i turni t.d. e le immissioni in ruolo; per Caserta i turni t.d. da settembre a novembre, le immissioni in ruolo e i posti dopo la mobilità.</p>
-  <p><b>Avellino e Benevento.</b> I siti degli Ambiti Territoriali non permettono lo scaricamento automatico dei documenti: per queste due province il sito mostra solo l'elenco delle scuole statali dall'anagrafe del Ministero.</p>
-  <p><b>Sicilia.</b> Bollettini delle nomine docenti 2026/27 degli Ambiti Territoriali siciliani, da fine agosto a metà dicembre, e conferme sul sostegno per continuità dove pubblicate (Palermo, Catania, Agrigento, Ragusa). I posti ATA della Sicilia non sono ancora nel sito. Le rettifiche parziali dei bollettini non sono conteggiate.</p>
-  <p><b>Attenzione.</b> I numeri contano nomine e posti offerti, non posti liberi oggi. Mancano le supplenze date direttamente dalle scuole (graduatorie d'istituto, interpelli). Verificare sui documenti originali prima di decidere.</p>
-  <p><b>Fonti.</b> Bollettini e disponibilità pubblicati dagli Ambiti Territoriali di <a href="https://www.uat-napoli.it/">Napoli</a>, <a href="https://www.mim.gov.it/web/miur-usr-campania/uat-salerno">Salerno</a> e <a href="https://www.uat-caserta.it/">Caserta</a> (USR Campania) e dagli Ambiti Territoriali della Sicilia (<a href="https://www.usr.sicilia.it/">USR Sicilia</a>, siti pa., ct., me., ag., cl-en., rg., sr., tp.usr.sicilia.it; per Palermo anche l'albo online); anagrafe scuole dagli <a href="https://dati.istruzione.it/opendata/">open data del Ministero dell'istruzione e del merito</a>; confini comunali da <a href="https://github.com/openpolis/geojson-italy">openpolis</a>.</p>
+  <p><b>Copertura.</b> Bollettini delle nomine docenti 2026/27 (da fine agosto a dicembre) di tutte le regioni con Ambiti Territoriali del Ministero, tranne il Friuli-Venezia Giulia (sito non raggiungibile); Trentino-Alto Adige e Valle d'Aosta hanno sistemi propri e non sono inclusi. Alcune province hanno dati parziali o solo l'elenco delle scuole statali: la nota sotto il riepilogo dice cosa c'è per la provincia scelta. I posti ATA ci sono solo per la Campania. Le rettifiche parziali dei bollettini non sono conteggiate.</p>
+  <p><b>Attenzione.</b> I numeri contano nomine e posti offerti, non posti liberi oggi (per quelli c'è la stima dei posti scoperti). Mancano le supplenze date direttamente dalle scuole (graduatorie d'istituto, interpelli). Verificare sui documenti originali prima di decidere.</p>
+  <p><b>Fonti.</b> Bollettini, elenchi di disponibilità e conferme pubblicati dagli Ambiti Territoriali degli Uffici Scolastici Regionali (siti degli Ambiti e portale <a href="https://www.mim.gov.it/">mim.gov.it</a>); l'elenco dei file usati, con il loro indirizzo, è nel file <code>fonti_documenti.csv</code> della cartella di ogni regione nel <a href="https://github.com/naplesexperiences-netizen/experiences-demos/tree/claude/sharp-ramanujan-t0m5av">repository del progetto</a>. Anagrafe scuole dagli <a href="https://dati.istruzione.it/opendata/">open data del Ministero dell'istruzione e del merito</a>; confini comunali da <a href="https://github.com/openpolis/geojson-italy">openpolis</a>. Nessun nome di persona è letto o pubblicato.</p>
 </div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -358,7 +364,7 @@ async function mappa() {
     .on('keydown', (e, f) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click')); } });
   paths.append('title');
 }
-fetch('dati.json').then(r => r.json()).then(async d => {
+fetch('dati.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(async d => {
   D = d;
   D.righe.forEach(r => (perClasse[r[2]] ||= []).push(r));
   st.anno = D.anni.length - 1;
@@ -367,7 +373,7 @@ fetch('dati.json').then(r => r.json()).then(async d => {
   $('load').remove(); $('grid').hidden = false;
   new ResizeObserver(() => { fitKey = ''; if (paths) render(); }).observe($('map'));
   combo(); render();
-});
+}).catch(() => { $('load').innerHTML = '<b>Non è stato possibile caricare i dati.</b> Controlla la connessione e ricarica la pagina.'; $('load').setAttribute('role', 'alert'); });
 
 function leggiHash() {
   const h = new URLSearchParams(location.hash.slice(1));
@@ -447,7 +453,7 @@ function filtri(base) {
     const opt = r => `<option value="${r.k}">${esc(r.n)}</option>`;
     $('regs').innerHTML = ZONE.map(([z, ks]) => `<optgroup label="${z}">${ks.map(k => REG.find(r => r.k === k)).filter(Boolean).map(opt).join('')}</optgroup>`).join('')
       + REG.filter(r => !ZONE.some(z => z[1].includes(r.k))).map(opt).join('');
-    $('regs').onchange = async e => { st.reg = e.target.value; st.prov = ''; st.comune = null; st.limite = 30; autoAnno(); autoProc(); await mappa(); render(); };
+    $('regs').onchange = async e => { st.reg = e.target.value; st.prov = ''; st.comune = null; st.limite = 30; autoAnno(); autoProc(); $('sum').innerHTML = '<h2>Caricamento della mappa…</h2>'; await mappa(); render(); };
     $('provs').onchange = e => { st.prov = e.target.value; st.comune = null; st.limite = 30; autoAnno(); autoProc(); render(); };
   }
   $('regs').value = st.reg;
@@ -457,7 +463,7 @@ function filtri(base) {
     $('provs').innerHTML = [pr[0], ...pr.slice(1).sort((a, b) => a[1].localeCompare(b[1], 'it'))].map(([k, n]) => `<option value="${k}">${esc(n)}${SENZA.has(k) ? ' (solo elenco scuole)' : ''}</option>`).join('');
   }
   $('provs').value = st.prov;
-  $('modo').innerHTML = [['d', 'Docenti'], ['v', 'Posti docenti scoperti'], ['a', 'Personale ATA']].map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${st.modo === k}">${n}</button>`).join('');
+  $('modo').innerHTML = [['d', 'Docenti'], ['v', 'Posti docenti scoperti'], ['a', 'Personale ATA' + (regione().ata ? '' : ' <small>(solo Campania)</small>')]].map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${st.modo === k}">${n}</button>`).join('');
   $('modo').querySelectorAll('button').forEach(b => b.onclick = () => { st.modo = b.dataset.k; st.comune = null; st.limite = 30; autoProc(); render(); });
   document.querySelector('.filters').hidden = solo() && !D.vprov[st.prov];
   document.querySelectorAll('[data-m]').forEach(e => e.hidden = e.dataset.m !== st.modo || solo());
