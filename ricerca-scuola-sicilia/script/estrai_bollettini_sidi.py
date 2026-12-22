@@ -12,8 +12,8 @@ sigla, out, files = sys.argv[1], sys.argv[2], sorted(sys.argv[3:], key=os.path.b
 CODE = re.compile("(?:" + sigla.replace("+", "|") + r")[A-Z]{2}(?=[A-Z0-9]{0,5}\d)[A-Z0-9]{6}")  # SIGLA può essere BA+BT (un Ambito, due province)
 FIELDS = ["provincia", "anno_scolastico", "procedura", "n_turno", "data_pubblicazione", "file", "classe_cod", "classe_desc", "sostegno", "tipo_grad", "fascia",
           "posizione", "punteggio", "cod_scuola", "contratto", "ore", "tipo_cattedra", "tipo_posto"]
-WANT = {"classe": ("classe di concorso", "classe concorso"), "grad": "tipo graduatoria", "fascia": "fascia", "pos": "posizione", "punt": "punteggio",
-        "cod": "codice scuola", "contr": "tipo contratto", "ore": "ore spezzone", "catt": "tipo cattedra", "posto": "tipo posto"}
+WANT = {"classe": ("classe di concorso", "classe concorso", "c.d.c."), "grad": ("tipo graduatoria", "tipo grad."), "fascia": "fascia", "pos": "posizione", "punt": "punteggio",
+        "cod": "codice scuola", "contr": ("tipo contratto", "tipo contra"), "ore": ("ore spezzone", "tot ore spezzone"), "catt": "tipo cattedra", "posto": "tipo posto"}
 def key(h): return re.sub(r"\s+", "", (h or "").lower())
 def colmap(hdr):
     k = [key(h) for h in hdr]; m = {}
@@ -57,7 +57,7 @@ def righe(fn):
             for t in pg.extract_tables():
                 yield from t
 
-ROM = {r: i for i, r in enumerate("i ii iii iv v vi vii viii ix x xi xii xiii xiv xv".split(), 1)}
+ROM = {r: i for i, r in enumerate("i ii iii iv v vi vii viii ix x xi xii xiii xiv xv xvi xvii xviii xix xx xxi xxii xxiii xxiv xxv xxvi xxvii xxviii xxix xxx".split(), 1)}
 ORD = {w: i for i, w in enumerate("primo secondo terzo quarto quinto sesto settimo ottavo nono decimo undicesimo dodicesimo tredicesimo".split(), 1)}
 def turno_dal_nome(b):
     """Numero del turno scritto nel nome del file (romano, ordinale o 'bollettino-N'); None se non c'è."""
@@ -70,10 +70,51 @@ def turno_dal_nome(b):
     if m: return ORD[m.group(1)]
     m = re.search(r"(?:^|[-_])(" + R + r")[-_]di[-_]nomin", b)
     if m: return ROM[m.group(1)]
-    for pat in (r"[-_]n[-_](\d{1,2})(?:[-_.]|$)", r"turno[-_](\d{1,2})(?:[-_.]|$)", r"(?:bollettino|sedi-assegnate|nomine)[-_](?:n[-_])?(\d{1,2})(?:[-_.]|$)", r"(?:^|[-_])(\d{1,2})[-_]bollettino"):
+    m = re.search(r"(?<!allegato)[-_](" + R + r")[-_]bollettino", b)
+    if m: return ROM[m.group(1)]
+    for pat in (r"[-_]n\.?[-_]?(\d{1,2})(?:[-_.]|$)", r"turno[-_](?:n\.?[-_]?)?(\d{1,2})(?:[-_.]|$)", r"(?:bollettino|sedi-assegnate|nomine)[-_](?:n\.?[-_]?)?(\d{1,2})(?:[-_.]|$)", r"(?:^|[-_])(\d{1,2})[-_]bollettino"):
         m = re.search(pat, b)
         if m: return int(m.group(1))
     return None
+
+def per_contenuto(r):
+    """Ripiego (solo con CONTENUTO=1, da usare solo sui bollettini) per tabelle senza intestazione leggibile: le colonne si
+    riconoscono dal contenuto, prendendo solo celle a vocabolario controllato (codice scuola, classe, GPS/GAE, contratto, posto)."""
+    c = [(x or "").replace("\n", " ").strip() for x in r]
+    i = next((k for k, x in enumerate(c) if CODE.fullmatch(x.replace(" ", ""))), None)
+    if i is None: return None
+    prima = next((x for x in c[:i] if x), "")
+    if not re.fullmatch(r"[A-Z][A-Z0-9]{3}(\s*-.*)?", prima): return None
+    v = {"cod": c[i], "classe": prima}
+    v["grad"] = next((x for x in c[:i] if x in ("GPS", "GAE", "GUI")), "")
+    v["fascia"] = next((x for x in c[:i] if re.fullmatch(r"F\d", x)), "")
+    dopo = c[i + 1:]
+    v["contr"] = next((x for x in dopo if re.search(r"TERMINE|ANNUAL|DIDATT|31/08|30/06|SPEZZ", x.upper())), "")
+    v["catt"] = next((x for x in dopo if re.search(r"INTERNA|ESTERNA|ORARIO", x.upper())), "")
+    v["posto"] = next((x for x in dopo if re.fullmatch(r"(POSTO )?(NORMALE|COMUNE|SOSTEGNO.*|LINGUA INGLESE|.*METODO.*|OSPEDALIER.*|CARCERAR.*)", x.upper())), "")
+    return v
+
+def per_testo(fn):
+    """Ripiego (solo con CONTENUTO=1) per PDF senza colonne separabili: testo di pdftotext -layout diviso in record, ciascuno
+    dalla riga che comincia con una classe di concorso ("A022 - ...") alla successiva. Da ogni record con un solo codice scuola si
+    prendono solo classe, GPS/GAE, contratto, cattedra e posto (parole a vocabolario controllato)."""
+    import subprocess
+    t = subprocess.run(["pdftotext", "-layout", fn, "-"], capture_output=True, text=True).stdout.splitlines()
+    START = re.compile(r"\s*([A-Z][A-Z0-9]{3})\s+-\s")
+    inizi = [k for k, l in enumerate(t) if START.match(l)] + [len(t)]
+    rows, persi = [], 0
+    codici = sum(len(re.findall(r"\b" + CODE.pattern + r"\b", l)) for l in t)
+    for a, b in zip(inizi, inizi[1:]):
+        seg = " ".join(t[a:b]); U = seg.upper()
+        cod = re.findall(r"\b(" + CODE.pattern + r")\b", seg)
+        if len(cod) != 1: persi += len(cod); continue
+        x = lambda pat: (re.search(pat, U) or [""])[0]
+        rows.append({"cod": cod[0], "classe": START.match(t[a]).group(1), "grad": x(r"\b(GPS|GAE|GUI)\b"),
+                     "contr": x(r"FINO AL TERMINE[^|]{0,30}|ANNUAL\w*|31/08|30/06|SPEZZ\w*"), "catt": x(r"INTERNA|ESTERNA|ORARIO\s+\w+\s+\w+"),
+                     "posto": x(r"\b(SOSTEGNO\w*|NORMALE|COMUNE)\b")})
+    persi += codici - len(rows) - persi if codici > len(rows) + persi else 0
+    if persi: print("  codici scuola senza record leggibile, scartati:", persi, os.path.basename(fn), file=sys.stderr)
+    return rows
 
 n = 0; gprec = None
 with open(out, "w", newline="") as fo:
@@ -87,6 +128,10 @@ with open(out, "w", newline="") as fo:
                         if True:
                             m = colmap(r)
                             if m: cm = m; continue
+                            if not cm and os.environ.get("CONTENUTO"):
+                                v = per_contenuto(r)
+                                if v: v["cod"] = v["cod"].replace(" ", ""); rows.append(v)
+                                continue
                             if not cm or len(r) <= max(cm.values()): continue
                             v = {k: (r[i] or "").replace("\n", " ").strip() for k, i in cm.items()}
                             v["cod"] = v["cod"].replace(" ", "")
@@ -94,6 +139,7 @@ with open(out, "w", newline="") as fo:
                             rows.append(v)
         except Exception as e:
             print("ERR", os.path.basename(fn), e, file=sys.stderr); continue
+        if not rows and os.environ.get("CONTENUTO") and fn.lower().endswith(".pdf"): rows = per_testo(fn)
         if not rows: print("  saltato (nessuna tabella SIDI):", os.path.basename(fn), file=sys.stderr); continue
         b = os.path.basename(fn); cont = "continuit" in b.lower()
         if not cont:
