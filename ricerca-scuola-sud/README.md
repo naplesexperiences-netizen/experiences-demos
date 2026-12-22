@@ -18,6 +18,8 @@ con le tabelle, e il sito le mette insieme.
 | Toscana | AR FI GR LI LU MS PI PT PO SI (docenti; Arezzo e Pisa parziali) | `ricerca-scuola-toscana/` |
 | Emilia-Romagna | BO FE FO MO PR PC RA RE RN (docenti; Ravenna parziale) | `ricerca-scuola-emilia-romagna/` |
 | Piemonte | TO CN AL AT NO VC BI VB (docenti; Verbano-Cusio-Ossola parziale) | `ricerca-scuola-piemonte/` |
+| Liguria | GE IM SP SV (docenti; Genova parziale) | `ricerca-scuola-liguria/` |
+| Veneto | VR TV PD BL RO (docenti); Venezia e Vicenza solo scuole | `ricerca-scuola-veneto/` |
 | Campania | NA SA CE (docenti e ATA); AV BN solo anagrafe | `ricerca-scuola-napoli/`, `-salerno/`, `-caserta/` |
 
 - **Docenti**: regione, provincia, classe di concorso, anno, tipo di incarico (31/08, 30/06, spezzoni, conferme sostegno).
