@@ -20,6 +20,9 @@ con le tabelle, e il sito le mette insieme.
 | Piemonte | TO CN AL AT NO VC BI VB (docenti; Verbano-Cusio-Ossola parziale) | `ricerca-scuola-piemonte/` |
 | Liguria | GE IM SP SV (docenti; Genova parziale) | `ricerca-scuola-liguria/` |
 | Veneto | VR TV PD BL RO (docenti); Venezia e Vicenza solo scuole | `ricerca-scuola-veneto/` |
+| Lombardia | 12 province (docenti; Lodi e Monza parziali) | `ricerca-scuola-lombardia/` |
+| Sardegna | CA SS NU OR (docenti; Cagliari parziale) | `ricerca-scuola-sardegna/` |
+| Friuli-Venezia Giulia | solo scuole (sito USR non raggiungibile) | — |
 | Campania | NA SA CE (docenti e ATA); AV BN solo anagrafe | `ricerca-scuola-napoli/`, `-salerno/`, `-caserta/` |
 
 - **Docenti**: regione, provincia, classe di concorso, anno, tipo di incarico (31/08, 30/06, spezzoni, conferme sostegno).

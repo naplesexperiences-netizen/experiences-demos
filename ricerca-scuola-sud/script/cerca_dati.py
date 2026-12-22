@@ -1,5 +1,5 @@
 """Dati compatti per il sito di ricerca del Sud (cerca/dati.json).
-Legge le tabelle di ricerca-scuola-napoli, -salerno, -caserta, -sicilia, -calabria, -basilicata, -puglia, -molise, -abruzzo, -marche, -umbria, -lazio, -toscana, -emilia-romagna, -piemonte, -liguria, -veneto e l'anagrafe MIM (istituti di tutte le province).
+Legge le tabelle di ricerca-scuola-napoli, -salerno, -caserta, -sicilia, -calabria, -basilicata, -puglia, -molise, -abruzzo, -marche, -umbria, -lazio, -toscana, -emilia-romagna, -piemonte, -liguria, -veneto, -lombardia, -sardegna e l'anagrafe MIM (istituti di tutte le province).
 righe (docenti): [indice anno, n. bollettino, classe, indice scuola, tipo, ore, indice tipo cattedra]
   tipo: g = fino al 30/06, a = fino al 31/08, s = spezzone, c = conferma continuità sostegno, o = non indicato.
 ata: [indice scuola, profilo, procedura, indice fase, posti, scadenza]
@@ -61,7 +61,9 @@ for SIC in ("ricerca-scuola-sicilia/tabelle/nomine_supplenze_docenti_2026-27.csv
             "ricerca-scuola-emilia-romagna/tabelle/nomine_supplenze_docenti_2026-27.csv",
             "ricerca-scuola-piemonte/tabelle/nomine_supplenze_docenti_2026-27.csv",
             "ricerca-scuola-liguria/tabelle/nomine_supplenze_docenti_2026-27.csv",
-            "ricerca-scuola-veneto/tabelle/nomine_supplenze_docenti_2026-27.csv"):
+            "ricerca-scuola-veneto/tabelle/nomine_supplenze_docenti_2026-27.csv",
+            "ricerca-scuola-lombardia/tabelle/nomine_supplenze_docenti_2026-27.csv",
+            "ricerca-scuola-sardegna/tabelle/nomine_supplenze_docenti_2026-27.csv"):
     if not os.path.exists(os.path.join(R, SIC)): continue
     for r in rd(SIC):
         if not CL(r["classe_cod"]) or not OK.fullmatch(r["cod_scuola"]): continue
@@ -107,7 +109,7 @@ for r in csv.DictReader(open(sys.argv[1], encoding="utf-8")):
     if pv not in ("NAPOLI", "SALERNO", "CASERTA", "AVELLINO", "BENEVENTO", "AGRIGENTO", "CALTANISSETTA", "CATANIA", "ENNA", "MESSINA", "PALERMO", "RAGUSA", "SIRACUSA", "TRAPANI",
                   "COSENZA", "CATANZARO", "CROTONE", "REGGIO CALABRIA", "VIBO VALENTIA", "POTENZA", "MATERA",
                   "BARI", "BARLETTA-ANDRIA-TRANI", "BRINDISI", "FOGGIA", "LECCE", "TARANTO", "CAMPOBASSO", "ISERNIA",
-                  "CHIETI", "L'AQUILA", "PESCARA", "TERAMO", "ANCONA", "ASCOLI PICENO", "FERMO", "MACERATA", "PESARO E URBINO", "PERUGIA", "TERNI", "FROSINONE", "LATINA", "RIETI", "ROMA", "VITERBO", "AREZZO", "FIRENZE", "GROSSETO", "LIVORNO", "LUCCA", "MASSA-CARRARA", "PISA", "PISTOIA", "PRATO", "SIENA", "BOLOGNA", "FERRARA", "FORLI'-CESENA", "MODENA", "PARMA", "PIACENZA", "RAVENNA", "REGGIO EMILIA", "RIMINI", "ALESSANDRIA", "ASTI", "BIELLA", "CUNEO", "NOVARA", "TORINO", "VERBANO-CUSIO-OSSOLA", "VERCELLI", "GENOVA", "IMPERIA", "LA SPEZIA", "SAVONA", "BELLUNO", "PADOVA", "ROVIGO", "TREVISO", "VENEZIA", "VERONA", "VICENZA"): continue
+                  "CHIETI", "L'AQUILA", "PESCARA", "TERAMO", "ANCONA", "ASCOLI PICENO", "FERMO", "MACERATA", "PESARO E URBINO", "PERUGIA", "TERNI", "FROSINONE", "LATINA", "RIETI", "ROMA", "VITERBO", "AREZZO", "FIRENZE", "GROSSETO", "LIVORNO", "LUCCA", "MASSA-CARRARA", "PISA", "PISTOIA", "PRATO", "SIENA", "BOLOGNA", "FERRARA", "FORLI'-CESENA", "MODENA", "PARMA", "PIACENZA", "RAVENNA", "REGGIO EMILIA", "RIMINI", "ALESSANDRIA", "ASTI", "BIELLA", "CUNEO", "NOVARA", "TORINO", "VERBANO-CUSIO-OSSOLA", "VERCELLI", "GENOVA", "IMPERIA", "LA SPEZIA", "SAVONA", "BELLUNO", "PADOVA", "ROVIGO", "TREVISO", "VENEZIA", "VERONA", "VICENZA", "BERGAMO", "BRESCIA", "COMO", "CREMONA", "LECCO", "LODI", "MANTOVA", "MILANO", "MONZA E DELLA BRIANZA", "PAVIA", "SONDRIO", "VARESE", "CAGLIARI", "MEDIO CAMPIDANO", "SULCIS IGLESIENTE", "SASSARI", "GALLURA NORD-EST SARDEGNA", "NUORO", "OGLIASTRA", "ORISTANO", "GORIZIA", "PORDENONE", "TRIESTE", "UDINE"): continue
     k = r["CODICEISTITUTORIFERIMENTO"]; x = ist[k]
     x[0] = r["DENOMINAZIONEISTITUTORIFERIMENTO"]
     if r["CODICESCUOLA"] == k or not x[1]: x[1] = r["CODICECOMUNESCUOLA"]
