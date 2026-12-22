@@ -64,3 +64,18 @@ Per aggiungere una regione: tabelle nella sua cartella `ricerca-scuola-<regione>
 confini in `cerca/geo/`, voce nella lista `REG` di `cerca/index.html`.
 
 `dati.json` non contiene nomi: solo codici scuola, classi, contratti, ore e posti.
+
+## Posti docenti scoperti (stima, dicembre 2026)
+
+`tabelle/posti_scoperti_docenti_2026-27.csv`: per ogni provincia l'ultimo elenco di disponibilità pubblicato
+dall'Ambito Territoriale (una riga per scuola e classe di concorso), meno le nomine dei bollettini pubblicati da
+quella data per la stessa scuola e classe (o per l'istituto di riferimento). Colonne: `posti_in_elenco`,
+`nomine_dopo`, `scoperti_stimati`, `stato` («scoperto dopo il turno» oppure «esito del turno non letto», se dopo
+l'elenco non c'è un bollettino letto), `url` del file.
+
+Limiti: ogni riga dell'elenco vale un posto (una cattedra intera o uno spezzone); rettifiche, rinunce e
+nomine da interpello non sono considerate; se elenco e bollettino hanno la stessa data le nomine vengono
+comunque sottratte, quindi la stima tende al ribasso. Elenchi letti per 34 province; mancano, perché il file
+non ha codici scuola leggibili o non era pubblicato: Torino (il file pubblicato riporta scuole di Brindisi),
+Firenze, Cuneo, Biella, Potenza, Prato, Grosseto, Ancona, Macerata, Liguria, Lombardia, Sardegna tranne Oristano,
+Sicilia, Calabria, Campania. In tutto 391 coppie scuola-classe in elenco, 121 posti stimati ancora scoperti.

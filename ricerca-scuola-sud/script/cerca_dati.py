@@ -118,7 +118,16 @@ anag = [[k, v[0], v[1], sum(v[2].values())] for k, v in sorted(ist.items())]
 
 used = {d[2] for d in docenti}
 classi = {c: DESC.get(c, "") for c in sorted(used)}
-out = {"anni": anni, "classi": classi, "scuole": scuole, "cattedre": catt, "righe": righe, "fasi": fasi, "ata": ata, "istituti": anag}
+# posti docenti scoperti: ultimo elenco di disponibilità meno le nomine pubblicate da quella data (vedi tabelle/)
+vuoti, vprov = [], {}
+for r in rd(os.path.join(os.path.dirname(__file__), "..", "tabelle", "posti_scoperti_docenti_2026-27.csv")):
+    p = r["provincia"]; m = vprov.setdefault(p, {"d": r["data_elenco"], "b": r["ultimo_bollettino_letto"], "u": set()})
+    m["d"] = max(m["d"], r["data_elenco"]); m["u"].add(r["url"])
+    n = int(r["scoperti_stimati"])
+    if n: vuoti.append([sc(r["cod_scuola"], r["denominazione_ufficiale"], r["cod_catastale"]), r["classe_cod"], n, int(r["posti_in_elenco"]), r["data_elenco"], 1 if r["stato"].startswith("scoperto") else 0])
+for m in vprov.values(): m["u"] = sorted(u for u in m["u"] if u.startswith("http"))[:4]
+
+out = {"anni": anni, "classi": classi, "scuole": scuole, "cattedre": catt, "righe": righe, "fasi": fasi, "ata": ata, "istituti": anag, "vuoti": vuoti, "vprov": vprov}
 json.dump(out, open(os.path.join(R, "ricerca-scuola-sud", "cerca", "dati.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 pv = lambda i: scuole[i][0][:2]
 print(len(righe), C.Counter(pv(r[3]) for r in righe), len(ata), C.Counter((pv(a[0]), a[2]) for a in ata), len(anag), C.Counter(a[0][:2] for a in anag))

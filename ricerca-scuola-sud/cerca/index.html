@@ -104,7 +104,7 @@ a{color:inherit}
 <body>
 <header class="band"><div class="wrap">
   <h1>Dove si fanno supplenze al Sud</h1>
-  <p>Scegli regione e provincia, poi docenti o personale ATA: vedi quali scuole hanno avuto incarichi o posti disponibili e in quali comuni. Dai documenti ufficiali degli Ambiti Territoriali, senza nomi.</p>
+  <p>Scegli regione e provincia, poi docenti, posti docenti ancora scoperti o personale ATA: vedi quali scuole hanno avuto incarichi o posti disponibili e in quali comuni. Dai documenti ufficiali degli Ambiti Territoriali, senza nomi.</p>
   <div class="provs" id="regs" role="group" aria-label="Regione"></div>
   <div class="provs sub" id="provs" role="group" aria-label="Provincia"></div>
   <section class="filters" aria-label="Filtri">
@@ -127,6 +127,14 @@ a{color:inherit}
     <div class="f wide" data-m="d">
       <span class="lab" id="ltipo">Cosa ti interessa</span>
       <div class="chips" id="tipi" role="group" aria-labelledby="ltipo"></div>
+    </div>
+    <div class="f wide" data-m="v">
+      <span class="lab" id="lvst">Quali posti</span>
+      <div class="chips" id="vstato" role="group" aria-labelledby="lvst"></div>
+    </div>
+    <div class="f wide" data-m="v">
+      <span class="lab" id="lvtp">Tipo di posto</span>
+      <div class="chips" id="vtipo" role="group" aria-labelledby="lvtp"></div>
     </div>
     <div class="f wide" data-m="a">
       <span class="lab" id="lprof">Profilo</span>
@@ -159,6 +167,7 @@ a{color:inherit}
 </div></main>
 
 <footer class="band note"><div class="wrap">
+  <p><b>Posti docenti scoperti.</b> Stima dei posti rimasti senza supplente: l'ultimo elenco di disponibilità pubblicato da ogni Ambito Territoriale (dicembre 2026 per quasi tutti), meno le nomine dei bollettini usciti da quella data per la stessa scuola e classe di concorso. Se dopo l'elenco non c'è ancora un bollettino letto, il posto è indicato come «esito del turno non ancora letto». Elenchi letti per 34 province del Centro-Nord e del Sud; dati e metodo in <code>ricerca-scuola-sud/tabelle/posti_scoperti_docenti_2026-27.csv</code>.</p>
   <p><b>Docenti.</b> <b>Fino al 31/08</b>: cattedra vacante, senza titolare, assegnata per tutto l'anno. <b>Fino al 30/06</b>: posto disponibile fino alla fine delle lezioni. <b>Spezzoni</b>: incarichi con meno ore di una cattedra intera. <b>Conferme sostegno</b>: supplenti di sostegno confermati per continuità (solo Napoli, 2025/26 e 2026/27). Napoli ha i bollettini dal 2022/23 (manca il 2023/24); Salerno e Caserta il 2026/27, da settembre a dicembre.</p>
   <p><b>ATA.</b> I posti dei turni di supplenza sono quelli <b>offerti</b> a ogni convocazione: un posto non accettato può tornare nel turno dopo. Per Napoli ci sono solo le sedi disponibili dopo la mobilità 2026; per Salerno i turni t.d. e le immissioni in ruolo; per Caserta i turni t.d. da settembre a novembre, le immissioni in ruolo e i posti dopo la mobilità.</p>
   <p><b>Avellino e Benevento.</b> I siti degli Ambiti Territoriali non permettono lo scaricamento automatico dei documenti: per queste due province il sito mostra solo l'elenco delle scuole statali dall'anagrafe del Ministero.</p>
@@ -302,8 +311,13 @@ const PROFILI = [['CS', 'Collaboratore scolastico', 'var(--t-g)'], ['AA', 'Assis
 const PRN = { CS: 'collaboratore scolastico', AA: 'assistente amministrativo', AT: 'assistente tecnico', DSGA: 'DSGA', OPAZAG: 'operatore agrario', CUO: 'cuoco', GUA: 'guardarobiere', INF: 'infermiere' };
 const PROC = [['t', 'Supplenze (turni t.d.)', 'var(--t-g)'], ['r', 'Immissioni in ruolo', 'var(--t-c)'], ['m', 'Posti dopo la mobilità', 'var(--t-a)']];
 const PCN = Object.fromEntries(PROC.map(t => [t[0], t]));
+const VST = [['s', 'Rimasti scoperti dopo l\'ultimo turno', 'var(--t-a)'], ['p', 'In elenco, esito del turno non ancora letto', 'var(--t-o)']];
+const VTP = [['sos', 'Sostegno', 'var(--t-c)'], ['com', 'Posto comune', 'var(--t-g)']];
+const vtp = c => c.startsWith('AD') ? 'sos' : 'com';
+const solo = () => SENZA.has(st.prov) && !(st.modo === 'v' && D.vprov[st.prov]);
+const dIt = d => d ? `${+d.slice(8, 10)}/${+d.slice(5, 7)}` : '';
 const prof = p => PRN[p] ? (['CS', 'AA', 'AT'].includes(p) ? p : 'X') : 'X';
-const st = { reg: 'sicilia', prov: '', modo: 'd', classe: 'A041', anno: null, tipi: new Set(['a', 'g', 's']), profili: new Set(['CS', 'AA', 'AT']), proc: new Set(['t']), comune: null, limite: 30 };
+const st = { reg: 'sicilia', prov: '', modo: 'd', classe: 'A041', anno: null, tipi: new Set(['a', 'g', 's']), profili: new Set(['CS', 'AA', 'AT']), proc: new Set(['t']), vstato: new Set(['s', 'p']), vtipo: new Set(['sos', 'com']), comune: null, limite: 30 };
 let D, G, NOMI = {}, PROVCOM = {}, perClasse = {}, paths, cnt = {};
 
 const SIGLE = new Set('IC IS ISS IIS IISS IISSS ISIS ITI ITIS ITT IT ITC ITCG ITN IPS IPIA IPSEOA IPSSEOA IPSCT IPCT IPSIA IPSAR ISISS SMS CD DD CPIA LC LS RI NA SA CE AV BN II I IOC CTP'.split(' '));
@@ -350,6 +364,7 @@ function leggiHash() {
   if (REG.some(r => r.k === h.get('r'))) st.reg = h.get('r');
   if (PN[h.get('p')]) { st.prov = h.get('p'); st.reg = REGDI[st.prov]; }
   if (h.get('m') === 'ata') st.modo = 'a';
+  if (h.get('m') === 'vuoti') st.modo = 'v';
   if (h.get('c') && D.classi[h.get('c')] !== undefined) st.classe = h.get('c');
   if (h.get('a')) { const i = h.get('a') === 'tutti' ? -1 : D.anni.indexOf(h.get('a').replace('-', '/')); if (i >= -1) st.anno = i; }
   if (h.get('t')) st.tipi = new Set(h.get('t').split('').filter(t => TN[t]));
@@ -358,6 +373,7 @@ function leggiHash() {
 }
 function scriviHash() {
   const p = `r=${st.reg}&` + (st.prov ? `p=${st.prov}&` : '');
+  if (st.modo === 'v') return history.replaceState(null, '', `#${p}m=vuoti`);
   if (st.modo === 'a') return history.replaceState(null, '', `#${p}m=ata&pr=${[...st.profili].join('-')}&pc=${[...st.proc].join('')}`);
   const a = st.anno < 0 ? 'tutti' : D.anni[st.anno].replace('/', '-');
   history.replaceState(null, '', `#${p}c=${st.classe}&a=${a}&t=${[...st.tipi].join('')}`);
@@ -421,10 +437,10 @@ function filtri(base) {
   const pr = [['', 'Tutta la regione'], ...regione().prov];
   $('provs').innerHTML = pr.map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${st.prov === k}">${esc(n)}${SENZA.has(k) ? '<small>solo scuole</small>' : ''}</button>`).join('');
   $('provs').querySelectorAll('button').forEach(b => b.onclick = () => { st.prov = b.dataset.k; st.comune = null; st.limite = 30; autoAnno(); autoProc(); render(); });
-  $('modo').innerHTML = [['d', 'Docenti'], ['a', 'Personale ATA']].map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${st.modo === k}">${n}</button>`).join('');
+  $('modo').innerHTML = [['d', 'Docenti'], ['v', 'Posti docenti scoperti'], ['a', 'Personale ATA']].map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${st.modo === k}">${n}</button>`).join('');
   $('modo').querySelectorAll('button').forEach(b => b.onclick = () => { st.modo = b.dataset.k; st.comune = null; st.limite = 30; autoProc(); render(); });
-  document.querySelector('.filters').hidden = SENZA.has(st.prov);
-  document.querySelectorAll('[data-m]').forEach(e => e.hidden = e.dataset.m !== st.modo || SENZA.has(st.prov));
+  document.querySelector('.filters').hidden = solo() && !D.vprov[st.prov];
+  document.querySelectorAll('[data-m]').forEach(e => e.hidden = e.dataset.m !== st.modo || solo());
   if (st.modo === 'd') {
     const tutte = (perClasse[st.classe] || []).filter(r => inProv(D.scuole[r[3]][0]));
     const perAnno = d3.rollup(tutte, v => v.length, r => r[0]);
@@ -432,6 +448,10 @@ function filtri(base) {
     $('anni').innerHTML = anni.map(([i, a]) => `<button type="button" data-i="${i}" aria-pressed="${st.anno === i}"${i < 0 || perAnno.get(i) || st.anno === i ? '' : ' disabled'}>${esc(a)}</button>`).join('');
     $('anni').querySelectorAll('button').forEach(b => b.onclick = () => { st.anno = +b.dataset.i; st.comune = null; st.limite = 30; render(); });
     chips('tipi', TIPI, st.tipi, d3.rollup(base, v => v.length, r => r[4]));
+  } else if (st.modo === 'v') {
+    const inP = D.vuoti.filter(r => inProv(D.scuole[r[0]][0]));
+    chips('vstato', VST, st.vstato, d3.rollup(inP.filter(r => st.vtipo.has(vtp(r[1]))), v => d3.sum(v, r => r[2]), r => r[5] ? 's' : 'p'));
+    chips('vtipo', VTP, st.vtipo, d3.rollup(inP.filter(r => st.vstato.has(r[5] ? 's' : 'p')), v => d3.sum(v, r => r[2]), r => vtp(r[1])));
   } else {
     const inP = D.ata.filter(r => inProv(D.scuole[r[0]][0]));
     chips('profili', PROFILI, st.profili, d3.rollup(inP.filter(r => st.proc.has(r[2])), v => d3.sum(v, r => r[4]), r => prof(r[1])));
@@ -466,7 +486,7 @@ function render() {
   filtri([]);
   let comuni, unit, sumH, sumP, src = '';
   $('avviso').innerHTML = '';
-  if (SENZA.has(st.prov)) {
+  if (solo()) {
     const ist = D.istituti.filter(r => r[0].slice(0, 2) === st.prov);
     comuni = raggruppa(ist.map(r => ({ s: [r[0], r[1], r[2]], n: r[3] })), () => {});
     unit = 'plessi';
@@ -490,6 +510,21 @@ function render() {
     if (!st.prov && st.reg === 'campania' && st.anno !== D.anni.length - 1) src = 'Prima del 2026/27 ci sono solo i dati di Napoli.';
     if (!regione().ata) src = FONTI[st.prov] || FONTI[st.reg];
     if (!sel.length) sumP += '. ' + (st.tipi.size ? 'Prova un altro anno, un\'altra provincia o aggiungi altri tipi di incarico.' : 'Seleziona almeno un tipo di incarico.');
+  } else if (st.modo === 'v') {
+    const sel = D.vuoti.filter(r => inProv(D.scuole[r[0]][0]) && st.vstato.has(r[5] ? 's' : 'p') && st.vtipo.has(vtp(r[1])));
+    filtri([]);
+    comuni = raggruppa(sel.map(r => ({ s: D.scuole[r[0]], n: r[2], r })), (s, { r }) => {
+      const k = r[1]; s.catt[k] = (s.catt[k] || 0) + r[2]; s.fasi[r[4]] = 1; if (!r[5]) s.t.p = 1;
+    });
+    unit = 'posti';
+    const tot = d3.sum(sel, r => r[2]), nScuole = d3.sum([...comuni.values()], c => c.scuole.size), nCom = [...comuni.keys()].filter(k => k !== '?').length;
+    sumH = tot ? `${fmt(tot)} ${tot === 1 ? 'posto scoperto' : 'posti scoperti'} in ${fmt(nScuole)} ${nScuole === 1 ? 'scuola' : 'scuole'} di ${fmt(nCom)} ${nCom === 1 ? 'comune' : 'comuni'}` : 'Nessun posto scoperto con questi filtri';
+    sumP = `Docenti, stima al ${dIt(d3.max(sel, r => r[4]) || '')}/2026${st.prov ? ', provincia di ' + PN[st.prov] : ', ' + regione().n}`;
+    const provs = st.prov ? [st.prov] : regione().prov.map(p => p[0]);
+    const con = provs.filter(p => D.vprov[p]), senza = provs.filter(p => !D.vprov[p]);
+    src = con.map(p => { const m = D.vprov[p]; return `${PN[p]}: elenco del ${dIt(m.d)}${m.b ? ', nomine lette fino al ' + dIt(m.b) : ', nessun bollettino letto'}`; }).join(' · ');
+    $('avviso').innerHTML = `<div class="avviso"><p><b>È una stima.</b> Per ogni provincia si prende l'ultimo elenco di disponibilità pubblicato dall'Ambito Territoriale e si tolgono le nomine dei bollettini usciti da quella data, scuola per scuola e classe per classe. Ogni riga dell'elenco conta come un posto (cattedra o spezzone). Le rettifiche e le rinunce non sono considerate.</p>${con.length ? '' : `<p>Per ${st.prov ? esc(PN[st.prov]) : esc(regione().per || 'la ' + regione().n)} non c'è ancora un elenco di disponibilità recente leggibile.</p>`}${con.length && senza.length ? `<p>Senza elenco leggibile: ${esc(senza.map(p => PN[p]).join(', '))}.</p>` : ''}${st.prov && D.vprov[st.prov] ? `<p>Elenco: ${D.vprov[st.prov].u.map((u, i) => `<a href="${esc(u)}">file ${i + 1}</a>`).join(', ')}</p>` : ''}</div>`;
+    if (!tot && con.length) sumP += '. Tutti i posti dell\'ultimo elenco risultano coperti dalle nomine successive, o i filtri li escludono.';
   } else {
     const sel = D.ata.filter(r => inProv(D.scuole[r[0]][0]) && st.profili.has(prof(r[1])) && st.proc.has(r[2]));
     filtri([]);
@@ -550,7 +585,7 @@ const nomeCom = k => k === '?' ? 'Comune non indicato' : (NOMI[k] || k);
 
 function scuola(s) {
   let det = [], extra = [];
-  if (SENZA.has(st.prov)) {
+  if (solo()) {
     extra.push(`${s.n} ${s.n === 1 ? 'plesso' : 'plessi'}`);
   } else if (st.modo === 'd') {
     det = TIPI.filter(([k]) => s.t[k]).map(([k, n, c]) => `<span class="b" style="--c:${c}">${fmt(s.t[k])} ${esc(k === 's' ? 'spezzon' + (s.t[k] === 1 ? 'e' : 'i') + (s.ore ? ` (${s.ore} ore)` : '') : n.toLowerCase())}</span>`);
@@ -558,6 +593,10 @@ function scuola(s) {
     if (b.length) extra.push(`bollettin${b.length === 1 ? 'o' : 'i'} ${b.join(', ')}`);
     if (st.anno < 0) extra.push([...s.anni].sort().map(i => D.anni[i]).join(', '));
     Object.entries(s.catt).forEach(([k, n]) => extra.push(`${k.toLowerCase()}${n > 1 ? ' ×' + n : ''}`));
+  } else if (st.modo === 'v') {
+    det = Object.entries(s.catt).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k, n]) => `<span class="b" style="--c:${k.startsWith('AD') ? 'var(--t-c)' : 'var(--t-g)'}" title="${esc(titolo(D.classi[k]))}">${esc(k)}${n > 1 ? ' ×' + n : ''}</span>`);
+    extra.push(`elenco del ${Object.keys(s.fasi).sort().map(dIt).join(', ')}`);
+    if (s.t.p) extra.push('esito del turno non ancora letto');
   } else {
     det = Object.entries(s.prof).sort((a, b) => b[1] - a[1]).map(([p, n]) => {
       const c = (PROFILI.find(x => x[0] === prof(p)) || [])[2];
@@ -572,12 +611,17 @@ function scuola(s) {
 addEventListener('claude:export', e => {
   if (!D) return;
   const rows = [];
-  if (SENZA.has(st.prov)) {
+  if (solo()) {
     for (const r of D.istituti) if (r[0].slice(0, 2) === st.prov) rows.push({ Provincia: st.prov, Comune: nomeCom(r[2] || '?'), Istituto: r[1], Codice: r[0], Plessi: r[3] });
   } else if (st.modo === 'd') {
     for (const r of perClasse[st.classe] || []) if ((st.anno < 0 || r[0] === st.anno) && st.tipi.has(r[4]) && inProv(D.scuole[r[3]][0])) {
       const [cod, nome, cat] = D.scuole[r[3]];
       rows.push({ Provincia: cod.slice(0, 2), Anno: D.anni[r[0]], Bollettino: r[1], Classe: r[2], Comune: nomeCom(cat || '?'), Scuola: nome, Codice: cod, Tipo: TN[r[4]][1], Ore: r[5] || '' });
+    }
+  } else if (st.modo === 'v') {
+    for (const r of D.vuoti) if (inProv(D.scuole[r[0]][0]) && st.vstato.has(r[5] ? 's' : 'p') && st.vtipo.has(vtp(r[1]))) {
+      const [cod, nome, cat] = D.scuole[r[0]];
+      rows.push({ Provincia: cod.slice(0, 2), Comune: nomeCom(cat || '?'), Scuola: nome, Codice: cod, Classe: r[1], Scoperti: r[2], 'In elenco': r[3], 'Data elenco': r[4], Stato: r[5] ? 'scoperto dopo il turno' : 'esito non letto' });
     }
   } else {
     for (const r of D.ata) if (inProv(D.scuole[r[0]][0]) && st.profili.has(prof(r[1])) && st.proc.has(r[2])) {
