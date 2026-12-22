@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dove si fanno supplenze al Sud</title>
+<title>Posti disponibili per docenze in Italia</title>
 <meta name="claude:search" content="Strumento di ricerca delle supplenze nelle scuole statali della Campania (Napoli, Salerno, Caserta; Avellino e Benevento solo con l'elenco delle scuole). Per i docenti: scegli provincia, classe di concorso, anno e tipo di contratto (fino al 30 giugno, fino al 31 agosto, spezzoni, conferme sul sostegno) e compare l'elenco delle scuole per comune, con la mappa dei comuni. Per il personale ATA: posti offerti per profilo (collaboratore scolastico, assistente amministrativo, assistente tecnico) nei turni di supplenza, nelle immissioni in ruolo e dopo la mobilità.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -90,6 +90,14 @@ main{padding-block:0 48px}
 .note b{color:var(--ink)}
 a{color:inherit}
 #load{color:var(--mute);padding:24px 0}
+.dove{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:22px}
+.sel{display:flex;flex-direction:column;gap:6px;flex:1 1 240px;max-width:340px}
+.sel span{font:600 13px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--lime)}
+.sel select{appearance:none;font:600 17px Inter,sans-serif;min-height:50px;padding:0 44px 0 16px;border-radius:12px;border:1.5px solid rgb(255 255 255/.4);
+  background:rgb(255 255 255/.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23e6f5c8' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;color:#fff;cursor:pointer}
+.sel select:hover{border-color:var(--lime)}
+.sel select:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.sel option,.sel optgroup{color:#10201c;background:#fff}
 .provs{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
 .provs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid rgb(255 255 255/.35);background:transparent;color:#fff;cursor:pointer}
 .provs button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--g)}
@@ -103,13 +111,15 @@ a{color:inherit}
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <h1>Dove si fanno supplenze al Sud</h1>
+  <h1>Posti disponibili per docenze in Italia</h1>
   <p>Scegli regione e provincia, poi docenti, posti docenti ancora scoperti o personale ATA: vedi quali scuole hanno avuto incarichi o posti disponibili e in quali comuni. Dai documenti ufficiali degli Ambiti Territoriali, senza nomi.</p>
-  <div class="provs" id="regs" role="group" aria-label="Regione"></div>
-  <div class="provs sub" id="provs" role="group" aria-label="Provincia"></div>
+  <div class="dove">
+    <label class="sel"><span>Regione</span><select id="regs"></select></label>
+    <label class="sel"><span>Provincia</span><select id="provs"></select></label>
+  </div>
   <section class="filters" aria-label="Filtri">
     <div class="f">
-      <span class="lab" id="lmodo">Personale</span>
+      <span class="lab" id="lmodo">Cosa cerchi</span>
       <div class="seg" id="modo" role="group" aria-labelledby="lmodo"></div>
     </div>
     <div class="f" data-m="d">
@@ -432,11 +442,21 @@ const chips = (el, voci, set, conta, k0) => {
   $(el).querySelectorAll('button').forEach(b => b.onclick = () => { set.has(b.dataset.k) ? set.delete(b.dataset.k) : set.add(b.dataset.k); st.comune = null; st.limite = 30; render(); });
 };
 function filtri(base) {
-  $('regs').innerHTML = REG.map(r => `<button type="button" data-k="${r.k}" aria-pressed="${st.reg === r.k}">${esc(r.n)}</button>`).join('');
-  $('regs').querySelectorAll('button').forEach(b => b.onclick = async () => { st.reg = b.dataset.k; st.prov = ''; st.comune = null; st.limite = 30; autoAnno(); autoProc(); await mappa(); render(); });
+  if (!$('regs').options.length) {
+    const ZONE = [['Nord', ['piemonte', 'liguria', 'lombardia', 'veneto', 'friuli-venezia-giulia', 'emilia-romagna']], ['Centro', ['toscana', 'umbria', 'marche', 'lazio']], ['Sud e isole', ['abruzzo', 'molise', 'campania', 'puglia', 'basilicata', 'calabria', 'sicilia', 'sardegna']]];
+    const opt = r => `<option value="${r.k}">${esc(r.n)}</option>`;
+    $('regs').innerHTML = ZONE.map(([z, ks]) => `<optgroup label="${z}">${ks.map(k => REG.find(r => r.k === k)).filter(Boolean).map(opt).join('')}</optgroup>`).join('')
+      + REG.filter(r => !ZONE.some(z => z[1].includes(r.k))).map(opt).join('');
+    $('regs').onchange = async e => { st.reg = e.target.value; st.prov = ''; st.comune = null; st.limite = 30; autoAnno(); autoProc(); await mappa(); render(); };
+    $('provs').onchange = e => { st.prov = e.target.value; st.comune = null; st.limite = 30; autoAnno(); autoProc(); render(); };
+  }
+  $('regs').value = st.reg;
   const pr = [['', 'Tutta la regione'], ...regione().prov];
-  $('provs').innerHTML = pr.map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${st.prov === k}">${esc(n)}${SENZA.has(k) ? '<small>solo scuole</small>' : ''}</button>`).join('');
-  $('provs').querySelectorAll('button').forEach(b => b.onclick = () => { st.prov = b.dataset.k; st.comune = null; st.limite = 30; autoAnno(); autoProc(); render(); });
+  if ($('provs').dataset.reg !== st.reg) {
+    $('provs').dataset.reg = st.reg;
+    $('provs').innerHTML = [pr[0], ...pr.slice(1).sort((a, b) => a[1].localeCompare(b[1], 'it'))].map(([k, n]) => `<option value="${k}">${esc(n)}${SENZA.has(k) ? ' (solo elenco scuole)' : ''}</option>`).join('');
+  }
+  $('provs').value = st.prov;
   $('modo').innerHTML = [['d', 'Docenti'], ['v', 'Posti docenti scoperti'], ['a', 'Personale ATA']].map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${st.modo === k}">${n}</button>`).join('');
   $('modo').querySelectorAll('button').forEach(b => b.onclick = () => { st.modo = b.dataset.k; st.comune = null; st.limite = 30; autoProc(); render(); });
   document.querySelector('.filters').hidden = solo() && !D.vprov[st.prov];
@@ -490,7 +510,7 @@ function render() {
     const ist = D.istituti.filter(r => r[0].slice(0, 2) === st.prov);
     comuni = raggruppa(ist.map(r => ({ s: [r[0], r[1], r[2]], n: r[3] })), () => {});
     unit = 'plessi';
-    $('avviso').innerHTML = `<div class="avviso"><p><b>Per ${esc(PN[st.prov])} non ci sono ancora dati su supplenze e posti.</b> Il sito dell'Ambito Territoriale blocca lo scaricamento automatico dei bollettini, quindi qui trovi solo l'elenco delle scuole statali con il numero di plessi: la mappa mostra il comune della sede principale.</p><p>I bollettini si consultano sul sito ${st.prov === 'AV' ? 'dell\'AT di Avellino (atavellino.it)' : 'dell\'AT di Benevento (uspbenevento.it)'}.</p></div>`;
+    $('avviso').innerHTML = `<div class="avviso"><p><b>Per ${esc(PN[st.prov])} non ci sono ancora dati su supplenze e posti.</b> ${st.prov === 'AV' || st.prov === 'BN' ? 'Il sito dell\'Ambito Territoriale blocca lo scaricamento automatico dei bollettini.' : esc(FONTI[st.prov] || FONTI[st.reg] || '')} Qui trovi solo l'elenco delle scuole statali con il numero di plessi: la mappa mostra il comune della sede principale.</p>${st.prov === 'AV' || st.prov === 'BN' ? `<p>I bollettini si consultano sul sito ${st.prov === 'AV' ? 'dell\'AT di Avellino (atavellino.it)' : 'dell\'AT di Benevento (uspbenevento.it)'}.</p>` : ''}</div>`;
     const nCom = [...comuni.keys()].filter(k => k !== '?').length;
     sumH = `${fmt(ist.length)} istituti statali, ${fmt(d3.sum(ist, r => r[3]))} plessi, in ${fmt(nCom)} comuni`; sumP = `Provincia di ${PN[st.prov]}, anagrafe scuole 2026/27`;
   } else if (st.modo === 'd') {

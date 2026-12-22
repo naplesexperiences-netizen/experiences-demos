@@ -1,6 +1,6 @@
 # Ricerca scuola — Sud (sito di ricerca)
 
-`cerca/` è il sito "Dove si fanno supplenze al Sud" (prima "in Campania", cartella `ricerca-scuola-campania/`).
+`cerca/` è il sito "Posti disponibili per docenze in Italia" (prima "Dove si fanno supplenze al Sud" e "in Campania", cartella `ricerca-scuola-campania/`).
 Le regioni si aggiungono una alla volta, da sud verso nord. Ogni regione ha la sua cartella di ricerca
 con le tabelle, e il sito le mette insieme.
 
