@@ -17,6 +17,7 @@ con le tabelle, e il sito le mette insieme.
 | Lazio | RM LT FR VT RI (docenti, conferme di continuità incluse) | `ricerca-scuola-lazio/` |
 | Toscana | AR FI GR LI LU MS PI PT PO SI (docenti; Arezzo e Pisa parziali) | `ricerca-scuola-toscana/` |
 | Emilia-Romagna | BO FE FO MO PR PC RA RE RN (docenti; Ravenna parziale) | `ricerca-scuola-emilia-romagna/` |
+| Piemonte | TO CN AL AT NO VC BI VB (docenti; Verbano-Cusio-Ossola parziale) | `ricerca-scuola-piemonte/` |
 | Campania | NA SA CE (docenti e ATA); AV BN solo anagrafe | `ricerca-scuola-napoli/`, `-salerno/`, `-caserta/` |
 
 - **Docenti**: regione, provincia, classe di concorso, anno, tipo di incarico (31/08, 30/06, spezzoni, conferme sostegno).
@@ -47,6 +48,9 @@ python3 script/comuni_geo.py cerca/geo/umbria.json <openpolis limits_R_10_munici
 python3 script/comuni_geo.py cerca/geo/lazio.json <openpolis limits_R_12_municipalities.geojson>
 python3 script/comuni_geo.py cerca/geo/toscana.json <openpolis limits_R_9_municipalities.geojson>
 python3 script/comuni_geo.py cerca/geo/emilia-romagna.json <openpolis limits_R_8_municipalities.geojson>   # poi FC -> FO
+python3 script/comuni_geo.py cerca/geo/piemonte.json <openpolis limits_R_1_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/liguria.json <openpolis limits_R_7_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/veneto.json <openpolis limits_R_5_municipalities.geojson>
 python3 script/comuni_geo.py cerca/geo/puglia.json <openpolis limits_R_16_municipalities.geojson>
 python3 -I script/cerca_dati.py <SCUANAGRAFESTAT20262720260901.csv>   # anagrafe MIM nazionale
 ```
