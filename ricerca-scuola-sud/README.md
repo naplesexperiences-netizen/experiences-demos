@@ -15,6 +15,8 @@ con le tabelle, e il sito le mette insieme.
 | Marche | AP-FM e AN (docenti), PS solo 3 bollettini; MC solo anagrafe (sito non raggiungibile) | `ricerca-scuola-marche/` |
 | Umbria | PG e TR (docenti; continuità solo TR) | `ricerca-scuola-umbria/` |
 | Lazio | RM LT FR VT RI (docenti, conferme di continuità incluse) | `ricerca-scuola-lazio/` |
+| Toscana | AR FI GR LI LU MS PI PT PO SI (docenti; Arezzo e Pisa parziali) | `ricerca-scuola-toscana/` |
+| Emilia-Romagna | BO FE FO MO PR PC RA RE RN (docenti; Ravenna parziale) | `ricerca-scuola-emilia-romagna/` |
 | Campania | NA SA CE (docenti e ATA); AV BN solo anagrafe | `ricerca-scuola-napoli/`, `-salerno/`, `-caserta/` |
 
 - **Docenti**: regione, provincia, classe di concorso, anno, tipo di incarico (31/08, 30/06, spezzoni, conferme sostegno).
@@ -43,6 +45,8 @@ python3 script/comuni_geo.py cerca/geo/marche.json <openpolis limits_R_11_munici
 # poi in marche.json: prov PU -> PS e FM -> AP (sigle dei codici scuola: Fermo sta nell'Ambito di Ascoli)
 python3 script/comuni_geo.py cerca/geo/umbria.json <openpolis limits_R_10_municipalities.geojson>
 python3 script/comuni_geo.py cerca/geo/lazio.json <openpolis limits_R_12_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/toscana.json <openpolis limits_R_9_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/emilia-romagna.json <openpolis limits_R_8_municipalities.geojson>   # poi FC -> FO
 python3 script/comuni_geo.py cerca/geo/puglia.json <openpolis limits_R_16_municipalities.geojson>
 python3 -I script/cerca_dati.py <SCUANAGRAFESTAT20262720260901.csv>   # anagrafe MIM nazionale
 ```
