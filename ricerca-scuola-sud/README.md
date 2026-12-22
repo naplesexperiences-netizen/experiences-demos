@@ -14,6 +14,7 @@ con le tabelle, e il sito le mette insieme.
 | Abruzzo | CH, PE, AQ, TE (docenti; PE senza il turno 2, AQ senza i turni 4, 8, 9) | `ricerca-scuola-abruzzo/` |
 | Marche | AP-FM e AN (docenti), PS solo 3 bollettini; MC solo anagrafe (sito non raggiungibile) | `ricerca-scuola-marche/` |
 | Umbria | PG e TR (docenti; continuità solo TR) | `ricerca-scuola-umbria/` |
+| Lazio | RM LT FR VT RI (docenti, conferme di continuità incluse) | `ricerca-scuola-lazio/` |
 | Campania | NA SA CE (docenti e ATA); AV BN solo anagrafe | `ricerca-scuola-napoli/`, `-salerno/`, `-caserta/` |
 
 - **Docenti**: regione, provincia, classe di concorso, anno, tipo di incarico (31/08, 30/06, spezzoni, conferme sostegno).
@@ -41,6 +42,7 @@ python3 script/comuni_geo.py cerca/geo/abruzzo.json <openpolis limits_R_13_munic
 python3 script/comuni_geo.py cerca/geo/marche.json <openpolis limits_R_11_municipalities.geojson>
 # poi in marche.json: prov PU -> PS e FM -> AP (sigle dei codici scuola: Fermo sta nell'Ambito di Ascoli)
 python3 script/comuni_geo.py cerca/geo/umbria.json <openpolis limits_R_10_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/lazio.json <openpolis limits_R_12_municipalities.geojson>
 python3 script/comuni_geo.py cerca/geo/puglia.json <openpolis limits_R_16_municipalities.geojson>
 python3 -I script/cerca_dati.py <SCUANAGRAFESTAT20262720260901.csv>   # anagrafe MIM nazionale
 ```
