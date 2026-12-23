@@ -77,6 +77,14 @@ main{padding-block:0 48px}
 .filtro{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:15px}
 .filtro button{font:600 14px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .com{border-top:1px solid var(--line);padding-block:12px 4px}
+.provh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 0 4px;padding:8px 12px;border-radius:8px;background:var(--soft);font:700 15px/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+.provh:first-child,.providx+.provh{margin-top:0}
+.providx{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 16px;font-size:14px;color:var(--mute)}
+.providx span{margin-right:4px}
+.providx button{font:500 14px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--ctl);background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.providx button:hover{border-color:var(--ink)}
+.providx small{color:var(--mute);font-variant-numeric:tabular-nums}
+.provh small{font:500 13px Inter,sans-serif;text-transform:none;letter-spacing:0;color:var(--mute);font-variant-numeric:tabular-nums}
 .com:first-child{border-top:0;padding-top:0}
 .com h3{display:flex;justify-content:space-between;gap:10px;font:700 18px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
 .com h3 span{font:500 14px Inter,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -632,19 +640,32 @@ function render() {
     $('tutti').onclick = () => { st.comune = null; render(); };
   }
 
-  const lista = [...comuni.values()].filter(c => !st.comune || c.k === st.comune).sort((a, b) => b.n - a.n || nomeCom(a.k).localeCompare(nomeCom(b.k)));
+  // comuni in ordine alfabetico, raggruppati per provincia (province in ordine alfabetico); «comune non indicato» in fondo
+  const pv = k => PROVCOM[k] || '', pnome = k => PN[pv(k)] || pv(k) || '~';
+  const lista = [...comuni.values()].filter(c => !st.comune || c.k === st.comune)
+    .sort((a, b) => (a.k === '?') - (b.k === '?') || pnome(a.k).localeCompare(pnome(b.k), 'it') || nomeCom(a.k).localeCompare(nomeCom(b.k), 'it'));
   if (!lista.length) { $('list').innerHTML = ''; return; }
-  let shown = 0, html = '';
+  const perP = d3.rollup(lista, v => ({ n: d3.sum(v, c => c.n), c: v.length }), c => c.k === '?' ? '?' : pv(c.k));
+  let shown = 0, html = '', pcur = null;
+  const pks = [...perP.keys()].filter(k => k && k !== '?' && PN[k]);
+  if (!st.prov && !st.comune && pks.length > 1) html += `<nav class="providx" aria-label="Province"><span>Vai alla provincia:</span>${pks.map(k => `<button type="button" data-p="${k}">${esc(PN[k])} <small>${fmt(perP.get(k).c)}</small></button>`).join('')}</nav>`;
   for (const c of lista) {
     if (shown >= st.limite && !st.comune) break;
     shown++;
+    const pk = c.k === '?' ? '?' : pv(c.k);
+    if (!st.prov && !st.comune && pk !== pcur && pk !== '?') {
+      const t = perP.get(pk);
+      html += `<h3 class="provh"><span>${pk && PN[pk] ? 'Provincia di ' + esc(PN[pk]) : 'Provincia non indicata'}</span><small>${fmt(t.n)} · ${fmt(t.c)} ${t.c === 1 ? 'comune' : 'comuni'}</small></h3>`;
+    }
+    pcur = pk;
     const sc = [...c.scuole.values()].sort((a, b) => b.n - a.n || a.nome.localeCompare(b.nome));
-    const prov = !st.prov && PROVCOM[c.k] ? ` <small style="font:500 13px Inter,sans-serif;color:var(--mute)">${esc(PROVCOM[c.k])}</small>` : '';
+    const prov = !st.prov && st.comune && PROVCOM[c.k] ? ` <small style="font:500 13px Inter,sans-serif;color:var(--mute)">${esc(PROVCOM[c.k])}</small>` : '';
     html += `<section class="com"><h3><b>${esc(nomeCom(c.k))}${prov}</b><span>${fmt(c.n)} · ${fmt(sc.length)} ${sc.length === 1 ? 'scuola' : 'scuole'}</span></h3>${sc.map(scuola).join('')}</section>`;
   }
   if (lista.length > shown) html += `<button type="button" class="more" id="more">Mostra altri ${fmt(lista.length - shown)} comuni</button>`;
   $('list').innerHTML = html;
   if ($('more')) $('more').onclick = () => { st.limite += 40; render(); };
+  $('list').querySelectorAll('.providx button').forEach(b => b.onclick = () => { $('provs').value = b.dataset.p; $('provs').dispatchEvent(new Event('change')); $('risultati').focus({ preventScroll: true }); $('risultati').scrollIntoView({ block: 'start' }); });
 }
 
 const nomeCom = k => k === '?' ? 'Comune non indicato' : (NOMI[k] || k);
