@@ -658,7 +658,7 @@ function render() {
       html += `<h3 class="provh"><span>${pk && PN[pk] ? 'Provincia di ' + esc(PN[pk]) : 'Provincia non indicata'}</span><small>${fmt(t.n)} · ${fmt(t.c)} ${t.c === 1 ? 'comune' : 'comuni'}</small></h3>`;
     }
     pcur = pk;
-    const sc = [...c.scuole.values()].sort((a, b) => chiaveNome(a.nome).localeCompare(chiaveNome(b.nome), 'it') || a.cod.localeCompare(b.cod));
+    const sc = [...c.scuole.values()].sort((a, b) => chiaveNome(a.nome).localeCompare(chiaveNome(b.nome), 'it', { numeric: true }) || String(a.nome).localeCompare(String(b.nome), 'it', { numeric: true }) || a.cod.localeCompare(b.cod));
     const prov = !st.prov && st.comune && PROVCOM[c.k] ? ` <small style="font:500 13px Inter,sans-serif;color:var(--mute)">${esc(PROVCOM[c.k])}</small>` : '';
     html += `<section class="com"><h3><b>${esc(nomeCom(c.k))}${prov}</b><span>${fmt(c.n)} · ${fmt(sc.length)} ${sc.length === 1 ? 'scuola' : 'scuole'}</span></h3>${sc.map(scuola).join('')}</section>`;
   }
@@ -668,7 +668,21 @@ function render() {
   $('list').querySelectorAll('.providx button').forEach(b => b.onclick = () => { $('provs').value = b.dataset.p; $('provs').dispatchEvent(new Event('change')); $('risultati').focus({ preventScroll: true }); $('risultati').scrollIntoView({ block: 'start' }); });
 }
 
-const chiaveNome = n => String(n || '').replace(/^[^\p{L}\d]+/u, '');
+// chiave d'ordinamento: il nome senza il tipo di scuola all'inizio (I.C., IIS, Liceo scientifico, Scuola primaria di I grado, n. 3…)
+const TIPO = new Set('IC ICS ISC IOC IO IIS IISS IS ISIS ISISS IST ISTITUTO ISTITUTI COMPRENSIVO COMPR OMNICOMPRENSIVO SUPERIORE ISTRUZIONE ISTITUZIONE SCOLASTICA SCUOLA SC SCUOLE PRIMARIA INFANZIA MATERNA ELEMENTARE MEDIA SECONDARIA SEC SECOND SMS SM SMSS DD CD CIRCOLO DIDATTICO LICEO LICEI LS LC LA LSS SCIENTIFICO CLASSICO LINGUISTICO ARTISTICO MUSICALE COREUTICO SCIENZE UMANE ITI ITIS ITC ITCG ITE ITET ITT ITG ITAS ITA ITGC IPSIA IPIA IPSEOA IPSSAR IPSS IPSAR IPSSEOA IPC IPAA IP IT ISA TECNICO TECNICA TECNOLOGICO PROFESSIONALE INDUSTRIALE COMMERCIALE ECONOMICO AGRARIO ALBERGHIERO CTP CPIA CENTRO TERRITORIALE PERMANENTE PROVINCIALE ADULTI EDUCAZIONE CONVITTO NAZIONALE EDUCANDATO PLESSO STATALE STATALI POLO MAGISTRALE IOC IOM ISS SSPG SSIG SS SP SI SECON SCUOL GR LIC ISTIT'.split(' '));
+const LEGA = new Set('DI DEL DELLO DELLA DELLE DEGLI E ED I II 1 2 GRADO PRIMO SECONDO N NUM NR PER L L\' - – STATO'.split(' '));
+const chiaveNome = n => {
+  const t = String(n || '').replace(/\.(?=\p{L}{2,})/gu, '. ').split(/\s+/).filter(Boolean);
+  let i = 0, tipo = false;
+  while (i < t.length - 1) {
+    const w = t[i].toUpperCase().replace(/^[^\p{L}\d]+|[^\p{L}\d°']+$/gu, '').replace(/\./g, '');
+    if (TIPO.has(w)) { tipo = true; i++; continue; }
+    if (tipo && (LEGA.has(w) || LEGA.has(t[i]) || /^\d+°?$|^[IVX]+°$/.test(w) || w === '')) { i++; continue; }
+    if (/^[A-Z]{2}$/.test(w) && /^\d/.test(t[i + 1] || '')) { i++; continue; }   // «NA 23 …»
+    break;
+  }
+  return t.slice(i).join(' ').replace(/^[^\p{L}\d]+/u, '');
+};
 const nomeCom = k => k === '?' ? 'Comune non indicato' : (NOMI[k] || k);
 
 function scuola(s) {
