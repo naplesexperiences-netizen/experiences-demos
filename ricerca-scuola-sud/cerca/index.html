@@ -658,7 +658,7 @@ function render() {
       html += `<h3 class="provh"><span>${pk && PN[pk] ? 'Provincia di ' + esc(PN[pk]) : 'Provincia non indicata'}</span><small>${fmt(t.n)} · ${fmt(t.c)} ${t.c === 1 ? 'comune' : 'comuni'}</small></h3>`;
     }
     pcur = pk;
-    const sc = [...c.scuole.values()].sort((a, b) => b.n - a.n || a.nome.localeCompare(b.nome));
+    const sc = [...c.scuole.values()].sort((a, b) => chiaveNome(a.nome).localeCompare(chiaveNome(b.nome), 'it') || a.cod.localeCompare(b.cod));
     const prov = !st.prov && st.comune && PROVCOM[c.k] ? ` <small style="font:500 13px Inter,sans-serif;color:var(--mute)">${esc(PROVCOM[c.k])}</small>` : '';
     html += `<section class="com"><h3><b>${esc(nomeCom(c.k))}${prov}</b><span>${fmt(c.n)} · ${fmt(sc.length)} ${sc.length === 1 ? 'scuola' : 'scuole'}</span></h3>${sc.map(scuola).join('')}</section>`;
   }
@@ -668,6 +668,7 @@ function render() {
   $('list').querySelectorAll('.providx button').forEach(b => b.onclick = () => { $('provs').value = b.dataset.p; $('provs').dispatchEvent(new Event('change')); $('risultati').focus({ preventScroll: true }); $('risultati').scrollIntoView({ block: 'start' }); });
 }
 
+const chiaveNome = n => String(n || '').replace(/^[^\p{L}\d]+/u, '');
 const nomeCom = k => k === '?' ? 'Comune non indicato' : (NOMI[k] || k);
 
 function scuola(s) {
