@@ -113,6 +113,16 @@ a{color:inherit}
 .avviso{background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:16px;max-width:70ch}
 .avviso p{margin:0 0 6px}.avviso p:last-child{margin:0}
 .src{font-size:13px;color:var(--mute);margin:-8px 0 14px}
+.cerca{display:grid;gap:6px;max-width:460px;margin:0 0 18px}
+.cerca label{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--mute);text-transform:uppercase}
+#cerca{width:100%;font:500 16px Inter,sans-serif;min-height:46px;padding:0 14px;border-radius:10px;border:1.5px solid var(--ctl);background:var(--bg);color:var(--ink)}
+#cerca:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.aiuto{font-size:14px;color:var(--mute);max-width:80ch}
+.aiuto summary{cursor:pointer;width:fit-content;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--ctl);text-underline-offset:3px;padding:4px 0}
+.aiuto summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.aiuto dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:6px 0 2px}
+.aiuto dt{font-weight:600;color:var(--ink)}.aiuto dd{margin:0}
+@media(max-width:600px){.aiuto dl{grid-template-columns:minmax(0,1fr)}.aiuto dd{margin-bottom:6px}}
 </style>
 </head>
 <body>
@@ -144,14 +154,17 @@ a{color:inherit}
     <div class="f wide" data-m="d">
       <span class="lab" id="ltipo">Cosa ti interessa</span>
       <div class="chips" id="tipi" role="group" aria-labelledby="ltipo"></div>
+      <details class="aiuto"><summary>Cosa significano?</summary><dl><dt>Fino al 31/08</dt><dd>cattedra vacante, senza titolare: la supplenza dura tutto l'anno, estate compresa.</dd><dt>Fino al 30/06</dt><dd>posto disponibile fino alla fine delle lezioni; luglio e agosto non sono pagati.</dd><dt>Spezzoni</dt><dd>incarichi con meno ore di una cattedra intera (per esempio 6 ore su 18); tra parentesi le ore.</dd><dt>Conferme sostegno</dt><dd>supplenti di sostegno confermati sullo stesso posto dell'anno prima per continuità didattica.</dd><dt>Altro</dt><dd>righe dei bollettini in cui il tipo di contratto non si legge.</dd></dl></details>
     </div>
     <div class="f wide" data-m="v">
       <span class="lab" id="lvst">Quali posti</span>
       <div class="chips" id="vstato" role="group" aria-labelledby="lvst"></div>
+      <details class="aiuto"><summary>Cosa significano?</summary><dl><dt>Rimasti scoperti</dt><dd>il posto era nell'ultimo elenco di disponibilità e nei bollettini usciti dopo non c'è una nomina per quella scuola e classe di concorso.</dd><dt>Esito non letto</dt><dd>il posto è nell'ultimo elenco, ma dopo non c'è ancora un bollettino letto: potrebbe essere stato assegnato.</dd><dt>Stima</dt><dd>ogni riga dell'elenco vale un posto (cattedra o spezzone); rettifiche, rinunce e interpelli delle scuole non sono considerati.</dd></dl></details>
     </div>
     <div class="f wide" data-m="v">
       <span class="lab" id="lvtp">Tipo di posto</span>
       <div class="chips" id="vtipo" role="group" aria-labelledby="lvtp"></div>
+      <details class="aiuto"><summary>Cosa significano?</summary><dl><dt>Sostegno</dt><dd>posti per alunni con disabilità (codici AD: ADAA infanzia, ADEE primaria, ADMM medie, ADSS superiori).</dd><dt>Posto comune</dt><dd>tutte le altre classi di concorso e i posti comuni di infanzia e primaria.</dd></dl></details>
     </div>
     <div class="f wide" data-m="a">
       <span class="lab" id="lprof">Profilo</span>
@@ -160,6 +173,7 @@ a{color:inherit}
     <div class="f wide" data-m="a">
       <span class="lab" id="lproc">Procedura</span>
       <div class="chips" id="proc" role="group" aria-labelledby="lproc"></div>
+      <details class="aiuto"><summary>Cosa significano?</summary><dl><dt>Supplenze (turni t.d.)</dt><dd>posti offerti a ogni convocazione per supplenze a tempo determinato; un posto rifiutato può tornare nel turno dopo.</dd><dt>Immissioni in ruolo</dt><dd>posti assegnati per i contratti a tempo indeterminato.</dd><dt>Posti dopo la mobilità</dt><dd>sedi rimaste libere dopo i trasferimenti, prima delle supplenze.</dd></dl></details>
     </div>
   </section>
 </div></header>
@@ -170,6 +184,7 @@ a{color:inherit}
     <div id="avviso"></div>
     <div class="sum" id="sum" aria-live="polite" aria-atomic="true"></div>
     <p class="src" id="src"></p>
+    <div class="cerca" id="cercabox" hidden><label for="cerca">Cerca un comune o una scuola</label><input id="cerca" name="cerca" type="search" spellcheck="false" autocomplete="off" placeholder="Es. Prato, Galilei o un codice scuola…" aria-describedby="sum"></div>
     <div class="grid" id="grid" hidden>
       <div class="mapbox">
         <svg id="map" role="group" aria-label="Mappa dei comuni: si illuminano quelli con risultati; premi Invio su un comune per vedere solo le sue scuole"></svg>
@@ -333,7 +348,7 @@ const vtp = c => c.startsWith('AD') ? 'sos' : 'com';
 const solo = () => SENZA.has(st.prov) && !(st.modo === 'v' && D.vprov[st.prov]);
 const dIt = d => d ? `${+d.slice(8, 10)}/${+d.slice(5, 7)}` : '';
 const prof = p => PRN[p] ? (['CS', 'AA', 'AT'].includes(p) ? p : 'X') : 'X';
-const st = { reg: 'sicilia', prov: '', modo: 'd', classe: 'A041', anno: null, tipi: new Set(['a', 'g', 's']), profili: new Set(['CS', 'AA', 'AT']), proc: new Set(['t']), vstato: new Set(['s', 'p']), vtipo: new Set(['sos', 'com']), comune: null, limite: 30 };
+const st = { reg: 'sicilia', prov: '', modo: 'd', classe: 'A041', anno: null, tipi: new Set(['a', 'g', 's']), profili: new Set(['CS', 'AA', 'AT']), proc: new Set(['t']), vstato: new Set(['s', 'p']), vtipo: new Set(['sos', 'com']), cerca: '', comune: null, limite: 30 };
 let D, G, NOMI = {}, PROVCOM = {}, perClasse = {}, paths, cnt = {};
 
 const SIGLE = new Set('IC IS ISS IIS IISS IISSS ISIS ITI ITIS ITT IT ITC ITCG ITN IPS IPIA IPSEOA IPSSEOA IPSCT IPCT IPSIA IPSAR ISISS SMS CD DD CPIA LC LS RI NA SA CE AV BN II I IOC CTP'.split(' '));
@@ -372,7 +387,10 @@ fetch('dati.json').then(r => { if (!r.ok) throw new Error(r.status); return r.js
   await mappa();
   $('load').remove(); $('grid').hidden = false;
   new ResizeObserver(() => { fitKey = ''; if (paths) render(); }).observe($('map'));
-  combo(); render();
+  combo();
+  $('cerca').value = st.cerca;
+  let tm; $('cerca').addEventListener('input', e => { clearTimeout(tm); tm = setTimeout(() => { st.cerca = e.target.value; st.comune = null; st.limite = 30; render(); }, 180); });
+  render();
 }).catch(() => { $('load').innerHTML = '<b>Non è stato possibile caricare i dati.</b> Controlla la connessione e ricarica la pagina.'; $('load').setAttribute('role', 'alert'); });
 
 function leggiHash() {
@@ -381,6 +399,7 @@ function leggiHash() {
   if (PN[h.get('p')]) { st.prov = h.get('p'); st.reg = REGDI[st.prov]; }
   if (h.get('m') === 'ata') st.modo = 'a';
   if (h.get('m') === 'vuoti') st.modo = 'v';
+  if (h.get('s')) st.cerca = h.get('s');
   if (h.get('c') && D.classi[h.get('c')] !== undefined) st.classe = h.get('c');
   if (h.get('a')) { const i = h.get('a') === 'tutti' ? -1 : D.anni.indexOf(h.get('a').replace('-', '/')); if (i >= -1) st.anno = i; }
   if (h.get('t')) st.tipi = new Set(h.get('t').split('').filter(t => TN[t]));
@@ -388,11 +407,11 @@ function leggiHash() {
   if (h.get('pc')) st.proc = new Set(h.get('pc').split('').filter(p => PCN[p]));
 }
 function scriviHash() {
-  const p = `r=${st.reg}&` + (st.prov ? `p=${st.prov}&` : '');
-  if (st.modo === 'v') return history.replaceState(null, '', `#${p}m=vuoti`);
-  if (st.modo === 'a') return history.replaceState(null, '', `#${p}m=ata&pr=${[...st.profili].join('-')}&pc=${[...st.proc].join('')}`);
+  const p = `r=${st.reg}&` + (st.prov ? `p=${st.prov}&` : ''), q = st.cerca.trim() ? `&s=${encodeURIComponent(st.cerca.trim())}` : '';
+  if (st.modo === 'v') return history.replaceState(null, '', `#${p}m=vuoti${q}`);
+  if (st.modo === 'a') return history.replaceState(null, '', `#${p}m=ata&pr=${[...st.profili].join('-')}&pc=${[...st.proc].join('')}${q}`);
   const a = st.anno < 0 ? 'tutti' : D.anni[st.anno].replace('/', '-');
-  history.replaceState(null, '', `#${p}c=${st.classe}&a=${a}&t=${[...st.tipi].join('')}`);
+  history.replaceState(null, '', `#${p}c=${st.classe}&a=${a}&t=${[...st.tipi].join('')}${q}`);
 }
 
 let fitKey = '';
@@ -453,7 +472,7 @@ function filtri(base) {
     const opt = r => `<option value="${r.k}">${esc(r.n)}</option>`;
     $('regs').innerHTML = ZONE.map(([z, ks]) => `<optgroup label="${z}">${ks.map(k => REG.find(r => r.k === k)).filter(Boolean).map(opt).join('')}</optgroup>`).join('')
       + REG.filter(r => !ZONE.some(z => z[1].includes(r.k))).map(opt).join('');
-    $('regs').onchange = async e => { st.reg = e.target.value; st.prov = ''; st.comune = null; st.limite = 30; autoAnno(); autoProc(); $('sum').innerHTML = '<h2>Caricamento della mappa…</h2>'; await mappa(); render(); };
+    $('regs').onchange = async e => { st.reg = e.target.value; st.prov = ''; st.cerca = ''; $('cerca').value = ''; st.comune = null; st.limite = 30; autoAnno(); autoProc(); $('sum').innerHTML = '<h2>Caricamento della mappa…</h2>'; await mappa(); render(); };
     $('provs').onchange = e => { st.prov = e.target.value; st.comune = null; st.limite = 30; autoAnno(); autoProc(); render(); };
   }
   $('regs').value = st.reg;
@@ -497,9 +516,12 @@ function autoAnno() {
 }
 
 /* ---------- risultati ---------- */
+const norm = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const trova = ([cod, nome, cat]) => { const q = norm(st.cerca).trim(); return !q || norm(nome).includes(q) || norm(cod).includes(q) || norm(nomeCom(cat || '?')).includes(q); };
 function raggruppa(items, add) {
   const comuni = new Map();
   for (const it of items) {
+    if (!trova(it.s)) continue;
     const [cod, nome, cat] = it.s, k = cat || '?';
     if (!comuni.has(k)) comuni.set(k, { k, n: 0, scuole: new Map() });
     const c = comuni.get(k);
@@ -567,6 +589,12 @@ function render() {
     if (!regione().ata) $('avviso').innerHTML = `<div class="avviso"><p><b>Per ${regione().per || 'la ' + regione().n} i posti ATA non sono ancora nel sito.</b> Ogni provincia li pubblica in un formato diverso: per ora ci sono solo le supplenze dei docenti.</p></div>`;
     if (!tot && regione().ata) sumP += '. ' + (st.prov === 'NA' && !st.proc.has('m') ? 'Per Napoli ci sono solo i posti dopo la mobilità: selezionali qui sopra.' : 'Prova un\'altra procedura o un altro profilo.');
   }
+  if (st.cerca.trim()) {
+    const tot = d3.sum([...comuni.values()], c => c.n), nS = d3.sum([...comuni.values()], c => c.scuole.size), nC = [...comuni.keys()].filter(k => k !== '?').length;
+    sumH = tot ? `${fmt(tot)} ${unit} in ${fmt(nS)} ${nS === 1 ? 'scuola' : 'scuole'} di ${fmt(nC)} ${nC === 1 ? 'comune' : 'comuni'}` : `Nessun risultato per «${st.cerca.trim()}»`;
+    sumP = `Ricerca «${st.cerca.trim()}» · ${sumP}${tot ? '' : '. Controlla come è scritto il nome o cancella la ricerca.'}`;
+  }
+  $('cercabox').hidden = false;
   scriviHash();
   $('sum').innerHTML = `<h2>${esc(sumH)}</h2><p>${esc(sumP)}</p>`;
   $('src').textContent = src; $('src').hidden = !src;
