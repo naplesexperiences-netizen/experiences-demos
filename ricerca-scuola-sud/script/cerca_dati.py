@@ -101,6 +101,13 @@ for r in rd(CE + "disponibilita_ata_2026-27.csv"):
     m = re.match(r"(\d{4})-(\d\d)-(\d\d) ?(.*)", f)
     if m: f = f"{m[4] or ('immissioni in ruolo' if proc == 'r' else 'dopo la mobilità')} del {int(m[3])}/{int(m[2])}".strip()
     ata.append([sc(r["cod_scuola"], r["denominazione_ufficiale"], r["cod_catastale"]), r["profilo"], proc, fase(f), num(r["posti"]) or 1, r["scadenza"]])
+# altre regioni: primo elenco di disponibilità (o di nomine) per provincia, procedura e profilo (vedi tabelle/posti_ata_altre_regioni_2026-27.csv)
+ataprov = {}
+for r in rd(os.path.join(os.path.dirname(__file__), "..", "tabelle", "posti_ata_altre_regioni_2026-27.csv")):
+    if not OK.fullmatch(r["cod_scuola"]) or not r["comune"]: continue
+    d = r["data"]; lab = {"t": f"supplenze, elenco del {int(d[8:])}/{int(d[5:7])}", "r": "immissioni in ruolo", "m": "dopo la mobilità"}[r["procedura"]]
+    ata.append([sc(r["cod_scuola"], r["denominazione_ufficiale"], r["cod_catastale"]), r["profilo"], r["procedura"], fase(lab), int(r["posti"]), r["scadenza"]])
+    ataprov.setdefault(r["provincia"], {}).setdefault(r["procedura"], d)
 
 # anagrafe: istituti per comune in tutte le province (per AV e BN è l'unico dato)
 ist = C.defaultdict(lambda: [None, None, C.Counter()])
@@ -127,7 +134,7 @@ for r in rd(os.path.join(os.path.dirname(__file__), "..", "tabelle", "posti_scop
     if n: vuoti.append([sc(r["cod_scuola"], r["denominazione_ufficiale"], r["cod_catastale"]), r["classe_cod"], n, int(r["posti_in_elenco"]), r["data_elenco"], 1 if r["stato"].startswith("scoperto") else 0])
 for m in vprov.values(): m["u"] = sorted(u for u in m["u"] if u.startswith("http"))[:4]
 
-out = {"anni": anni, "classi": classi, "scuole": scuole, "cattedre": catt, "righe": righe, "fasi": fasi, "ata": ata, "istituti": anag, "vuoti": vuoti, "vprov": vprov}
+out = {"anni": anni, "classi": classi, "scuole": scuole, "cattedre": catt, "righe": righe, "fasi": fasi, "ata": ata, "istituti": anag, "vuoti": vuoti, "vprov": vprov, "ataprov": ataprov}
 json.dump(out, open(os.path.join(R, "ricerca-scuola-sud", "cerca", "dati.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 pv = lambda i: scuole[i][0][:2]
 print(len(righe), C.Counter(pv(r[3]) for r in righe), len(ata), C.Counter((pv(a[0]), a[2]) for a in ata), len(anag), C.Counter(a[0][:2] for a in anag))

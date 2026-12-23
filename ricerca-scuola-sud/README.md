@@ -65,6 +65,24 @@ confini in `cerca/geo/`, voce nella lista `REG` di `cerca/index.html`.
 
 `dati.json` non contiene nomi: solo codici scuola, classi, contratti, ore e posti.
 
+## Posti ATA nelle altre regioni
+
+`tabelle/posti_ata_altre_regioni_2026-27.csv`: posti per il personale ATA (collaboratori scolastici, assistenti
+amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 32 province fuori
+dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e dicembre 2026.
+
+- Per ogni provincia, procedura (supplenze, immissioni in ruolo, dopo la mobilità) e profilo si usa il **primo**
+  elenco pubblicato: i turni successivi ripropongono i posti non coperti e sommarli li conterebbe più volte.
+- Se per una provincia e procedura c'è un elenco dei posti disponibili si usa quello; se no l'elenco delle nomine
+  (un posto per riga).
+- Il numero di posti è letto dalle colonne «al 31/08», «al 30/06» o «posti disponibili»; ore, spezzoni, part-time,
+  posti totali e coperti non sono contati. Se un elenco non ha colonne riconoscibili, ogni riga vale un posto.
+- Escluse schede di scelta delle sedi, prospetti d'organico, decreti e moduli. Si leggono solo codici scuola,
+  profilo, scadenza e numero di posti: nessun nome.
+- Mancano le regioni e province che non pubblicano elenchi ATA con i codici delle scuole tra le fonti lette
+  (Lombardia, Liguria, Veneto tranne Belluno, Sardegna, Sicilia, Calabria, gran parte di Puglia e Molise, ecc.),
+  e alcuni file di siti che non rispondevano.
+
 ## Posti docenti scoperti (stima, dicembre 2026)
 
 `tabelle/posti_scoperti_docenti_2026-27.csv`: per ogni provincia l'ultimo elenco di disponibilità pubblicato

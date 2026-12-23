@@ -201,8 +201,8 @@ a{color:inherit}
 <footer class="band note"><div class="wrap">
   <p><b>Posti docenti scoperti.</b> Stima dei posti rimasti senza supplente: l'ultimo elenco di disponibilità pubblicato da ogni Ambito Territoriale (dicembre 2026 per quasi tutti), meno le nomine dei bollettini usciti da quella data per la stessa scuola e classe di concorso. Se dopo l'elenco non c'è ancora un bollettino letto, il posto è indicato come «esito del turno non ancora letto». Elenchi letti per 34 province del Centro-Nord e del Sud; dati e metodo in <code>ricerca-scuola-sud/tabelle/posti_scoperti_docenti_2026-27.csv</code>.</p>
   <p><b>Docenti.</b> <b>Fino al 31/08</b>: cattedra vacante, senza titolare, assegnata per tutto l'anno. <b>Fino al 30/06</b>: posto disponibile fino alla fine delle lezioni. <b>Spezzoni</b>: incarichi con meno ore di una cattedra intera. <b>Conferme sostegno</b>: supplenti di sostegno confermati per continuità (solo Napoli, 2025/26 e 2026/27). Napoli ha i bollettini dal 2022/23 (manca il 2023/24); Salerno e Caserta il 2026/27, da settembre a dicembre.</p>
-  <p><b>ATA.</b> I posti dei turni di supplenza sono quelli <b>offerti</b> a ogni convocazione: un posto non accettato può tornare nel turno dopo. Per Napoli ci sono solo le sedi disponibili dopo la mobilità 2026; per Salerno i turni t.d. e le immissioni in ruolo; per Caserta i turni t.d. da settembre a novembre, le immissioni in ruolo e i posti dopo la mobilità.</p>
-  <p><b>Copertura.</b> Bollettini delle nomine docenti 2026/27 (da fine agosto a dicembre) di tutte le regioni con Ambiti Territoriali del Ministero, tranne il Friuli-Venezia Giulia (sito non raggiungibile); Trentino-Alto Adige e Valle d'Aosta hanno sistemi propri e non sono inclusi. Alcune province hanno dati parziali o solo l'elenco delle scuole statali: la nota sotto il riepilogo dice cosa c'è per la provincia scelta. I posti ATA ci sono solo per la Campania. Le rettifiche parziali dei bollettini non sono conteggiate.</p>
+  <p><b>ATA.</b> I posti dei turni di supplenza sono quelli <b>offerti</b> a ogni convocazione: un posto non accettato può tornare nel turno dopo. Per Napoli ci sono solo le sedi disponibili dopo la mobilità 2026; per Salerno i turni t.d. e le immissioni in ruolo; per Caserta i turni t.d. da settembre a novembre, le immissioni in ruolo e i posti dopo la mobilità. Nelle altre regioni si usa, per ogni provincia, procedura e profilo, il <b>primo</b> elenco dei posti disponibili (o, se manca, l'elenco delle nomine), perché i turni successivi ripropongono gli stessi posti non coperti; se un elenco indica più posti nella stessa scuola si sommano. Sono stime: rettifiche, part-time e posti aggiunti dopo non sono contati.</p>
+  <p><b>Copertura.</b> Bollettini delle nomine docenti 2026/27 (da fine agosto a dicembre) di tutte le regioni con Ambiti Territoriali del Ministero, tranne il Friuli-Venezia Giulia (sito non raggiungibile); Trentino-Alto Adige e Valle d'Aosta hanno sistemi propri e non sono inclusi. Alcune province hanno dati parziali o solo l'elenco delle scuole statali: la nota sotto il riepilogo dice cosa c'è per la provincia scelta. I posti ATA ci sono per la Campania e per le province delle altre regioni che pubblicano gli elenchi dei posti con i codici delle scuole (la nota sotto il riepilogo le elenca). Le rettifiche parziali dei bollettini non sono conteggiate.</p>
   <p><b>Attenzione.</b> I numeri contano nomine e posti offerti, non posti liberi oggi (per quelli c'è la stima dei posti scoperti). Mancano le supplenze date direttamente dalle scuole (graduatorie d'istituto, interpelli). Verificare sui documenti originali prima di decidere.</p>
   <p><b>Fonti.</b> Bollettini, elenchi di disponibilità e conferme pubblicati dagli Ambiti Territoriali degli Uffici Scolastici Regionali (siti degli Ambiti e portale <a href="https://www.mim.gov.it/">mim.gov.it</a>); l'elenco dei file usati, con il loro indirizzo, è nel file <code>fonti_documenti.csv</code> della cartella di ogni regione nel <a href="https://github.com/naplesexperiences-netizen/experiences-demos/tree/claude/sharp-ramanujan-t0m5av">repository del progetto</a>. Anagrafe scuole dagli <a href="https://dati.istruzione.it/opendata/">open data del Ministero dell'istruzione e del merito</a>; confini comunali da <a href="https://github.com/openpolis/geojson-italy">openpolis</a>. Nessun nome di persona è letto o pubblicato.</p>
 </div></footer>
@@ -345,6 +345,8 @@ const PCN = Object.fromEntries(PROC.map(t => [t[0], t]));
 const VST = [['s', 'Rimasti scoperti dopo l\'ultimo turno', 'var(--t-a)'], ['p', 'In elenco, esito del turno non ancora letto', 'var(--t-o)']];
 const VTP = [['sos', 'Sostegno', 'var(--t-c)'], ['com', 'Posto comune', 'var(--t-g)']];
 const vtp = c => c.startsWith('AD') ? 'sos' : 'com';
+let ataP = {};
+const procDisp = () => { const o = new Set(); for (const [s] of (st.prov ? [[st.prov]] : regione().prov)) for (const p of ataP[s] || []) o.add(p); return o; };
 const solo = () => SENZA.has(st.prov) && !(st.modo === 'v' && D.vprov[st.prov]);
 const dIt = d => d ? `${+d.slice(8, 10)}/${+d.slice(5, 7)}` : '';
 const prof = p => PRN[p] ? (['CS', 'AA', 'AT'].includes(p) ? p : 'X') : 'X';
@@ -381,6 +383,10 @@ async function mappa() {
 }
 fetch('dati.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(async d => {
   D = d;
+  // province con posti ATA e procedure disponibili per ciascuna
+  ataP = {};
+  for (const r of D.ata) (ataP[D.scuole[r[0]][0].slice(0, 2)] ||= new Set()).add(r[2]);
+  for (const g of REG) g.ata = g.prov.some(([s]) => ataP[s]);
   D.righe.forEach(r => (perClasse[r[2]] ||= []).push(r));
   st.anno = D.anni.length - 1;
   leggiHash();
@@ -388,6 +394,7 @@ fetch('dati.json').then(r => { if (!r.ok) throw new Error(r.status); return r.js
   $('load').remove(); $('grid').hidden = false;
   new ResizeObserver(() => { fitKey = ''; if (paths) render(); }).observe($('map'));
   combo();
+  if (!/[#&]pc=/.test(location.hash)) autoProc();
   $('cerca').value = st.cerca;
   let tm; $('cerca').addEventListener('input', e => { clearTimeout(tm); tm = setTimeout(() => { st.cerca = e.target.value; st.comune = null; st.limite = 30; render(); }, 180); });
   render();
@@ -482,7 +489,7 @@ function filtri(base) {
     $('provs').innerHTML = [pr[0], ...pr.slice(1).sort((a, b) => a[1].localeCompare(b[1], 'it'))].map(([k, n]) => `<option value="${k}">${esc(n)}${SENZA.has(k) ? ' (solo elenco scuole)' : ''}</option>`).join('');
   }
   $('provs').value = st.prov;
-  $('modo').innerHTML = [['d', 'Docenti'], ['v', 'Posti docenti scoperti'], ['a', 'Personale ATA' + (regione().ata ? '' : ' <small>(solo Campania)</small>')]].map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${st.modo === k}">${n}</button>`).join('');
+  $('modo').innerHTML = [['d', 'Docenti'], ['v', 'Posti docenti scoperti'], ['a', 'Personale ATA' + (regione().ata ? '' : ' <small>(non disponibile)</small>')]].map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${st.modo === k}">${n}</button>`).join('');
   $('modo').querySelectorAll('button').forEach(b => b.onclick = () => { st.modo = b.dataset.k; st.comune = null; st.limite = 30; autoProc(); render(); });
   document.querySelector('.filters').hidden = solo() && !D.vprov[st.prov];
   document.querySelectorAll('[data-m]').forEach(e => e.hidden = e.dataset.m !== st.modo || solo());
@@ -504,10 +511,11 @@ function filtri(base) {
   }
 }
 // Salerno e Caserta hanno solo il 2026/27: se l'anno scelto non ha dati per la provincia, passa all'ultimo
-// Napoli ha solo i posti ATA dopo la mobilità: entrando in Napoli li seleziona, uscendo torna ai turni
+// se la provincia non ha posti ATA per le procedure scelte (es. Napoli solo dopo la mobilità), seleziona quelle che ha
 function autoProc() {
-  if (st.prov === 'NA' && !st.proc.has('m')) st.proc = new Set(['m']);
-  else if (st.prov !== 'NA' && st.proc.size === 1 && st.proc.has('m')) st.proc = new Set(['t']);
+  const disp = procDisp();
+  if (st.prov !== 'NA' && st.proc.size === 1 && st.proc.has('m') && disp.has('t')) st.proc = new Set(['t']);
+  if (disp.size && ![...st.proc].some(p => disp.has(p))) st.proc = new Set([disp.has('t') ? 't' : [...disp][0]]);
 }
 function autoAnno() {
   if (st.anno < 0) return;
@@ -585,9 +593,13 @@ function render() {
     sumH = tot ? `${fmt(tot)} ${tot === 1 ? 'posto' : 'posti'} in ${fmt(nScuole)} ${nScuole === 1 ? 'scuola' : 'scuole'} di ${fmt(nCom)} ${nCom === 1 ? 'comune' : 'comuni'}` : 'Nessun posto con questi filtri';
     sumP = `Personale ATA, a.s. 2026/27${st.prov ? ', provincia di ' + PN[st.prov] : ', ' + regione().n}`;
     const fonti = { NA: 'Napoli: sedi disponibili dopo la mobilità', SA: 'Salerno: turni t.d. e immissioni in ruolo', CE: 'Caserta: turni t.d. settembre–novembre, ruolo e dopo la mobilità' };
-    src = !regione().ata ? '' : (st.prov ? [fonti[st.prov]] : Object.values(fonti)).join(' · ') + '. I posti dei turni sono quelli offerti a ogni convocazione.';
-    if (!regione().ata) $('avviso').innerHTML = `<div class="avviso"><p><b>Per ${regione().per || 'la ' + regione().n} i posti ATA non sono ancora nel sito.</b> Ogni provincia li pubblica in un formato diverso: per ora ci sono solo le supplenze dei docenti.</p></div>`;
-    if (!tot && regione().ata) sumP += '. ' + (st.prov === 'NA' && !st.proc.has('m') ? 'Per Napoli ci sono solo i posti dopo la mobilità: selezionali qui sopra.' : 'Prova un\'altra procedura o un altro profilo.');
+    const PCL = { t: 'supplenze', r: 'ruolo', m: 'dopo la mobilità' };
+    const fp = s => fonti[s] || (ataP[s] ? `${PN[s]}: ${[...ataP[s]].map(p => PCL[p]).join(', ')}` : '');
+    const conAta = (st.prov ? [st.prov] : regione().prov.map(x => x[0])).filter(s => ataP[s]), senzaAta = regione().prov.map(x => x[0]).filter(s => !ataP[s]);
+    src = !conAta.length ? '' : conAta.map(fp).join(' · ') + (st.reg === 'campania' ? '' : '. Per ogni provincia e profilo si conta il primo elenco pubblicato di ogni procedura: i turni dopo ripropongono i posti non coperti') + (!st.prov && senzaAta.length && regione().ata ? `. Senza posti ATA nel sito: ${senzaAta.map(s => PN[s]).join(', ')}` : '') + '.';
+    if (regione().ata && st.prov && !ataP[st.prov]) $('avviso').innerHTML = `<div class="avviso"><p><b>Per la provincia di ${esc(PN[st.prov])} i posti ATA non sono nel sito.</b> L'Ambito Territoriale non ha pubblicato elenchi leggibili con i codici delle scuole, o non li abbiamo trovati.</p></div>`;
+    if (!regione().ata) $('avviso').innerHTML = `<div class="avviso"><p><b>Per ${regione().per || 'la ' + regione().n} i posti ATA non sono nel sito.</b> Tra i documenti degli Ambiti Territoriali di questa regione non abbiamo trovato elenchi dei posti ATA con i codici delle scuole: per ora ci sono solo i dati dei docenti.</p></div>`;
+    if (!tot && regione().ata) sumP += '. ' + (procDisp().size && ![...st.proc].some(p => procDisp().has(p)) ? `Qui ci sono solo ${[...procDisp()].map(p => PCN[p][1].toLowerCase()).join(' e ')}: selezionali qui sopra.` : 'Prova un\'altra procedura o un altro profilo.');
   }
   if (st.cerca.trim()) {
     const tot = d3.sum([...comuni.values()], c => c.n), nS = d3.sum([...comuni.values()], c => c.scuole.size), nC = [...comuni.keys()].filter(k => k !== '?').length;
