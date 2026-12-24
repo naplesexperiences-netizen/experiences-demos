@@ -68,7 +68,7 @@ confini in `cerca/geo/`, voce nella lista `REG` di `cerca/index.html`.
 ## Posti ATA nelle altre regioni
 
 `tabelle/posti_ata_altre_regioni_2026-27.csv`: posti per il personale ATA (collaboratori scolastici, assistenti
-amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 32 province fuori
+amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 37 province fuori
 dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e dicembre 2026.
 
 - Per ogni provincia, procedura (supplenze, immissioni in ruolo, dopo la mobilità) e profilo si usa il **primo**
@@ -80,8 +80,7 @@ dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e
 - Escluse schede di scelta delle sedi, prospetti d'organico, decreti e moduli. Si leggono solo codici scuola,
   profilo, scadenza e numero di posti: nessun nome.
 - Mancano le regioni e province che non pubblicano elenchi ATA con i codici delle scuole tra le fonti lette
-  (Lombardia, Liguria, Veneto tranne Belluno, Sardegna, Sicilia, Calabria, gran parte di Puglia e Molise, ecc.),
-  e alcuni file di siti che non rispondevano.
+  (Lombardia, Liguria, Sardegna, Sicilia, Calabria, Padova e Vicenza, gran parte di Puglia e Molise, ecc.).
 
 ## Posti docenti scoperti (stima, dicembre 2026)
 
