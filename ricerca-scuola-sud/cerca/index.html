@@ -355,7 +355,7 @@ const VTP = [['sos', 'Sostegno', 'var(--t-c)'], ['com', 'Posto comune', 'var(--t
 const vtp = c => c.startsWith('AD') ? 'sos' : 'com';
 let ataP = {};
 const procDisp = () => { const o = new Set(); for (const [s] of (st.prov ? [[st.prov]] : regione().prov)) for (const p of ataP[s] || []) o.add(p); return o; };
-const solo = () => SENZA.has(st.prov) && !(st.modo === 'v' && D.vprov[st.prov]);
+const solo = () => SENZA.has(st.prov) && !(st.modo === 'v' && D.vprov[st.prov]) && !(st.modo === 'a' && ataP[st.prov]);
 const dIt = d => d ? `${+d.slice(8, 10)}/${+d.slice(5, 7)}` : '';
 const prof = p => PRN[p] ? (['CS', 'AA', 'AT'].includes(p) ? p : 'X') : 'X';
 const st = { reg: 'sicilia', prov: '', modo: 'd', classe: 'A041', anno: null, tipi: new Set(['a', 'g', 's']), profili: new Set(['CS', 'AA', 'AT']), proc: new Set(['t']), vstato: new Set(['s', 'p']), vtipo: new Set(['sos', 'com']), cerca: '', comune: null, limite: 30 };
