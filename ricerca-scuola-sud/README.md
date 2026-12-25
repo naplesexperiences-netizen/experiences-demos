@@ -1,0 +1,98 @@
+# Ricerca scuola — Sud (sito di ricerca)
+
+`cerca/` è il sito "Posti disponibili per docenze in Italia" (prima "Dove si fanno supplenze al Sud" e "in Campania", cartella `ricerca-scuola-campania/`).
+Le regioni si aggiungono una alla volta, da sud verso nord. Ogni regione ha la sua cartella di ricerca
+con le tabelle, e il sito le mette insieme.
+
+| Regione | Province con dati | Tabelle |
+|---|---|---|
+| Sicilia | PA CT ME AG TP SR RG CL EN (docenti) | `ricerca-scuola-sicilia/` |
+| Calabria | in corso: il 21/12/2026 il sito degli AT (istruzione.calabria.it) non rispondeva | `ricerca-scuola-calabria/` |
+| Basilicata | in corso: il 21/12/2026 i siti degli AT (istruzionepotenza.it, istruzionematera.it) non rispondevano | `ricerca-scuola-basilicata/` |
+| Puglia | FG (docenti), TA (docenti, turni 6–13 senza l'11); BA BT BR LE solo anagrafe (21/12/2026: siti non raggiungibili) | `ricerca-scuola-puglia/` |
+| Molise | IS (docenti, 6 turni su 10); CB solo anagrafe (bollettini solo sull'Albo on line MIM, non consultabile da programma) | `ricerca-scuola-molise/` |
+| Abruzzo | CH, PE, AQ, TE (docenti; PE senza il turno 2, AQ senza i turni 4, 8, 9) | `ricerca-scuola-abruzzo/` |
+| Marche | AP-FM e AN (docenti), PS solo 3 bollettini; MC solo anagrafe (sito non raggiungibile) | `ricerca-scuola-marche/` |
+| Umbria | PG e TR (docenti; continuità solo TR) | `ricerca-scuola-umbria/` |
+| Lazio | RM LT FR VT RI (docenti, conferme di continuità incluse) | `ricerca-scuola-lazio/` |
+| Toscana | AR FI GR LI LU MS PI PT PO SI (docenti; Arezzo e Pisa parziali) | `ricerca-scuola-toscana/` |
+| Emilia-Romagna | BO FE FO MO PR PC RA RE RN (docenti; Ravenna parziale) | `ricerca-scuola-emilia-romagna/` |
+| Piemonte | TO CN AL AT NO VC BI VB (docenti; Verbano-Cusio-Ossola parziale) | `ricerca-scuola-piemonte/` |
+| Liguria | GE IM SP SV (docenti; Genova parziale) | `ricerca-scuola-liguria/` |
+| Veneto | VR TV PD BL RO (docenti); Venezia e Vicenza solo scuole | `ricerca-scuola-veneto/` |
+| Lombardia | 12 province (docenti; Lodi e Monza parziali) | `ricerca-scuola-lombardia/` |
+| Sardegna | CA SS NU OR (docenti; Cagliari parziale) | `ricerca-scuola-sardegna/` |
+| Friuli-Venezia Giulia | solo scuole (sito USR non raggiungibile) | — |
+| Campania | NA SA CE (docenti e ATA); AV BN solo anagrafe | `ricerca-scuola-napoli/`, `-salerno/`, `-caserta/` |
+
+- **Docenti**: regione, provincia, classe di concorso, anno, tipo di incarico (31/08, 30/06, spezzoni, conferme sostegno).
+  Napoli dal 2022/23 (manca il 2023/24); le altre province 2026/27.
+- **ATA**: solo Campania. Profilo (CS, AA, AT, altri) e procedura (turni di supplenza t.d., immissioni in ruolo, posti dopo la mobilità).
+  Napoli ha solo i posti dopo la mobilità 2026. Per la Sicilia i posti ATA non sono ancora nel sito.
+- **Avellino e Benevento**: solo istituti e plessi dall'anagrafe MIM. I siti degli Ambiti Territoriali
+  (atavellino.it, uspbenevento.it) bloccano lo scaricamento automatico. Non si è provato ad aggirare il blocco.
+  Se i PDF vengono scaricati a mano, si possono estrarre con gli stessi script di Caserta.
+
+## Mappa
+
+`cerca/geo/<regione>.json` contiene i confini comunali di una regione (openpolis, coordinate arrotondate
+a 3 decimali). Il sito carica il file solo quando si apre quella regione.
+
+## Rifare i dati
+
+```
+python3 script/comuni_geo.py cerca/geo/campania.json <openpolis limits_R_15_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/sicilia.json  <openpolis limits_R_19_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/calabria.json <openpolis limits_R_18_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/basilicata.json <openpolis limits_R_17_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/molise.json <openpolis limits_R_14_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/abruzzo.json <openpolis limits_R_13_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/marche.json <openpolis limits_R_11_municipalities.geojson>
+# poi in marche.json: prov PU -> PS e FM -> AP (sigle dei codici scuola: Fermo sta nell'Ambito di Ascoli)
+python3 script/comuni_geo.py cerca/geo/umbria.json <openpolis limits_R_10_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/lazio.json <openpolis limits_R_12_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/toscana.json <openpolis limits_R_9_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/emilia-romagna.json <openpolis limits_R_8_municipalities.geojson>   # poi FC -> FO
+python3 script/comuni_geo.py cerca/geo/piemonte.json <openpolis limits_R_1_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/liguria.json <openpolis limits_R_7_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/veneto.json <openpolis limits_R_5_municipalities.geojson>
+python3 script/comuni_geo.py cerca/geo/puglia.json <openpolis limits_R_16_municipalities.geojson>
+python3 -I script/cerca_dati.py <SCUANAGRAFESTAT20262720260901.csv>   # anagrafe MIM nazionale
+```
+
+Per aggiungere una regione: tabelle nella sua cartella `ricerca-scuola-<regione>/`, lettura in `cerca_dati.py`,
+confini in `cerca/geo/`, voce nella lista `REG` di `cerca/index.html`.
+
+`dati.json` non contiene nomi: solo codici scuola, classi, contratti, ore e posti.
+
+## Posti ATA nelle altre regioni
+
+`tabelle/posti_ata_altre_regioni_2026-27.csv`: posti per il personale ATA (collaboratori scolastici, assistenti
+amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 37 province fuori
+dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e dicembre 2026.
+
+- Per ogni provincia, procedura (supplenze, immissioni in ruolo, dopo la mobilità) e profilo si usa il **primo**
+  elenco pubblicato: i turni successivi ripropongono i posti non coperti e sommarli li conterebbe più volte.
+- Se per una provincia e procedura c'è un elenco dei posti disponibili si usa quello; se no l'elenco delle nomine
+  (un posto per riga).
+- Il numero di posti è letto dalle colonne «al 31/08», «al 30/06» o «posti disponibili»; ore, spezzoni, part-time,
+  posti totali e coperti non sono contati. Se un elenco non ha colonne riconoscibili, ogni riga vale un posto.
+- Escluse schede di scelta delle sedi, prospetti d'organico, decreti e moduli. Si leggono solo codici scuola,
+  profilo, scadenza e numero di posti: nessun nome.
+- Mancano le regioni e province che non pubblicano elenchi ATA con i codici delle scuole tra le fonti lette
+  (Lombardia, Liguria, Sardegna, Sicilia, Calabria, Padova e Vicenza, gran parte di Puglia e Molise, ecc.).
+
+## Posti docenti scoperti (stima, dicembre 2026)
+
+`tabelle/posti_scoperti_docenti_2026-27.csv`: per ogni provincia l'ultimo elenco di disponibilità pubblicato
+dall'Ambito Territoriale (una riga per scuola e classe di concorso), meno le nomine dei bollettini pubblicati da
+quella data per la stessa scuola e classe (o per l'istituto di riferimento). Colonne: `posti_in_elenco`,
+`nomine_dopo`, `scoperti_stimati`, `stato` («scoperto dopo il turno» oppure «esito del turno non letto», se dopo
+l'elenco non c'è un bollettino letto), `url` del file.
+
+Limiti: ogni riga dell'elenco vale un posto (una cattedra intera o uno spezzone); rettifiche, rinunce e
+nomine da interpello non sono considerate; se elenco e bollettino hanno la stessa data le nomine vengono
+comunque sottratte, quindi la stima tende al ribasso. Elenchi letti per 34 province; mancano, perché il file
+non ha codici scuola leggibili o non era pubblicato: Torino (il file pubblicato riporta scuole di Brindisi),
+Firenze, Cuneo, Biella, Potenza, Prato, Grosseto, Ancona, Macerata, Liguria, Lombardia, Sardegna tranne Oristano,
+Sicilia, Calabria, Campania. In tutto 391 coppie scuola-classe in elenco, 121 posti stimati ancora scoperti.
