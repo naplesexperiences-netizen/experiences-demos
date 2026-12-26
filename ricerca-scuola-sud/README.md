@@ -68,7 +68,7 @@ confini in `cerca/geo/`, voce nella lista `REG` di `cerca/index.html`.
 ## Posti ATA nelle altre regioni
 
 `tabelle/posti_ata_altre_regioni_2026-27.csv`: posti per il personale ATA (collaboratori scolastici, assistenti
-amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 39 province fuori
+amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 43 province fuori
 dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e dicembre 2026.
 
 - Per ogni provincia, procedura (supplenze, immissioni in ruolo, dopo la mobilità) e profilo si usa il **primo**
@@ -82,8 +82,14 @@ dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e
 - Padova pubblica gli elenchi per le immissioni in ruolo con il nome dell'istituto e il comune, senza codice:
   ogni riga è abbinata all'istituto dell'anagrafe con lo stesso comune e il nome più simile. Restano fuori 16 posti
   su 676 (centri per adulti indicati con il vecchio nome e istituti con nome ambiguo).
+- Lombardia: Como, Cremona, Lodi e Sondrio, dagli articoli degli Ambiti Territoriali sul portale del Ministero.
+  Lodi pubblica un prospetto con il solo nome dell'istituto: i 29 nomi sono abbinati all'anagrafe con una tabella
+  controllata a mano. Per le immissioni in ruolo si conta l'organico di diritto dell'elenco del 19 agosto; per le
+  supplenze anche i posti interi dell'organico di fatto dell'elenco del 26 agosto, senza le ore. Cremona solo
+  supplenze (i posti per il ruolo non sono in un elenco leggibile). Le altre otto province lombarde non hanno
+  elenchi ATA tra gli articoli pubblicati (Pavia ha solo il prospetto d'organico, escluso).
 - Mancano le regioni e province che non pubblicano elenchi ATA tra le fonti lette
-  (Lombardia, Liguria, Sardegna, Sicilia, Calabria, gran parte di Puglia e Molise, ecc.).
+  (gran parte della Lombardia, Liguria, Sardegna, Sicilia, Calabria, gran parte di Puglia e Molise, ecc.).
 
 ## Posti docenti scoperti (stima, dicembre 2026)
 
