@@ -68,7 +68,7 @@ confini in `cerca/geo/`, voce nella lista `REG` di `cerca/index.html`.
 ## Posti ATA nelle altre regioni
 
 `tabelle/posti_ata_altre_regioni_2026-27.csv`: posti per il personale ATA (collaboratori scolastici, assistenti
-amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 46 province fuori
+amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 48 province fuori
 dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e dicembre 2026.
 
 - Per ogni provincia, procedura (supplenze, immissioni in ruolo, dopo la mobilità) e profilo si usa il **primo**
@@ -92,8 +92,12 @@ dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e
   Savona, dai siti degli Ambiti Territoriali. Savona scrive il codice scuola solo sulla prima riga di ogni gruppo:
   un lettore dedicato attribuisce le righe successive alla stessa scuola e conta solo la colonna dei posti (le righe
   con sole ore sono spezzoni). Imperia non ha elenchi ATA tra le pagine pubblicate.
+- Sardegna: Cagliari (solo collaboratori scolastici per le supplenze: elenco dell'organico di diritto, al 31/08, e
+  di fatto, al 30/06, pubblicati lo stesso giorno e contati insieme; per gli altri profili ci sono solo gli esiti
+  delle nomine) e Oristano (solo immissioni in ruolo: per le supplenze la tabella al 31/08 non ha i codici scuola e
+  quella al 30/06 è una scansione). Sassari e Nuoro non hanno elenchi ATA tra le notizie pubblicate.
 - Mancano le regioni e province che non pubblicano elenchi ATA tra le fonti lette
-  (gran parte della Lombardia, Imperia, Sardegna, Sicilia, Calabria, gran parte di Puglia e Molise, ecc.).
+  (gran parte della Lombardia, Imperia, Sassari, Nuoro, Sicilia, Calabria, gran parte di Puglia e Molise, ecc.).
 
 ## Posti docenti scoperti (stima, dicembre 2026)
 
