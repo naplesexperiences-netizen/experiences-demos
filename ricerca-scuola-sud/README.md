@@ -68,7 +68,7 @@ confini in `cerca/geo/`, voce nella lista `REG` di `cerca/index.html`.
 ## Posti ATA nelle altre regioni
 
 `tabelle/posti_ata_altre_regioni_2026-27.csv`: posti per il personale ATA (collaboratori scolastici, assistenti
-amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 56 province fuori
+amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 66 province fuori
 dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e dicembre 2026.
 
 - Per ogni provincia, procedura (supplenze, immissioni in ruolo, dopo la mobilità) e profilo si usa il **primo**
@@ -102,8 +102,26 @@ dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e
   part-time esclusi. Palermo pubblica solo gli esiti delle nomine, con i nomi, e non è nel sito; Catania, Caltanissetta
   ed Enna non pubblicano la tabella dei posti per il ruolo. Sei posti di Siracusa hanno codici che non esistono
   nell'anagrafe e sono esclusi.
-- Mancano le regioni e province che non pubblicano elenchi ATA tra le fonti lette
-  (gran parte della Lombardia, Imperia, Sassari, Nuoro, Palermo, Calabria, gran parte di Puglia e Molise, ecc.).
+- Puglia, Basilicata, Umbria, Toscana, Piemonte ed Emilia-Romagna (aggiunte a dicembre 2026), ognuna con un lettore
+  controllato sulle somme delle colonne del file:
+  - Bari: ruolo e supplenze (l'elenco del 12 agosto per il ruolo, non la rettifica del giorno dopo). I «posti in
+    deroga» sono contati al 30/06. Gli elenchi di Bari non comprendono scuole della BAT.
+  - Taranto: ruolo e supplenze. Le intestazioni sono scritte in verticale e il PDF le restituisce rovesciate: la
+    colonna si riconosce dalle cifre della data (8 = 31/08, 6 = 30/06).
+  - Brindisi: ruolo e supplenze (al 31/08; posti in deroga al 30/06). Sette posti hanno codici assenti dall'anagrafe.
+  - Matera: solo ruolo. L'elenco per le supplenze riporta le scelte dei nominati ed è escluso.
+  - Terni: ruolo e supplenze. L'elenco delle supplenze ha una riga per posto e il nome dell'istituto: i nomi sono
+    abbinati all'anagrafe con il comune; restano fuori 12 posti su 245 (centri per adulti e un nome ambiguo).
+  - Massa-Carrara: supplenze, dal dettaglio dell'organico di fatto: si contano solo le righe «vacante» a posto
+    intero (31 agosto o 30 giugno).
+  - Arezzo: posti dopo i movimenti e le utilizzazioni al 16 agosto (DSGA esclusi).
+  - Verbano-Cusio-Ossola: supplenze, una riga per posto (OD = 31/08, OF = 30/06) col nome dell'istituto; part-time
+    e spezzoni esclusi; restano fuori 11 posti (quasi tutti di un centro per adulti che dipende da un'altra provincia).
+  - Biella: supplenze dei collaboratori scolastici, per nome d'istituto: i 227 posti tornano col totale del file.
+  - Bologna: solo ruolo (l'elenco per le supplenze di settembre è escluso perché contiene nomi).
+- Mancano le regioni e province che non pubblicano elenchi ATA tra le fonti lette, o i cui siti non sono leggibili
+  da qui: gran parte della Lombardia, Imperia, Sassari, Nuoro, Palermo, Calabria, Molise, Lecce, Barletta-Andria-Trani,
+  Teramo, Viterbo, Grosseto, Livorno, Macerata, Asti, Pavia e il Friuli-Venezia Giulia.
 
 ## Posti docenti scoperti (stima, dicembre 2026)
 
