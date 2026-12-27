@@ -68,7 +68,7 @@ confini in `cerca/geo/`, voce nella lista `REG` di `cerca/index.html`.
 ## Posti ATA nelle altre regioni
 
 `tabelle/posti_ata_altre_regioni_2026-27.csv`: posti per il personale ATA (collaboratori scolastici, assistenti
-amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 43 province fuori
+amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 56 province fuori
 dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e dicembre 2026.
 
 - Per ogni provincia, procedura (supplenze, immissioni in ruolo, dopo la mobilità) e profilo si usa il **primo**
@@ -88,8 +88,22 @@ dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e
   supplenze anche i posti interi dell'organico di fatto dell'elenco del 26 agosto, senza le ore. Cremona solo
   supplenze (i posti per il ruolo non sono in un elenco leggibile). Le altre otto province lombarde non hanno
   elenchi ATA tra gli articoli pubblicati (Pavia ha solo il prospetto d'organico, escluso).
+- Liguria: Genova (solo immissioni in ruolo: l'elenco per le supplenze 2026/27 non è pubblicato), La Spezia e
+  Savona, dai siti degli Ambiti Territoriali. Savona scrive il codice scuola solo sulla prima riga di ogni gruppo:
+  un lettore dedicato attribuisce le righe successive alla stessa scuola e conta solo la colonna dei posti (le righe
+  con sole ore sono spezzoni). Imperia non ha elenchi ATA tra le pagine pubblicate.
+- Sardegna: Cagliari (solo collaboratori scolastici per le supplenze: elenco dell'organico di diritto, al 31/08, e
+  di fatto, al 30/06, pubblicati lo stesso giorno e contati insieme; per gli altri profili ci sono solo gli esiti
+  delle nomine) e Oristano (solo immissioni in ruolo: per le supplenze la tabella al 31/08 non ha i codici scuola e
+  quella al 30/06 è una scansione). Sassari e Nuoro non hanno elenchi ATA tra le notizie pubblicate.
+- Sicilia: otto Ambiti su nove, dai siti `xx.usr.sicilia.it`, letti con un lettore delle tabelle dedicato. Ruolo:
+  Agrigento, Messina, Ragusa, Siracusa, Trapani. Supplenze: Catania, Messina, Ragusa, Siracusa,
+  Trapani, Caltanissetta ed Enna, con i posti al 31/08 (anche «ODD» e «S.A.») e al 30/06 («ODF», «S.T.»); spezzoni e
+  part-time esclusi. Palermo pubblica solo gli esiti delle nomine, con i nomi, e non è nel sito; Catania, Caltanissetta
+  ed Enna non pubblicano la tabella dei posti per il ruolo. Sei posti di Siracusa hanno codici che non esistono
+  nell'anagrafe e sono esclusi.
 - Mancano le regioni e province che non pubblicano elenchi ATA tra le fonti lette
-  (gran parte della Lombardia, Liguria, Sardegna, Sicilia, Calabria, gran parte di Puglia e Molise, ecc.).
+  (gran parte della Lombardia, Imperia, Sassari, Nuoro, Palermo, Calabria, gran parte di Puglia e Molise, ecc.).
 
 ## Posti docenti scoperti (stima, dicembre 2026)
 
