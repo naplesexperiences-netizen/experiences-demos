@@ -68,7 +68,7 @@ confini in `cerca/geo/`, voce nella lista `REG` di `cerca/index.html`.
 ## Posti ATA nelle altre regioni
 
 `tabelle/posti_ata_altre_regioni_2026-27.csv`: posti per il personale ATA (collaboratori scolastici, assistenti
-amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 66 province fuori
+amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 68 province fuori
 dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e dicembre 2026.
 
 - Per ogni provincia, procedura (supplenze, immissioni in ruolo, dopo la mobilità) e profilo si usa il **primo**
@@ -119,9 +119,13 @@ dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e
     e spezzoni esclusi; restano fuori 11 posti (quasi tutti di un centro per adulti che dipende da un'altra provincia).
   - Biella: supplenze dei collaboratori scolastici, per nome d'istituto: i 227 posti tornano col totale del file.
   - Bologna: solo ruolo (l'elenco per le supplenze di settembre è escluso perché contiene nomi).
+- Molise: Campobasso e Isernia, supplenze, dagli articoli degli Ambiti sul portale del Ministero. Una riga per posto: si
+  contano solo i posti interi (34 posti part-time esclusi), con la scadenza della colonna «data fine incarico».
+  L'elenco di Isernia «disponibilità per il ruolo» è un prospetto d'organico e titolari ed è escluso.
 - Mancano le regioni e province che non pubblicano elenchi ATA tra le fonti lette, o i cui siti non sono leggibili
-  da qui: gran parte della Lombardia, Imperia, Sassari, Nuoro, Palermo, Calabria, Molise, Lecce, Barletta-Andria-Trani,
-  Teramo, Viterbo, Grosseto, Livorno, Macerata, Asti, Pavia e il Friuli-Venezia Giulia.
+  da qui: gran parte della Lombardia, Imperia, Sassari, Nuoro, Palermo, Calabria, Lecce, Barletta-Andria-Trani,
+  Teramo, Viterbo, Grosseto, Livorno, Macerata, Asti, Pavia e il Friuli-Venezia Giulia. Gli elenchi della Calabria e
+  del Friuli-Venezia Giulia sono solo sui siti degli Uffici scolastici regionali, che rifiutano le connessioni da qui.
 
 ## Posti docenti scoperti (stima, dicembre 2026)
 
