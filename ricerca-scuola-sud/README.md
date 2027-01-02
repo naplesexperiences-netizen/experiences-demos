@@ -68,7 +68,7 @@ confini in `cerca/geo/`, voce nella lista `REG` di `cerca/index.html`.
 ## Posti ATA nelle altre regioni
 
 `tabelle/posti_ata_altre_regioni_2026-27.csv`: posti per il personale ATA (collaboratori scolastici, assistenti
-amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 71 province fuori
+amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 73 province fuori
 dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e dicembre 2026.
 
 - Per ogni provincia, procedura (supplenze, immissioni in ruolo, dopo la mobilità) e profilo si usa il **primo**
@@ -112,6 +112,12 @@ dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e
   controllato sulle somme delle colonne del file:
   - Bari: ruolo e supplenze (l'elenco del 12 agosto per il ruolo, non la rettifica del giorno dopo). I «posti in
     deroga» sono contati al 30/06. Gli elenchi di Bari non comprendono scuole della BAT.
+  - Barletta-Andria-Trani (istruzionebat.it; gli elenchi sono allegati agli articoli e si trovano dalle API dei media):
+    ruolo (13 agosto) e supplenze (prospetti del 24-25 agosto; per gli assistenti amministrativi il primo elenco, del 24,
+    non le rettifiche del giorno dopo). Disponibilità al 31/08; organico di fatto e posti in deroga al 30/06; ore di
+    part-time e mezzi posti («0,5») esclusi. Le intestazioni dell'elenco AA sono in verticale: centri delle colonne fissati.
+  - Lecce (ustlecce.it; gli elenchi sono in zip dietro il pulsante pubblico «Download»): ruolo (13 agosto) e supplenze
+    (24 agosto, colonne 30/06 e 31/08; ore di part-time escluse).
   - Taranto: ruolo e supplenze. Le intestazioni sono scritte in verticale e il PDF le restituisce rovesciate: la
     colonna si riconosce dalle cifre della data (8 = 31/08, 6 = 30/06).
   - Brindisi: ruolo e supplenze (al 31/08; posti in deroga al 30/06). Sette posti hanno codici assenti dall'anagrafe.
@@ -129,7 +135,7 @@ dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e
   contano solo i posti interi (34 posti part-time esclusi), con la scadenza della colonna «data fine incarico».
   L'elenco di Isernia «disponibilità per il ruolo» è un prospetto d'organico e titolari ed è escluso.
 - Mancano le regioni e province che non pubblicano elenchi ATA tra le fonti lette, o i cui siti non sono leggibili
-  da qui: Brescia, Lecco, Monza e Brianza, Varese, Pavia, Imperia, Sassari, Nuoro, Palermo, Calabria, Lecce, Barletta-Andria-Trani,
+  da qui: Brescia, Lecco, Monza e Brianza, Varese, Pavia, Imperia, Sassari, Nuoro, Palermo, Calabria,
   Teramo, Viterbo, Grosseto, Livorno, Macerata, Asti e il Friuli-Venezia Giulia. Gli elenchi della Calabria e
   del Friuli-Venezia Giulia sono solo sui siti degli Uffici scolastici regionali, che rifiutano le connessioni da qui.
 
