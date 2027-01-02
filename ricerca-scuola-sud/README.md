@@ -68,7 +68,7 @@ confini in `cerca/geo/`, voce nella lista `REG` di `cerca/index.html`.
 ## Posti ATA nelle altre regioni
 
 `tabelle/posti_ata_altre_regioni_2026-27.csv`: posti per il personale ATA (collaboratori scolastici, assistenti
-amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 68 province fuori
+amministrativi e tecnici, cuochi, guardarobieri, infermieri, addetti alle aziende agrarie) in 71 province fuori
 dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e dicembre 2026.
 
 - Per ogni provincia, procedura (supplenze, immissioni in ruolo, dopo la mobilità) e profilo si usa il **primo**
@@ -86,8 +86,14 @@ dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e
   Lodi pubblica un prospetto con il solo nome dell'istituto: i 29 nomi sono abbinati all'anagrafe con una tabella
   controllata a mano. Per le immissioni in ruolo si conta l'organico di diritto dell'elenco del 19 agosto; per le
   supplenze anche i posti interi dell'organico di fatto dell'elenco del 26 agosto, senza le ore. Cremona solo
-  supplenze (i posti per il ruolo non sono in un elenco leggibile). Le altre otto province lombarde non hanno
-  elenchi ATA tra gli articoli pubblicati (Pavia ha solo il prospetto d'organico, escluso).
+  supplenze (i posti per il ruolo non sono in un elenco leggibile).
+  Bergamo: supplenze di assistenti amministrativi e collaboratori scolastici (elenco del 26 agosto, solo nomi: abbinati
+  all'anagrafe, con le sigle sciolte e 16 nomi fissati a mano; restano fuori 6 posti di due istituti non trovati). Si
+  contano i posti al 31/08 e al 30/06, senza le ore residue. L'elenco degli assistenti tecnici ha intestazioni ruotate
+  e non è letto. Mantova: immissioni in ruolo (elenchi del 19 agosto per profilo). Milano: prospetto dei posti
+  disponibili del 27 agosto; organico di diritto al 31/08, organico di fatto e adeguamento della circolare regionale
+  al 30/06. Brescia, Lecco, Monza e Brianza, Varese e Pavia: gli allegati ATA di agosto sono stati tolti alla
+  scadenza della pubblicazione all'albo (Pavia aveva anche il prospetto d'organico di giugno, escluso).
 - Liguria: Genova (solo immissioni in ruolo: l'elenco per le supplenze 2026/27 non è pubblicato), La Spezia e
   Savona, dai siti degli Ambiti Territoriali. Savona scrive il codice scuola solo sulla prima riga di ogni gruppo:
   un lettore dedicato attribuisce le righe successive alla stessa scuola e conta solo la colonna dei posti (le righe
@@ -123,8 +129,8 @@ dalla Campania, dagli allegati pubblicati dagli Ambiti Territoriali tra agosto e
   contano solo i posti interi (34 posti part-time esclusi), con la scadenza della colonna «data fine incarico».
   L'elenco di Isernia «disponibilità per il ruolo» è un prospetto d'organico e titolari ed è escluso.
 - Mancano le regioni e province che non pubblicano elenchi ATA tra le fonti lette, o i cui siti non sono leggibili
-  da qui: gran parte della Lombardia, Imperia, Sassari, Nuoro, Palermo, Calabria, Lecce, Barletta-Andria-Trani,
-  Teramo, Viterbo, Grosseto, Livorno, Macerata, Asti, Pavia e il Friuli-Venezia Giulia. Gli elenchi della Calabria e
+  da qui: Brescia, Lecco, Monza e Brianza, Varese, Pavia, Imperia, Sassari, Nuoro, Palermo, Calabria, Lecce, Barletta-Andria-Trani,
+  Teramo, Viterbo, Grosseto, Livorno, Macerata, Asti e il Friuli-Venezia Giulia. Gli elenchi della Calabria e
   del Friuli-Venezia Giulia sono solo sui siti degli Uffici scolastici regionali, che rifiutano le connessioni da qui.
 
 ## Posti docenti scoperti (stima, dicembre 2026)
